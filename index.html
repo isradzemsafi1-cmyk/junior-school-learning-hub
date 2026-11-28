@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1730a8">
 <meta name="application-name" content="Junior School Learning Hub">
 <meta name="apple-mobile-web-app-title" content="Junior School Learning Hub">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="noindex, follow">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="alternate icon" href="/favicon.svg">
 <link rel="canonical" href="https://juniorschoollearninghub.co.ke/">
@@ -614,7 +614,7 @@ body.homepage-clean #learner-account.account-modal.is-open #source-topical-quiz-
 </style>
 </head>
 <body class="homepage-clean">
-<div id="entry-portal" hidden aria-label="Junior School Learning Hub secure entry">
+<div id="entry-portal" aria-label="Junior School Learning Hub secure entry">
  <div class="entry-wrap">
   <div class="entry-brandbar"><div class="entry-brand"><span class="mark">📚</span><span>Junior School<br>Learning Hub<small>Grades 7 · 8 · 9 · CBC</small></span></div><div class="entry-motto">Learn Today. Lead Tomorrow.</div></div>
   <div class="entry-intro"><span class="entry-chip">⭐ Kenya's CBC Learning &amp; Education Platform</span><h1>Welcome to Your <span>Learning Hub</span></h1><p>One platform for learning, teaching, games, school management and learner development.</p></div>
@@ -689,7 +689,7 @@ body.homepage-clean #learner-account.account-modal.is-open #source-topical-quiz-
   <div class="hero-visual">
    <div class="floater f1">🏆 Track your progress</div>
    <figure class="portrait-card">
-    <img src="mentor-with-students.png" alt="Mr. Israel mentoring two girls and one boy with school books and backpacks" width="1402" height="1122" fetchpriority="high">
+    <img src="mentor-with-students.png" alt="A teacher studying Chemistry with three learners in school uniform" width="1402" height="1122" fetchpriority="high">
     <figcaption class="portrait-tag"><strong>Mr. Israel</strong><span>Founder &amp; Education Mentor</span></figcaption>
    </figure>
    <div class="floater f2">✨ Instant quiz feedback</div>
@@ -3194,10 +3194,10 @@ buildQuiz();
  const msg=document.getElementById('entry-message');
  const login=document.getElementById('entry-login-form');
  const loginBtn=document.getElementById('entry-login-button');
- function usernameEmail(name){return String(name||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'.').replace(/^\\.+|\\.+$/g,'')+'@learners.juniorschoollearninghub.co.ke';}
+ function usernameEmail(name){return String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'')+'@learners.juniorschoollearninghub.co.ke';}
  function showGate(session){gate.hidden=!!session;document.body.style.overflow=session?'':'hidden';if(session)document.documentElement.classList.add('jslh-authenticated');else document.documentElement.classList.remove('jslh-authenticated');}
  client.auth.getSession().then(({data,error})=>{if(error){showGate(null);msg.textContent='Please sign in to continue.';return;}showGate(data.session);});
- client.auth.onAuthStateChange((_event,session)=>showGate(session));
+ client.auth.onAuthStateChange((event,session)=>{showGate(session);if(event==='SIGNED_IN'&&session)setTimeout(()=>location.reload(),250);});
  login.addEventListener('submit',async e=>{
   e.preventDefault();const identity=document.getElementById('entry-username').value.trim();const password=document.getElementById('entry-password').value;
   if(!identity||!password)return;
