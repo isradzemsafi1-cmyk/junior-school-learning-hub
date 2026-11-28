@@ -18,8 +18,8 @@ export default async (request) => {
   const publishableKey = Netlify.env.get("SUPABASE_PUBLISHABLE_KEY");
 
   if (!supabaseUrl || !serviceKey || !publishableKey) {
-  return respond(500, { message: "Server configuration error." });
-}
+    return respond(500, { message: "Server configuration error." });
+  }
 
   try {
     const authHeader = request.headers.get("authorization") || "";
