@@ -564,8 +564,85 @@ body.homepage-clean #learner-account.account-modal.is-open #source-topical-quiz-
   #career-resources .workspace-accordion>summary{padding:12px}
 }
 </style>
+<style id="login-first-portal">
+#entry-portal{position:fixed;inset:0;z-index:999;overflow:auto;background:radial-gradient(circle at 0 0,#7b3fe4 0,transparent 24%),radial-gradient(circle at 100% 100%,#13c2c2 0,transparent 23%),linear-gradient(135deg,#071544,#102b91 55%,#20106c);padding:18px 3.5vw 24px;color:#fff}
+#entry-portal[hidden]{display:none!important}
+#entry-portal .entry-wrap{max-width:1500px;margin:auto}
+#entry-portal .entry-brandbar{background:#fff;color:#1730a8;border-radius:18px;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px;box-shadow:0 10px 28px #020b3260}
+#entry-portal .entry-brand{font:800 25px/1.05 'Baloo 2',sans-serif;display:flex;align-items:center;gap:12px}
+#entry-portal .entry-brand .mark{font-size:42px}
+#entry-portal .entry-brand small{display:block;font:800 11px 'Nunito';color:#8a6200;letter-spacing:.08em;text-transform:uppercase}
+#entry-portal .entry-motto{font:800 italic 21px 'Baloo 2';color:#1730a8}
+#entry-portal .entry-intro{text-align:center;padding:18px 12px 14px}
+#entry-portal .entry-chip{display:inline-block;border:2px solid #ffc23d;border-radius:999px;padding:5px 18px;font-weight:900}
+#entry-portal h1{font:800 clamp(34px,4.4vw,58px)/1.05 'Baloo 2';margin:8px 0}
+#entry-portal h1 span{color:#ffc23d}
+#entry-portal .entry-intro p{font-size:clamp(14px,1.5vw,19px);color:#edf2ff}
+#entry-portal .entry-main{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;background:#fff;padding:14px;border-radius:26px;box-shadow:0 20px 50px #020b3266;color:#0c1a4b}
+#entry-portal .entry-photo{position:relative;min-height:320px;border-radius:19px;overflow:hidden;background:#e9efff}
+#entry-portal .entry-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+#entry-portal .entry-photo figcaption{position:absolute;bottom:0;left:0;right:0;padding:14px 18px;background:linear-gradient(transparent,#061642dd);color:white;font-weight:900;font-size:18px}
+#entry-portal .entry-auth{padding:clamp(18px,3vw,38px);display:flex;flex-direction:column;justify-content:center}
+#entry-portal .entry-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+#entry-portal .entry-tabs button,#entry-portal .entry-submit,#entry-portal .entry-create{border:0;border-radius:14px;padding:13px 10px;font:900 16px 'Nunito';cursor:pointer}
+#entry-portal .entry-tabs button:first-child,#entry-portal .entry-submit{background:linear-gradient(90deg,#2347e0,#7b3fe4);color:#fff}
+#entry-portal .entry-tabs button:last-child{background:#eef1ff;color:#0c1a4b}
+#entry-portal .entry-field{margin:9px 0}
+#entry-portal .entry-field input{width:100%;padding:14px 15px;border:2px solid #dbe2f5;border-radius:12px;font:700 15px 'Nunito';color:#18234c}
+#entry-portal .entry-forgot{text-align:right;font-size:13px;margin:2px 0 12px}
+#entry-portal .entry-forgot a{color:#2347e0;font-weight:800}
+#entry-portal .entry-submit,#entry-portal .entry-create{width:100%;margin:5px 0}
+#entry-portal .entry-create{background:linear-gradient(90deg,#ffc23d,#ff9b22);color:#0c1a4b}
+#entry-portal .entry-or{text-align:center;color:#6b7390;font-weight:900;margin:5px}
+#entry-portal .entry-message{min-height:22px;color:#b42318;font-size:13px;font-weight:800;margin-top:5px}
+#entry-portal .entry-games{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;margin:14px 0}
+#entry-portal .entry-game{border:2px solid #fff;border-radius:20px;padding:13px 10px;text-align:center;text-decoration:none;color:#fff;font-weight:900;box-shadow:0 0 0 2px #ffffff55,0 8px 24px #020b3266}
+#entry-portal .entry-game strong{display:block;font:800 clamp(17px,2vw,25px) 'Baloo 2'}
+#entry-portal .entry-game small{display:block;font-size:12px}
+#entry-portal .entry-game.main{background:linear-gradient(120deg,#7b3fe4,#4d14bb)}
+#entry-portal .entry-game.math{background:linear-gradient(120deg,#6415c8,#8a3df3)}
+#entry-portal .entry-game.edu{background:linear-gradient(120deg,#08aeb8,#087a9e)}
+#entry-portal .entry-access-title{text-align:center;font:800 19px 'Baloo 2';margin:12px 0}
+#entry-portal .entry-centres{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+#entry-portal .entry-centre{background:#fff;border-radius:15px;padding:12px 7px;text-align:center;color:#0c1a4b;min-height:110px;box-shadow:0 5px 16px #020b3233;border:1px solid #ffffffa8}
+#entry-portal .entry-centre b{display:block;font:800 14px/1.15 'Baloo 2'}
+#entry-portal .entry-centre span{display:block;font-size:25px;margin-bottom:3px}
+#entry-portal .entry-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 5px 0;color:#eef2ff;font-size:13px}
+#entry-portal .entry-foot a{color:#fff;text-decoration:none;margin-left:12px}
+@media(max-width:900px){#entry-portal .entry-main{grid-template-columns:1fr 1fr}#entry-portal .entry-centres{grid-template-columns:repeat(4,1fr)}#entry-portal .entry-photo{min-height:300px}}
+@media(max-width:620px){#entry-portal{padding:8px 9px 16px}#entry-portal .entry-brandbar{padding:9px 12px}#entry-portal .entry-brand{font-size:18px}#entry-portal .entry-brand .mark{font-size:30px}#entry-portal .entry-motto{font-size:13px}#entry-portal .entry-intro{padding:14px 5px}#entry-portal .entry-main{grid-template-columns:1fr;gap:0;padding:8px;border-radius:19px}#entry-portal .entry-photo{min-height:205px;max-height:235px}#entry-portal .entry-auth{padding:15px 10px}#entry-portal .entry-games{grid-template-columns:1fr 1fr;gap:8px}#entry-portal .entry-game.main{grid-column:1/-1}#entry-portal .entry-centres{grid-template-columns:repeat(3,1fr);gap:7px}#entry-portal .entry-centre{min-height:88px;padding:9px 4px}#entry-portal .entry-centre b{font-size:12px}#entry-portal .entry-centre span{font-size:21px}#entry-portal .entry-foot{font-size:11px;justify-content:center;text-align:center}#entry-portal .entry-foot>span{width:100%}}
+</style>
 </head>
 <body class="homepage-clean">
+<div id="entry-portal" hidden aria-label="Junior School Learning Hub secure entry">
+ <div class="entry-wrap">
+  <div class="entry-brandbar"><div class="entry-brand"><span class="mark">📚</span><span>Junior School<br>Learning Hub<small>Grades 7 · 8 · 9 · CBC</small></span></div><div class="entry-motto">Learn Today. Lead Tomorrow.</div></div>
+  <div class="entry-intro"><span class="entry-chip">⭐ Kenya's CBC Learning &amp; Education Platform</span><h1>Welcome to Your <span>Learning Hub</span></h1><p>One platform for learning, teaching, games, school management and learner development.</p></div>
+  <div class="entry-main">
+   <figure class="entry-photo"><img src="/mentor-with-students.png" alt="Teacher and three learners studying together with Chemistry and school books" fetchpriority="high"><figcaption>Learning together. Growing together. 🌟</figcaption></figure>
+   <div class="entry-auth"><div class="entry-tabs"><button type="button" aria-pressed="true">↪ Sign In</button><button type="button" id="entry-create-tab">♙ Create Account</button></div>
+    <form id="entry-login-form"><div class="entry-field"><input id="entry-username" type="text" placeholder="Full name or email" autocomplete="username" required aria-label="Full name or email"></div><div class="entry-field"><input id="entry-password" type="password" placeholder="Password" autocomplete="current-password" required aria-label="Password"></div><div class="entry-forgot"><a href="/access/">Forgot password or need help?</a></div><button class="entry-submit" id="entry-login-button">↪ Sign In</button></form>
+    <div class="entry-or">or</div><button class="entry-create" type="button" id="entry-create-account">♙ Create an Account</button><div class="entry-message" id="entry-message" role="status" aria-live="polite"></div>
+   </div>
+  </div>
+  <div class="entry-games">
+   <a class="entry-game main" href="/mathquest-plus/"><strong>🎮 Learning Games</strong><small>Play · Practise · Learn · Win</small></a>
+   <a class="entry-game math" href="/mathquest-plus/"><strong>🏆 MATHQUEST+</strong><small>Mathematics challenges &amp; problem solving</small></a>
+   <a class="entry-game edu" href="/edugames-world/"><strong>🌍 EduGames World</strong><small>Educational games for all learning areas</small></a>
+  </div>
+  <div class="entry-access-title">Explore What You'll Access After Signing In</div>
+  <div class="entry-centres">
+   <div class="entry-centre"><span>📘</span><b>Learner Centre</b><small>Notes, revision &amp; quizzes</small></div>
+   <div class="entry-centre"><span>🎮</span><b>Learning Games</b><small>Play and practise</small></div>
+   <div class="entry-centre"><span>👩🏽‍🏫</span><b>Teacher Centre</b><small>Plans &amp; resources</small></div>
+   <div class="entry-centre"><span>🏫</span><b>Digital School Centre</b><small>School management</small></div>
+   <div class="entry-centre"><span>🎯</span><b>Career &amp; Excellence</b><small>Guidance &amp; growth</small></div>
+   <div class="entry-centre"><span>💻</span><b>FutureTech Academy</b><small>AI, coding &amp; technology</small></div>
+   <div class="entry-centre"><span>🎓</span><b>Online Tuition</b><small>Grades 7–9 support</small></div>
+  </div>
+  <div class="entry-foot"><span>🛡 Secure access · Personalised dashboards · Safe learning space</span><span><a href="/about-us/">About Us</a><a href="/contact-us/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms-and-conditions/">Terms</a></span></div>
+ </div>
+</div>
 <header>
 <a class="logo" href="#home">
   <img class="logo-mark" src="/favicon.svg" alt="Junior School Learning Hub logo" width="40" height="40">
@@ -3107,6 +3184,31 @@ buildQuiz();
    location.href="/access/?next="+encodeURIComponent(next);
   }
  },true);
+})();
+</script>
+<script id="JSLH_LOGIN_FIRST_GATE">
+(function(){
+ const gate=document.getElementById('entry-portal');
+ const client=window.jslhSupabase;
+ if(!gate||!client?.auth)return;
+ const msg=document.getElementById('entry-message');
+ const login=document.getElementById('entry-login-form');
+ const loginBtn=document.getElementById('entry-login-button');
+ function usernameEmail(name){return String(name||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'.').replace(/^\\.+|\\.+$/g,'')+'@learners.juniorschoollearninghub.co.ke';}
+ function showGate(session){gate.hidden=!!session;document.body.style.overflow=session?'':'hidden';if(session)document.documentElement.classList.add('jslh-authenticated');else document.documentElement.classList.remove('jslh-authenticated');}
+ client.auth.getSession().then(({data,error})=>{if(error){showGate(null);msg.textContent='Please sign in to continue.';return;}showGate(data.session);});
+ client.auth.onAuthStateChange((_event,session)=>showGate(session));
+ login.addEventListener('submit',async e=>{
+  e.preventDefault();const identity=document.getElementById('entry-username').value.trim();const password=document.getElementById('entry-password').value;
+  if(!identity||!password)return;
+  loginBtn.disabled=true;msg.style.color='#526080';msg.textContent='Signing in securely…';
+  try{const email=identity.includes('@')?identity:usernameEmail(identity);const {error}=await client.auth.signInWithPassword({email,password});if(error)throw error;msg.style.color='#147a45';msg.textContent='Welcome back! Opening your Learning Hub…';setTimeout(()=>location.reload(),250);}
+  catch(err){msg.style.color='#b42318';msg.textContent='Sign-in failed. Check your full name/email and password.';loginBtn.disabled=false;}
+ });
+ function openRegistration(){const opener=document.getElementById('homepage-account-open');if(opener)opener.click();const tab=document.getElementById('signup-tab');if(tab)setTimeout(()=>tab.click(),80);}
+ document.getElementById('entry-create-account').addEventListener('click',openRegistration);
+ document.getElementById('entry-create-tab').addEventListener('click',openRegistration);
+ document.querySelectorAll('#entry-portal .entry-games a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();msg.textContent='Sign in or create a learner account to open Learning Games.';}));
 })();
 </script>
 </body>
