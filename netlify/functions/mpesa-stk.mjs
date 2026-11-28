@@ -17,8 +17,7 @@ export default async (request) => {
 
   const supabaseUrl = Netlify.env.get("SUPABASE_URL");
 
-  const publishableKey =
-    "sb_publishable_uaOcRVaIwnvRl_wZhMhJ-Q_DhrqZyS_";
+  const publishableKey = Netlify.env.get("SUPABASE_PUBLISHABLE_KEY");
 
   const serviceKey =
     Netlify.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -89,6 +88,7 @@ export default async (request) => {
   const missing = [
     ["SUPABASE_URL", supabaseUrl],
     ["SUPABASE_SERVICE_ROLE_KEY", serviceKey],
+    ["SUPABASE_PUBLISHABLE_KEY", publishableKey],
     [isProduction ? "MPESA_PRODUCTION_CONSUMER_KEY" : "MPESA_SANDBOX_CONSUMER_KEY", consumerKey],
     [isProduction ? "MPESA_PRODUCTION_CONSUMER_SECRET" : "MPESA_SANDBOX_CONSUMER_SECRET", consumerSecret],
     [isProduction ? "MPESA_PRODUCTION_SHORTCODE" : "MPESA_SANDBOX_SHORTCODE", shortcode],
