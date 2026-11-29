@@ -1,5 +1,7 @@
 # Project 25: SMART GREENHOUSE
 
+![Labelled construction diagram](../diagrams/25-smart-greenhouse.svg)
+
 **Category:** Agriculture and environmental monitoring  
 **Level:** Junior School (Grades 7–9)  
 **Access:** Free learner and teacher research guide  
