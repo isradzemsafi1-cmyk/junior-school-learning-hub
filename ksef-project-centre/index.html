@@ -68,7 +68,7 @@ btn.addEventListener('click',async()=>{
 const number=card.querySelector('.num').textContent.match(/\d+/)[0];
 const slug={1:'smartfarm-360',2:'smart-drain-guardian',3:'ecosort-ai',4:'solartherm-aqua',5:'regenride',6:'mathquest',7:'mechasort-360',8:'aquaclean-360',9:'ecopave-360',10:'eco-sound',11:'fireguard-360',12:'aqua-guard',13:'solardry-mini',14:'erosion-shield',15:'coolbox-passive',16:'footflow',17:'sunlite-study',18:'quietclass',19:'leakalert',20:'mtaani-sound',21:'skymaker-powered-flight',22:'windpower-mini',23:'hydropower-lab',24:'solar-tracker',25:'smart-greenhouse',26:'auto-bin',27:'water-level-guard',28:'smart-traffic-light',29:'mini-electric-car',30:'maglev-demo',31:'hydraulic-lift',32:'earthquake-resistant-building',33:'bridge-strength-tester',34:'biogas-model',35:'solar-cooker',36:'smart-security-alarm',37:'automatic-street-light',38:'water-saver-tap',39:'mini-weather-station',40:'smart-poultry-monitor'}[number];title.textContent='Project '+number+': '+card.querySelector('h3').textContent;
 content.innerHTML='<p class="loading">Loading the free project guide…</p>';modal.classList.add('open');document.body.style.overflow='hidden';
-try{const response=await fetch('./projects/'+number+'-'+slug+'.md');if(!response.ok)throw new Error('Guide not found');content.innerHTML=renderMarkdown(await response.text());}
+try{const response=await fetch('./projects/'+String(number).padStart(2,'0')+'-'+slug+'.md');if(!response.ok)throw new Error('Guide not found');content.innerHTML=renderMarkdown(await response.text());}
 catch(e){content.innerHTML='<p>The project guide could not be loaded. Please check your internet connection and try again.</p>';}
 });
 });
