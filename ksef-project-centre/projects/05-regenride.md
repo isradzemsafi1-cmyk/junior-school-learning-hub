@@ -175,3 +175,52 @@ Plan a three-panel display board using the dimensions confirmed by the school SR
 - [ ] I can explain the project, its limitations and its safety controls to judges.
 
 **Integrity notice:** This guide is a research plan and report-writing framework, not a completed experiment. It does not provide fabricated results, learner photographs, approvals, signatures, consultations or references. The learner must perform the work and write conclusions from the evidence.
+
+
+---
+
+# Extended build-and-test dossier (competition preparation)
+
+## A. Dimensioned prototype specification
+A small wheeled model on a 1–2 m straight track; low-voltage DC motor/generator or hobby motor; safe wheel/axle assembly; multimeter; ruler; stopwatch; small LED/resistor load.
+
+Before construction, make a scale drawing with front, side and top views. Label every component, dimensions, materials, joining method, sensor/measurement points and the direction of flow or movement. Record the dimensions of the prototype actually built; these suggested dimensions are a starting specification, not a claim about a finished model.
+
+## B. Reproducible experimental protocol
+First test rolling distance with the generator disconnected. Then connect the motor as a generator to a known safe low-voltage load and roll the model from the same marked start using a ramp of fixed height. Repeat five times per condition. Measure voltage under load; do not use mains or human-powered road tests.
+
+Use a trial log with columns for date, trial number, independent-variable setting, controlled conditions, raw readings, faults and observer initials. Complete at least one pilot run, revise the procedure before final trials, and retain unsuccessful trials with an explanation. Randomise test order where practical to reduce order effects.
+
+## C. Required evidence and analysis
+Run distance (cm), time (s), loaded voltage (V), and LED response. Compare mean distance with/without generator; explain energy conversion and added drag. Electrical output power may be estimated only if load resistance is known: P = V²/R.
+
+For every graph, include a descriptive title, labelled axes, units, an even scale and plotted points taken directly from the raw-data sheet. Show one complete worked calculation. Present individual trial values as well as the mean; do not report only the best trial. If a phone app or low-cost sensor is used, state its limitations and calibration method.
+
+## D. Presentation-ready report content to complete after testing
+- **Abstract (write last):** 150–250 words covering the problem, aim, method, actual number of trials, key measured result and evidence-based conclusion.
+- **Introduction:** Explain the local problem using credible sources and distinguish published facts from the learner's own observations.
+- **Method:** Give exact dimensions, quantities, instrument details, settings, sequence and repeat count so another learner could reproduce the test.
+- **Results:** Insert original tables, graphs and genuine prototype photographs. Do not insert illustrative values as findings.
+- **Discussion:** Explain patterns, variation, faults, comparison with published science and limits of the model.
+- **Conclusion:** Answer the research question directly and state whether the evidence supports the hypothesis.
+- **Recommendations:** Give specific design improvements and a realistic next experiment.
+
+## E. Competition display board and live demonstration
+Use a clean three-panel layout: left—problem, background, objectives and hypothesis; centre—large labelled prototype photograph and construction diagram; right—method, key data graph, conclusion, limitations and recommendations. During the demonstration, show one safe repeatable operation and point to the exact measurement that supports the main claim. Keep a backup data sheet and spare consumables; do not rely on internet access.
+
+## F. Project-specific judging defence
+1. What is the precise problem and who experiences it?
+2. What part of this design is your own contribution rather than a copied model?
+3. Which scientific principle makes the prototype work?
+4. Show how you controlled the test and repeated it.
+5. Select one raw-data row and explain the calculation and graph.
+6. What did not work, and how did you document that honestly?
+7. What can this small prototype demonstrate—and what can it not demonstrate?
+8. What is the next improvement you would test, and how would you measure whether it helped?
+
+## G. Project-specific quality and safety gate
+Keep model on a tabletop track, guard wheels and pinch points, use low-voltage components and never attach it to a real bicycle or vehicle.
+
+A teacher must inspect the prototype and approve the risk controls before testing. Confirm current KSEF/SRC rules, report format, category requirements and deadlines with the school. Do not claim the project is field-ready, commercially certified or scientifically proven from a classroom-scale model.
+
+**Evidence status:** This added dossier makes the design and testing plan more specific. It does not supply experimental results, learner-built evidence, real receipts, approvals or completed photographs. Fill those sections only after the work has genuinely been carried out.
