@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+<title id="title">Project 4: Soil erosion control labelled construction diagram</title>
+<desc id="desc">Schematic flow diagram showing RAIN SIMULATOR, TREATED SOIL TRAY, RUNOFF + SEDIMENT JAR and the measurement Soil loss. Not to scale.</desc>
+<rect width="1000" height="560" fill="#f7f9ff"/>
+<text x="500" y="52" font-family="Arial,sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#102b55">PROJECT 4 — SOIL EROSION CONTROL</text>
+<text x="500" y="87" font-family="Arial,sans-serif" font-size="17" text-anchor="middle" fill="#425477">LABELLED MODEL LAYOUT • SCHEMATIC • NOT TO SCALE</text>
+<g stroke="#2446c7" stroke-width="4" fill="none"><path d="M285 245 H355"/><path d="M645 245 H715"/><path d="M345 235 L355 245 L345 255"/><path d="M705 235 L715 245 L705 255"/></g>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="55" y="165" width="230" height="160" rx="18" fill="#e8f0ff" stroke="#2446c7" stroke-width="3"/>
+<circle cx="170" cy="205" r="19" fill="#2446c7"/><text x="170" y="212" font-size="20" fill="white" font-weight="700">1</text>
+<text x="170" y="255" font-size="19" fill="#102b55" font-weight="700">RAIN SIMULATOR</text>
+<text x="170" y="289" font-size="14" fill="#425477">Input / starting component</text>
+<rect x="385" y="165" width="230" height="160" rx="18" fill="#e9f8f0" stroke="#16845b" stroke-width="3"/>
+<circle cx="500" cy="205" r="19" fill="#16845b"/><text x="500" y="212" font-size="20" fill="white" font-weight="700">2</text>
+<text x="500" y="255" font-size="19" fill="#14543d" font-weight="700">TREATED SOIL TRAY</text>
+<text x="500" y="289" font-size="14" fill="#426b5a">Main model / process</text>
+<rect x="715" y="165" width="230" height="160" rx="18" fill="#fff4df" stroke="#c27a13" stroke-width="3"/>
+<circle cx="830" cy="205" r="19" fill="#c27a13"/><text x="830" y="212" font-size="20" fill="white" font-weight="700">3</text>
+<text x="830" y="255" font-size="19" fill="#754707" font-weight="700">RUNOFF + SEDIMENT JAR</text>
+<text x="830" y="289" font-size="14" fill="#795d32">Output / observation</text>
+<path d="M500 325 V385" stroke="#425477" stroke-width="3" stroke-dasharray="7 6"/>
+<rect x="265" y="385" width="470" height="88" rx="14" fill="#102b55"/>
+<text x="500" y="420" font-size="16" fill="#dce7ff" font-weight="700">MEASURE AND RECORD</text>
+<text x="500" y="450" font-size="21" fill="white" font-weight="700">Soil loss</text>
+<text x="500" y="520" font-size="14" fill="#53627f">Use repeated trials • Keep controlled conditions constant • Record actual learner observations</text>
+</g></svg>
