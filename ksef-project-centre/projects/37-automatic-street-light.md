@@ -179,3 +179,50 @@ Before presenting:
 - Do not display prohibited materials or carry out work involving humans, animals, living organisms, microbial cultures, hazardous substances, unsealed food/water or unsafe apparatus unless current KSEF rules expressly permit it with qualified supervision and written approvals. When uncertain, stop and ask the school KSEF coordinator/SRC.
 
 These requirements are based on the revised June 2026 KSEF rules copy and the Ministry of Education circular introducing KSEF to Junior Schools. Rules and local implementation instructions can change; current written direction from the KSEF organising committee and your school/SRC is authoritative.
+
+
+---
+
+# Extended build-and-test dossier (competition preparation)
+
+## A. Dimensioned prototype specification
+A tabletop model with low-voltage LED, light-dependent resistor (LDR), simple transistor/controller circuit, battery holder, adjustable lamp or shaded test box, multimeter and lux meter if available.
+
+Draw front, side and top views before construction. Label dimensions, materials, component positions, connections or flow paths and exact measurement points. Record the actual prototype dimensions, mass and any changes from this plan.
+
+## B. Reproducible experimental protocol
+Change ambient illuminance in measured steps by adjusting a safe lamp distance or aperture; record lux, LDR/controller reading and LED on/off state. Test three threshold settings with five repeats each, keeping circuit and lamp constant. Compare automatic operation with a manually switched baseline.
+
+Conduct a pilot test before collecting final data. Use at least five repeats per condition where practical; use matched independent specimens when the apparatus cannot be reset reliably. Change one main variable at a time. Record dates, instrument resolution, settings, environmental conditions, faults and every raw observation. Retain unsuccessful trials with explanations.
+
+## C. Data processing and evidence
+Switch-on lux, switch-off lux, response time and successful cycles. Calculate success rate; plot illuminance against sensor output. Identify hysteresis if on/off thresholds differ. Phone lux readings are approximate.
+
+Present one raw-data row per trial, with units. Calculate means and ranges and show one worked calculation using original measurements. Graph the independent variable against the dependent variable with a title, labelled axes and units. Include genuine photographs of the actual construction and experiment, not just the supplied schematic.
+
+## D. Research report to complete after testing
+- **Abstract:** Write last, in 150–250 words, using the real method, trial count, principal measured result and conclusion.
+- **Background:** Explain the relevant science in your own words and cite at least three sources actually consulted.
+- **Methodology:** Give exact dimensions, quantities, equipment, settings, steps and repeat count so another learner can reproduce the work.
+- **Results:** Insert original data, calculations, graphs and genuine photographs only.
+- **Discussion:** Explain trends, variation, faults, limitations and comparison with published science.
+- **Conclusion:** Answer the research question and state whether the evidence supports the hypothesis.
+- **Recommendations:** Propose measurable improvements and the next experiment.
+
+## E. Display board and live demonstration
+Use three panels: left—problem, background, aim, objectives and hypothesis; centre—large labelled image of the actual prototype and construction drawing; right—method, selected raw data, graph, conclusion, limitations and recommendations. Demonstrate one safe repeatable operation and keep the raw notebook, risk assessment and backup printouts available for judges.
+
+## F. Judges' questions
+1. What practical problem does the project investigate?
+2. What is your own design contribution?
+3. Explain the science behind the model.
+4. How did you control the test and repeat it?
+5. Show one original reading and work through its calculation.
+6. What failed or changed during testing?
+7. What does your model prove, and what does it not prove?
+8. What is the next improvement you would investigate?
+
+## G. Project-specific safety boundary
+Battery power only, LED only, avoid staring at lamps, keep wires insulated and no mains-powered circuit construction by learners.
+
+Teacher inspection and required school/SRC review must be completed before testing. Confirm current KSEF category rules, report format and deadlines with the school. This guide is a detailed research plan, not a completed experiment, certified device or substitute for learner-generated evidence.
