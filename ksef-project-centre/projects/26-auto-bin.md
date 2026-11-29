@@ -156,3 +156,21 @@ Use approved textbooks, reliable science education sources, official guidance an
 Confirm that the learner understands and can explain the work, data are original and traceable, the apparatus is safe, the report matches the actual experiment, sources are cited and required school/SRC approvals are complete. Real authorised people must provide any signatures or approvals; this guide does not supply them.
 
 **Important:** This is a learning and research-planning guide, not an official KSEF approval, completed report, safety certificate or guarantee of competition eligibility. Check current KSEF rules and school guidance before construction and exhibition.
+
+
+## 28. KSEF 2026 submission compliance checklist
+
+Use this guide to plan and conduct the investigation, but prepare the final competition write-up in the format required by the revised KSEF rules and the instructions issued by your school and local organising committee. The June 2026 KSEF rules copy specifies a **maximum of 20 pages for the Junior category**, **font size 12**, and an **abstract of not more than 250 words**. Confirm the latest version with the school KSEF coordinator before printing.
+
+The final write-up should include the required preliminary information (cover page, plagiarism form, learner declaration and table of contents), abstract, introduction/background with literature review, project objectives, methodology, results and discussion, conclusion and references. Use the longer sections in this online guide as preparation notes; condense and organise them into the required final report rather than submitting every planning prompt as a separate chapter. Include diagrams, tables and appendices only as permitted within the page limit and the organisers' instructions.
+
+Before presenting:
+- Submit the research plan to the teacher before experimentation and obtain the required school/SRC review and approval. Do not assume that this guide is an approval.
+- Complete genuine learner declarations and plagiarism documentation. Never copy another project, fabricate measurements or claim another person's design as original work.
+- Maintain and bring the original research book/data portfolio, including dated raw data, calculations, design changes and evidence of the learner's own work.
+- Prepare the required display board/booth and ensure every photograph and result represents work actually completed.
+- For Junior School, prepare for the **15-minute oral interaction** described in the current KSEF guidance. Be ready to explain the problem/objectives, apparatus, procedures, variables, data, results, conclusion and recommendations. The event organiser's timetable takes precedence over the practice timings in this guide.
+- Use English or Kiswahili as directed by the organisers, and follow the official category and registration instructions for the current edition.
+- Do not display prohibited materials or carry out work involving humans, animals, living organisms, microbial cultures, hazardous substances, unsealed food/water or unsafe apparatus unless the relevant KSEF rules expressly permit it with the required qualified supervision and written approvals. When uncertain, stop and ask the school KSEF coordinator/SRC before proceeding.
+
+These requirements are based on the revised June 2026 KSEF rules copy and the Ministry of Education circular introducing KSEF to Junior Schools. Rules and local implementation instructions can change; the current written direction from the KSEF organising committee and your school/SRC is authoritative.
