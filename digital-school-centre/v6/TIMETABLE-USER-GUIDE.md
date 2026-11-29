@@ -6,7 +6,7 @@ The timetable workspace follows the school-planning workflow represented by the 
 ## Set up a school timetable
 1. Open `app/timetable.html` from the V6 workspace.
 2. Configure the school days, lesson periods, lesson duration, start time, short break and lunch break.
-3. Add teachers and set weekly, daily and consecutive-period limits.
+3. Add teachers, enter their qualified learning areas, and set weekly, daily and consecutive-period limits.
 4. Add each grade/stream and its home classroom.
 5. Add weekly subject requirements, assigning a qualified teacher and room where applicable.
 6. Generate the timetable. Review unplaced periods and workload warnings.
