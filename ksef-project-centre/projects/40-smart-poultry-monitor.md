@@ -1,12 +1,161 @@
 # Project 40: SMART POULTRY MONITOR
 
-Test non-invasive temperature/humidity monitoring and alerts in a model enclosure, without live birds.
+**Research category:** Agricultural technology and animal welfare  
+**Target level:** Junior School, Grades 7–9  
+**Access:** Free learner and teacher guide  
+**Estimated budget:** KES 350–600; reuse cardboard and borrow meter. Prices are indicative only; verify local prices and retain receipts.
 
-## Research status
-Research-ready project plan; not a completed experiment and contains no fabricated results.
+## 1. Project overview and abstract plan
+Build a non-living model monitor and test sensor/alert behaviour without live birds. This document is a detailed research plan, not a completed report. Write the abstract after the experiment. In 150–250 words summarise the problem, objective, method and number of trials, actual key results with units, evidence-based conclusion and recommendation. Never invent results.
 
-## Learner work
-Define a measurable question and hypothesis; identify independent, dependent and controlled variables; use safe locally available materials; conduct repeat trials; preserve original measurements with units; analyse actual results; discuss uncertainty and limitations; maintain dated journal entries, photographs of actual work, cost records and references.
+## 2. Background and scientific principles
+Research the scientific concepts using approved textbooks, credible science education sources and equipment manuals. Explain the principles in your own words, define technical terms and cite each source. Separate established scientific facts from the relationship your own experiment will test. Explain why the question matters locally without claiming a small model solves a full-scale problem.
 
-## Safety and approval
-Obtain teacher/patron and SRC review before experimentation. Use low-risk classroom methods only. Do not use mains electricity, unsafe pressure systems, hazardous chemicals, biological cultures, live animals or human participants. Seek qualified supervision if scope changes.
+## 3. Statement of the problem
+Describe the practical issue, who is affected and what is not yet understood. Narrow it to a measurable question that can be investigated safely with available resources. Identify what the model can and cannot represent.
+
+## 4. Research question
+Can a low-voltage sensor model detect preset temperature/humidity thresholds in a simulated poultry house and activate an alert consistently?
+
+## 5. Objectives
+**General objective:** Build a non-living model monitor and test sensor/alert behaviour without live birds.
+
+**Specific objectives:**
+- Design and construct a safe, low-cost model using locally available materials.
+- Change the independent variable systematically and control relevant conditions.
+- Measure the dependent variable using suitable instruments and units.
+- Conduct repeated trials, organise original data and analyse patterns.
+- Identify limitations and propose evidence-based improvements.
+
+## 6. Hypothesis
+Before testing, write a prediction about how the independent variable may affect the dependent variable and explain the scientific reason. A hypothesis is a prediction, not a result.
+
+## 7. Variables
+- **Independent variable:** Simulated condition or sensor position.
+- **Dependent variable:** Temperature, humidity, alert activation and response time.
+- **Controlled variables:** Sensor, model size, height, threshold setting, duration, power and ambient conditions.
+Explain how each will be kept constant and record any unavoidable changes.
+
+## 8. Materials, equipment and budget
+**Suggested materials:** cardboard model house, temperature/humidity sensor, low-voltage controller, LED/buzzer, battery, borrowed reference instrument.  
+Prepare an itemised list with quantities, actual prices, total cost, source and whether each item is purchased, borrowed or reused. The budget above is an estimate, not a supplier quotation. Do not choose unsafe substitutes to reduce costs.
+
+## 9. Design and construction
+**Design description:** Build empty cardboard model only; no birds, feathers, manure or biological material. Mount sensor at marked height. Connect battery-powered alert. Thresholds are demonstration settings, not animal-care standards.
+
+Before construction, draw a neat labelled diagram. Show dimensions, materials, components, wiring or flow direction where relevant, sensor location, measurement points and the independent variable. Add front and side/top views when useful. Give the diagram a title, scale or dimensions, units and a key. Keep photographs of the learner's actual construction.
+
+## 10. Detailed experimental methodology
+Record baseline readings for ten minutes. Compare sensor with reference. Test safe naturally different room conditions or teacher-approved gradual changes; do not heat sensor directly. Record threshold crossing, alert time and reset. Repeat five times if conditions can be recreated.
+
+**Fair-testing and quality requirements**
+1. Obtain teacher/school approval and complete the risk assessment before starting.
+2. Conduct a pilot test and label pilot data separately.
+3. Use at least five repeated trials per condition where practical; explain any smaller sample.
+4. Change only one independent variable at a time.
+5. Keep timing, measurement method, instruments and starting conditions consistent.
+6. Record each observation immediately with date, time, trial number and units.
+7. Never alter or discard inconvenient readings. Explain and retain any invalid trial.
+8. Record instrument resolution, environmental conditions, faults and method changes.
+
+## 11. Blank data collection sheet
+Copy the table into the research notebook. Add rows as needed. Do not fill it with predicted or invented readings.
+
+| Trial | Sensor position | Temp °C | RH% | Set threshold | Alert? | Response s | Reference/notes |
+|---|
+| Actual observation: ______________________________ |
+| Actual observation: ______________________________ |
+| Actual observation: ______________________________ |
+| Actual observation: ______________________________ |
+| Actual observation: ______________________________ |
+
+**Observation and troubleshooting record**
+
+| Date/time | Apparatus condition | Environmental conditions | Problem or adjustment | Learner initials |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+
+## 12. Data processing, calculations and graphs
+Sensor difference = reading−reference. Response time = alert time−threshold crossing. Alert success %=correct alerts/tests×100. Plot readings over time and mark threshold.
+
+Show every calculation using your own measured values, formula, substitution, answer and units. Calculate mean and range where appropriate. Label graphs with a title, axes, units and suitable scale. Explain patterns and avoid claims beyond what the experiment measured.
+
+## 13. Results
+Present completed data tables, calculations, graphs and photographs of the actual experiment. Report what was measured without exaggeration. Include unusual findings and results that do not support the hypothesis.
+
+## 14. Discussion
+Explain patterns using the scientific principles in the background section. Compare conditions fairly and refer to actual values. Discuss possible sources of error, instrument resolution, environmental variation, construction differences and repeatability. Do not claim cause and effect if the design did not control the relevant factors.
+
+## 15. Conclusion
+Answer the research question using evidence. State whether the results support, partly support or do not support the hypothesis. Mention the main measured pattern and limitations. Do not introduce new data.
+
+## 16. Recommendations and applications
+Recommend improvements supported by evidence. Identify what should be tested next and what further validation would be required before real-world use. State clearly that a classroom model is not a certified commercial or public safety system.
+
+## 17. Project-specific safety and risk assessment
+No live animals or trials. Low-voltage only; dry electronics; no hot surfaces; no animal welfare claims or veterinary threshold advice.
+
+Complete this risk table with the supervising teacher:
+
+| Hazard | Possible harm | Control measure | Responsible person |
+|---|---|---|---|
+| Tools/cutting | Cuts or punctures | Teacher supervision, safe tools, protective equipment | |
+| Electrical components | Short circuit, heat or shock | Battery-powered low voltage only; inspect connections; no mains | |
+| Moving/unstable parts | Pinch, impact or falling parts | Secure apparatus; keep hands clear; stop if unstable | |
+| Water/heat/weather (if relevant) | Slips, burns or exposure | Small quantities, stable tray, supervision, stop in unsafe conditions | |
+| Workspace | Trips or damage | Keep area tidy and materials stored safely | |
+
+## 18. Environmental and ethical considerations
+Reuse and recycle suitable materials, minimise water and energy use and dispose of batteries/electronics through appropriate collection channels. Do not involve human participants, live animals, biological cultures or hazardous substances. Refer any proposed change that introduces such activities to the school and required SRC review before work begins.
+
+## 19. Limitations
+Record actual limitations such as sample size, instrument precision, model scale, material variation, weather, time or other constraints. Explain how each affects the conclusion. Do not hide failed trials or unexpected results.
+
+## 20. Suggested four-week timeline
+| Week | Activity | Evidence to retain |
+|---|---|---|
+| 1 | Background research, question, objectives, hypothesis, variables, design and risk review | Dated notes, source list, approval record |
+| 2 | Collect materials, construct model and pilot test | Receipts, diagrams, construction photographs, pilot notes |
+| 3 | Conduct repeated trials and record observations | Original raw-data sheets, journal and photographs |
+| 4 | Analyse data, prepare report and practise presentation | Calculations, graphs, report and board draft |
+
+Adapt the schedule to the school calendar and approval requirements.
+
+## 21. Research journal and portfolio
+Keep dated records of the original idea, background reading, full source details, sketches, design changes, teacher feedback, approvals, materials and actual costs, pilot tests, original raw measurements, photographs of actual work, calculations, graphs, failed trials, troubleshooting, conclusions and reflection. Keep original data available for judges.
+
+## 22. Final research report structure
+Title page; abstract; introduction/background; problem statement; research question; objectives; hypothesis; variables; materials and budget; design and methodology; results; analysis; discussion; conclusion; recommendations; limitations; risk assessment; references; appendices with raw data and selected photographs. Follow current official competition instructions if they prescribe a different format.
+
+## 23. KSEF display-board preparation
+- **Left panel:** problem, background, question, objectives, hypothesis and variables.
+- **Centre panel:** labelled design, construction photographs, method and safety controls.
+- **Right panel:** original data, calculations, graphs, discussion, conclusion, limitations and recommendations.
+
+Use readable headings and labelled photographs. Display only work actually completed by the learner. Keep the research journal and additional evidence available.
+
+## 24. Fifteen-minute oral presentation
+Suggested practice timing: 1 minute introduction/problem; 2 minutes background and question; 2 minutes objectives, hypothesis and variables; 3 minutes design, demonstration and method; 3 minutes original results and graphs; 2 minutes conclusion and limitations; 2 minutes transition and questions. Adjust to the actual competition schedule.
+
+## 25. Questions to prepare for from judges
+1. What problem did you investigate and why?
+2. What scientific principle explains your model?
+3. What did you change, measure and control?
+4. How did you ensure a fair test?
+5. How many trials did you conduct and why?
+6. What does your graph show?
+7. Which result surprised you?
+8. What were your main sources of error?
+9. What safety precautions did you take?
+10. What would you improve?
+11. What is original about your investigation?
+12. What evidence supports your conclusion?
+
+## 26. References and citation
+Use approved textbooks, credible science education sources, official guidance and equipment manuals. Record author/organisation, year, title, publisher or website and access date. Cite sources wherever information is used. Do not copy another learner's report, data or photographs.
+
+## 27. Learner and supervisor final check
+Confirm the learner understands and can explain every part, the data are original and traceable, the apparatus is safe, the report matches the actual experiment, sources are cited and required school/SRC approvals are complete. Only real authorised people may provide signatures or approvals.
+
+**Important:** This is a learning and research-planning guide, not an official KSEF approval, completed report, safety certificate or guarantee of competition eligibility. Check current KSEF rules and school guidance before construction and exhibition.
