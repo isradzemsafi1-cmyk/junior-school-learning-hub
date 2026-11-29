@@ -1,5 +1,7 @@
 # Project 34: BIOGAS MODEL
 
+![Labelled construction diagram](../diagrams/34-biogas-model.svg)
+
 **Research category:** Renewable-energy education and gas-volume measurement  
 **Target level:** Junior School, Grades 7–9  
 **Access:** Free learner and teacher guide  
