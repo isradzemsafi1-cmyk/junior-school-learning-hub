@@ -1,17 +1,158 @@
 # Project 27: WATER LEVEL GUARD
 
-Low-voltage tank-level indicator; compare actual water height with sensor trigger points and repeatability.
+**Category:** Water conservation and instrumentation  
+**Level:** Junior School (Grades 7–9)  
+**Access:** Free learner and teacher research guide  
+**Indicative budget:** KES 250–450. Prices vary by supplier; borrow school equipment and retain receipts.
 
-## Research status
-Research-ready project plan. This is not a completed experiment and contains no fabricated results.
+## 1. Project overview and abstract plan
+Build an indicator and compare actual water height with trigger points. This is a project plan, not a completed investigation. Write the abstract only after collecting and analysing your own data. In 150–250 words summarise the problem, objective, method and number of trials, key measured results with units, evidence-based conclusion and recommendation. Do not invent results.
 
-## Learner requirements
-- Define a measurable research question and hypothesis.
-- Use safe, locally available materials and obtain teacher/SRC review before experimentation.
-- Identify independent, dependent and controlled variables.
-- Conduct repeated trials and preserve all original measurements with units.
-- Analyse actual results, discuss uncertainty and limitations, and draw conclusions supported by evidence.
-- Maintain dated journal entries, photographs of actual work, cost records and references.
+## 2. Background and scientific principles
+Research the science behind the project using approved textbooks, credible educational sources and equipment manuals. Explain the key principles in your own words, define technical terms and cite each source. Distinguish established scientific knowledge from the question your own experiment tests. Explain why the investigation is useful in a local school or community context without claiming the prototype solves a full-scale problem.
 
-## Safety and scope
-Use low-risk classroom methods only. Do not use mains electricity, unsafe pressure systems, hazardous chemicals, biological cultures, live animals or human participants. Seek qualified supervision and SRC approval if the scope changes.
+## 3. Problem statement
+Identify the practical issue, who is affected and what is not yet understood. Narrow the problem to something measurable with the materials and time available. State the limitations of a classroom-scale model.
+
+## 4. Research question
+How accurately and repeatably does a low-voltage sensor indicate known water heights in a transparent model tank?
+
+## 5. Objectives
+**General objective:** Build an indicator and compare actual water height with trigger points.
+
+**Specific objectives:**
+- Design and construct a safe, low-cost model using locally available materials.
+- Change the independent variable systematically and keep other relevant conditions constant.
+- Measure the dependent variable using appropriate instruments and units.
+- Repeat trials, organise original data, analyse patterns and communicate findings.
+- Identify limitations and recommend evidence-based improvements.
+
+## 6. Hypothesis
+Write a testable prediction before the experiment begins. State the expected relationship between the independent and dependent variables and explain briefly why the scientific background suggests that relationship. The hypothesis is not a result.
+
+## 7. Variables
+- **Independent variable:** Water height during filling/draining.
+- **Dependent variable:** Trigger height and indicator state.
+- **Controlled variables:** Tank shape, sensor position, filling rate, water temperature, circuit and reference zero.
+Explain how each controlled variable will be kept constant. If one changes, record it and explain its possible effect.
+
+## 8. Materials and equipment
+**Suggested materials:** clear plastic container, low-voltage level sensor/float switch, battery LEDs/buzzer, ruler, measuring jug, tray.  
+Make a complete itemised list before purchasing. Record quantity, actual unit price, total cost, source and whether each item was bought, borrowed or reused. The budget above is indicative, not a quotation. Do not use unsafe substitutes.
+
+## 9. Design and construction
+**Design description:** Place a small transparent tank in a tray. Mark a zero point and known heights. Mount sensors at selected levels; keep all wires, battery and connections above maximum waterline and splash-protected.
+
+Before construction, draw a labelled diagram showing dimensions, components, connections, direction of movement or flow, sensor position, measurement points and the independent variable. Include front and side/top views where useful. Label the drawing with a title, units and a key. Photograph the actual construction stages; do not use a downloaded image as evidence of your own prototype.
+
+## 10. Experimental methodology
+Add water in measured increments, record height when indicator changes. Repeat five fill cycles. If sensor resets, record drain threshold separately. Keep filling rate and sensor location constant; note bubbles/waves.
+
+**Quality-control rules**
+1. Obtain teacher/school approval and complete a risk assessment before construction or testing.
+2. Conduct a pilot test to check the apparatus and data sheet; label pilot results separately.
+3. Use at least five repeated trials per condition where practical. Explain any smaller sample.
+4. Change one independent variable at a time.
+5. Keep measurement tools, timing, starting conditions and procedure consistent.
+6. Record every observation immediately with date, time, trial number and units.
+7. Never change or discard inconvenient readings. Explain and retain any invalid trial.
+8. Record instrument resolution, environmental conditions, faults and adjustments.
+
+## 11. Blank data collection sheet
+Copy this table into the learner's research notebook. Add rows for all trials. Leave it blank until the experiment is performed.
+
+| Cycle | Sensor threshold | Fill/drain | Actual trigger height cm | Indicator state | Notes |
+|---|
+| Actual observation: ______________________________ |
+| Actual observation: ______________________________ |
+| Actual observation: ______________________________ |
+| Actual observation: ______________________________ |
+| Actual observation: ______________________________ |
+
+**Observation and troubleshooting log**
+
+| Date/time | Apparatus condition | Environmental conditions | Problem/adjustment | Learner initials |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+
+## 12. Data analysis and graphs
+Mean trigger height, range and error from target mark. Plot cycle against trigger height. Discuss hysteresis, water movement and sensor resolution.
+
+For every calculation show the formula, substitute your actual measured values, show the answer and include units. Calculate mean and range where appropriate. Label each graph with a title, axes, units and scale. Explain what the graph shows; do not claim that a pattern proves more than the experiment tested.
+
+## 13. Results and discussion
+Present original data tables, calculations, graphs and photographs of the actual experiment. In the results section report what was measured without exaggeration. In the discussion explain patterns using the scientific principles, compare conditions fairly and discuss unexpected findings. Include evidence that does not support the hypothesis. Discuss measurement uncertainty, instrument resolution, environmental variation and construction differences.
+
+## 14. Conclusion
+Answer the research question directly using the evidence. State whether the results support, partly support or do not support the hypothesis. Mention the most important measured pattern and the limits of the conclusion. Do not introduce new data.
+
+## 15. Recommendations and applications
+Recommend specific improvements supported by the findings. Identify what should be tested next, what equipment could improve accuracy and what additional evidence would be required before real-world use. Clearly distinguish an educational model from a certified product or system.
+
+## 16. Project-specific safety and risk assessment
+Battery circuits only; electronics kept dry and above tank; no drinking test water; wipe spills; adult supervision.
+
+Complete this risk table with the supervising teacher before starting:
+
+| Hazard | Possible harm | Control measure | Responsible person |
+|---|---|---|---|
+| Tools/cutting (if applicable) | Cuts | Teacher supervision, safe tools, protective equipment | |
+| Electrical parts (if applicable) | Short circuit, heat or shock | Battery-powered low voltage only; inspect connections; no mains | |
+| Moving/unstable parts | Pinch, impact or falling parts | Secure apparatus; keep hands clear; stop if unstable | |
+| Water/heat/outdoor exposure (if applicable) | Slips, burns or weather exposure | Small quantities, stable tray, supervision, stop in unsafe conditions | |
+| Work area | Trips or accidental damage | Keep area tidy and store materials safely | |
+
+## 17. Environmental and ethical considerations
+Reuse and recycle suitable materials, minimise water and energy use and dispose of batteries/electronics through appropriate collection channels. Do not involve human participants, live animals, biological cultures or hazardous substances. Any proposed change that introduces these must be referred to the school and relevant SRC review before work begins.
+
+## 18. Limitations
+Record the actual limitations encountered: sample size, instrument precision, model scale, material variation, changing weather, limited time or other constraints. Explain how each limitation affects the strength or generalisability of the conclusion. Do not hide failures.
+
+## 19. Suggested four-week timeline
+| Week | Activity | Evidence |
+|---|---|---|
+| 1 | Background reading, question, objectives, hypothesis, variables, design and risk review | Dated notes, source list, approved risk review |
+| 2 | Collect materials, construct model and conduct pilot test | Receipts, drawings, build photographs, pilot notes |
+| 3 | Conduct repeated trials and record observations | Original raw-data sheets, journal, photographs |
+| 4 | Analyse data, prepare report and practise presentation | Calculations, graphs, final report and board draft |
+
+Adjust the timeline to the school calendar and required approval process.
+
+## 20. Research journal and portfolio
+Maintain dated records of the idea, background reading, source list, original sketches, design changes, teacher feedback, approvals, materials and actual expenditure, pilot tests, raw measurements, photographs of actual work, calculations, graphs, failed trials, troubleshooting, conclusions and reflection. Keep the original data sheets available for judges.
+
+## 21. Final research report structure
+Title page; abstract; introduction/background; problem statement; research question; objectives; hypothesis; variables; materials and budget; design and methodology; results; analysis; discussion; conclusion; recommendations; limitations; safety/risk assessment; references; appendices with raw data and selected photographs. Follow the current official competition format if it differs.
+
+## 22. Display-board preparation
+- **Left panel:** problem, background, question, objectives, hypothesis and variables.
+- **Centre panel:** labelled design, construction photographs, method and safety measures.
+- **Right panel:** original data, calculations, graphs, discussion, conclusion, limitations and recommendations.
+
+Use readable headings and labelled photographs. Display only work actually completed by the learner; keep the research journal and additional evidence available.
+
+## 23. Fifteen-minute oral presentation
+Suggested practice allocation: 1 minute introduction/problem; 2 minutes background and question; 2 minutes objectives, hypothesis and variables; 3 minutes design, demonstration and method; 3 minutes original results and graphs; 2 minutes conclusion and limitations; 2 minutes for transition and questions. Adapt to the actual KSEF schedule and judges' instructions.
+
+## 24. Questions to prepare for
+1. What problem did you investigate and why?
+2. What scientific principle explains your model?
+3. What did you change, measure and control?
+4. How did you ensure fair testing?
+5. How many trials did you conduct and why?
+6. What does your graph show?
+7. Which result surprised you?
+8. What were your main sources of error?
+9. What safety precautions did you take?
+10. What would you improve?
+11. What is original about your investigation?
+12. What evidence supports your conclusion?
+
+## 25. References and citation
+Use approved textbooks, reliable science education sources, official guidance and equipment manuals. Record author/organisation, year, title, publisher or website and access date. Cite information where it is used. Do not copy another learner's report, data or photographs.
+
+## 26. Learner and supervisor final check
+Confirm that the learner understands and can explain the work, data are original and traceable, the apparatus is safe, the report matches the actual experiment, sources are cited and required school/SRC approvals are complete. Real authorised people must provide any signatures or approvals; this guide does not supply them.
+
+**Important:** This is a learning and research-planning guide, not an official KSEF approval, completed report, safety certificate or guarantee of competition eligibility. Check current KSEF rules and school guidance before construction and exhibition.
