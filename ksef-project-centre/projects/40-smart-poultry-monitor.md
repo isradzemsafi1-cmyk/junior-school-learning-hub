@@ -1,5 +1,7 @@
 # Project 40: SMART POULTRY MONITOR
 
+![Labelled construction diagram](../diagrams/40-smart-poultry-monitor.svg)
+
 **Research category:** Agricultural technology and animal welfare  
 **Target level:** Junior School, Grades 7–9  
 **Access:** Free learner and teacher guide  
