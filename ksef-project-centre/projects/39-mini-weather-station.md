@@ -1,5 +1,7 @@
 # Project 39: MINI WEATHER STATION
 
+![Labelled construction diagram](../diagrams/39-mini-weather-station.svg)
+
 **Research category:** Meteorology and environmental data  
 **Target level:** Junior School, Grades 7–9  
 **Access:** Free learner and teacher guide  
