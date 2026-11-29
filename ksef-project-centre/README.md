@@ -1,6 +1,6 @@
 # KSEF Project Centre — expanded collection
 
-The expanded collection contains 40 project concepts: the existing 21-project collection and 19 additional independent research-ready plans numbered 22–40. New project documents are maintained in the companion collection archive.
+The expanded collection contains 40 project concepts: the existing 21-project collection and 19 additional independent research-ready plans numbered 22–40. Project guides 22–40 are published in `projects/` and are readable directly from the KSEF Project Centre at no cost. Select **Open project guide** on a project card.
 
 | No. | Project | Investigation |
 |---:|---|---|
@@ -24,4 +24,4 @@ The expanded collection contains 40 project concepts: the existing 21-project co
 | 39 | MINI WEATHER STATION | Low-cost temperature, humidity and rainfall station; compare readings with reference instruments over several days. |
 | 40 | SMART POULTRY MONITOR | Non-invasive model poultry-house monitor; test temperature/humidity sensing and alert response without live birds. |
 
-**Integrity note:** These are proposed project plans, not completed experimental reports. Learners must conduct original experiments, collect and analyse their own data, maintain dated portfolios and obtain school/SRC approval. The KSh 2,000 checkout and protected download are not enabled in this repository change; do not advertise a live payment flow until private storage and server-side entitlement download have been implemented and tested.
+**Integrity note:** These are proposed project plans, not completed experimental reports. Learners must conduct original experiments, collect and analyse their own data, maintain dated portfolios and obtain school/SRC approval. Access is free: no checkout, payment, ZIP entitlement or learner-account purchase is required to read the published guides.
