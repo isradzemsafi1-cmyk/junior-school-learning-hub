@@ -176,3 +176,50 @@ Before presenting:
 - Do not display prohibited materials or carry out work involving humans, animals, living organisms, microbial cultures, hazardous substances, unsealed food/water or unsafe apparatus unless the relevant KSEF rules expressly permit it with the required qualified supervision and written approvals. When uncertain, stop and ask the school KSEF coordinator/SRC before proceeding.
 
 These requirements are based on the revised June 2026 KSEF rules copy and the Ministry of Education circular introducing KSEF to Junior Schools. Rules and local implementation instructions can change; the current written direction from the KSEF organising committee and your school/SRC is authoritative.
+
+
+---
+
+# Extended build-and-test dossier (competition preparation)
+
+## A. Dimensioned prototype specification
+A 25–35 cm lightweight chassis, four wheels and axles, low-voltage DC motor, matching battery holder, switch, wires, ruler/tape measure, stopwatch and measured washers or clay for added mass.
+
+Prepare dimensioned top, side and front sketches before building. Label every component, materials, joining points, power source, movement/flow direction and exact measurement locations. Record the dimensions and mass of the actual prototype; do not claim these suggested specifications are completed construction.
+
+## B. Reproducible experimental protocol
+Build a straight 3–5 m track with fixed start/finish marks. Test baseline mass and three measured added masses placed at the same chassis location. Use the same battery set and release method without pushing; run five trials per mass. Repeat the baseline at the end to check battery weakening.
+
+Conduct a pilot run, then at least five repeated trials per condition where practical. Change one independent variable at a time. Record instrument resolution, settings, date, environmental conditions, all raw observations and any faults. Retain failed trials and explain exclusions transparently. Randomise condition order where practical.
+
+## C. Data analysis and evidence requirements
+Travel time (s), distance (m), speed = distance/time (m/s), total mass (g), wheel slip and alignment observations. Compare mean speed and range; discuss friction and battery voltage. Do not claim road-vehicle performance.
+
+Use raw-data tables with units and one row per trial. Show formulas, one worked calculation using the learner's actual readings, means and ranges. Graph the independent variable against the measured dependent variable with a clear title, labelled axes, units and sensible scale. Include genuine photographs of construction, test setup and the learner's actual prototype.
+
+## D. Final research report to complete after testing
+- **Abstract:** Write last (150–250 words); state the real problem, aim, method, trial count, key measured result and evidence-based conclusion.
+- **Background and literature:** Explain the science in your own words and cite at least three sources actually consulted.
+- **Methodology:** Give dimensions, quantities, equipment specifications, settings, sequence and repeat count so another learner can reproduce the test.
+- **Results:** Present original data, calculations, graphs and genuine photographs without invented values.
+- **Discussion:** Explain patterns, variability, unexpected results, measurement limits and comparison with published science.
+- **Conclusion:** Answer the research question and state whether the actual evidence supports the hypothesis.
+- **Recommendations:** Give measurable next steps and realistic design improvements.
+
+## E. Competition display board and demonstration
+Three-panel layout: left—problem, background, aim, objectives and hypothesis; centre—large labelled photograph/drawing of the actual prototype; right—method, key results graph, conclusion, limitations and recommendations. Demonstrate one safe, repeatable operation. Keep printed raw data, calculations, risk assessment and a backup explanation available for judges.
+
+## F. Likely judges' questions
+1. What exact need does the project address?
+2. Which feature did you design or improve yourself?
+3. Explain the science behind the model.
+4. How did you keep the comparison fair?
+5. Show one original reading and the calculation based on it.
+6. What went wrong during construction or testing, and what did you learn?
+7. What does this model demonstrate and what can it not prove?
+8. What would you test next to improve the design?
+
+## G. Project-specific safety boundary
+Battery-powered low voltage only; guard gears, keep fingers/hair away from wheels, secure battery, avoid short circuits and use a clear indoor track.
+
+Obtain teacher inspection and required school/SRC review before testing. Confirm current KSEF rules, category requirements, report format and deadlines with the school. This dossier is a detailed research framework, not a completed experiment, certified product or substitute for genuine learner evidence.
