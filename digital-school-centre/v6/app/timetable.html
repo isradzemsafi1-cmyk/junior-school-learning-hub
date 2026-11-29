@@ -24,9 +24,10 @@
 <section id="config" class="panel"><h2>1. School timetable configuration</h2><div class="grid">
 <div class="field"><label>School days</label><select id="days"><option value="5">Mondayâ€“Friday</option><option value="6">Mondayâ€“Saturday</option><option value="7">Mondayâ€“Sunday</option></select></div>
 <div class="field"><label>Periods per day</label><input id="periods" type="number" min="2" max="16" value="8"></div><div class="field"><label>Lesson duration (minutes)</label><input id="duration" type="number" min="15" max="180" value="40"></div><div class="field"><label>Start time</label><input id="start" type="time" value="08:00"></div><div class="field"><label>Break after period</label><input id="breakAfter" type="number" min="0" max="16" value="3"></div><div class="field"><label>Break duration (minutes)</label><input id="breakMin" type="number" min="0" max="180" value="20"></div><div class="field"><label>Lunch after period (0 = none)</label><input id="lunchAfter" type="number" min="0" max="16" value="6"></div><div class="field"><label>Lunch duration (minutes)</label><input id="lunchMin" type="number" min="0" max="180" value="40"></div></div><p class="muted">Break and lunch are time gaps, not teaching periods. The generator uses day/period slots and exports period start/end times.</p><div class="actions no-print"><button class="btn" onclick="saveSettings()">Save settings</button></div></section>
-<section id="inputs" class="panel hidden"><h2>2. Teachers and teaching groups</h2><div class="grid"><div class="field"><label>Teacher name</label><input id="teacherName" placeholder="e.g. A. Wanjiku"></div><div class="field"><label>Weekly maximum periods</label><input id="teacherMax" type="number" min="1" max="70" value="30"></div></div><div class="actions no-print"><button class="btn" onclick="addTeacher()">Add teacher</button></div><div id="teachersTable"></div><hr><div class="grid"><div class="field"><label>Grade / class</label><input id="className" placeholder="Grade 8"></div><div class="field"><label>Stream</label><input id="classStream" placeholder="East"></div><div class="field"><label>Room / home classroom</label><input id="classRoom" placeholder="Room 8E"></div><div class="field"><label>Maximum periods per day</label><input id="classDaily" type="number" min="1" max="16" value="8"></div></div><div class="actions no-print"><button class="btn" onclick="addClass()">Add class / stream</button></div><div id="classesTable"></div></section>
+<section id="inputs" class="panel hidden"><h2>2. Teachers and teaching groups</h2><div class="grid"><div class="field"><label>Teacher name</label><input id="teacherName" placeholder="e.g. A. Wanjiku"></div><div class="field"><label>Weekly maximum periods</label><input id="teacherMax" type="number" min="1" max="80" value="40"></div><div class="field"><label>Maximum periods per day</label><input id="teacherMaxDaily" type="number" min="1" max="16" value="8"></div><div class="field"><label>Maximum consecutive periods</label><input id="teacherMaxConsecutive" type="number" min="1" max="16" value="4"></div></div><div class="actions no-print"><button class="btn" onclick="addTeacher()">Add teacher</button></div><div id="teachersTable"></div><hr><div class="grid"><div class="field"><label>Grade / class</label><input id="className" placeholder="Grade 8"></div><div class="field"><label>Stream</label><input id="classStream" placeholder="East"></div><div class="field"><label>Room / home classroom</label><input id="classRoom" placeholder="Room 8E"></div><div class="field"><label>Maximum periods per day</label><input id="classDaily" type="number" min="1" max="16" value="8"></div></div><div class="actions no-print"><button class="btn" onclick="addClass()">Add class / stream</button></div><div id="classesTable"></div></section>
 <section id="requirements" class="panel hidden"><h2>3. Weekly lesson requirements</h2><p class="muted">One requirement represents a learning area taught to one class/stream by one teacher. Double lessons are preferred where possible, not forced when they would create a clash.</p><div class="grid"><div class="field"><label>Class / stream</label><select id="reqClass"></select></div><div class="field"><label>Learning area</label><input id="subject" placeholder="Mathematics"></div><div class="field"><label>Teacher</label><select id="reqTeacher"></select></div><div class="field"><label>Periods per week</label><input id="weekly" type="number" min="1" max="60" value="5"></div><div class="field"><label>Room / facility (optional)</label><input id="room" placeholder="Science lab"></div><div class="field"><label>Preferred block</label><select id="block"><option value="1">Single lessons</option><option value="2">Prefer double lessons</option><option value="3">Prefer triple blocks</option></select></div><div class="field"><label>Fixed day (optional)</label><select id="fixedDay"><option value="">No preference</option><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select></div><div class="field"><label>Fixed starting period (optional)</label><input id="fixedPeriod" type="number" min="1" max="16" placeholder="e.g. 2"></div></div><div class="actions no-print"><button class="btn" onclick="addRequirement()">Add requirement</button><button class="btn alt" onclick="loadSample()">Load sample configuration</button><button class="btn alt" onclick="clearAll()">Clear all data</button></div><div id="requirementsTable"></div></section>
 <section id="results" class="panel hidden"><h2>4. Generate, validate and publish-ready views</h2><p class="muted">The generator schedules constrained requirements first, prefers paired periods, honours fixed days/starting periods and class daily limits, and checks teacher, class/stream and room occupancy. This browser prototype does not yet enforce staff availability or teacher daily/consecutive-period limits.</p><div class="actions no-print"><button class="btn" onclick="generate()">Generate timetable</button><button class="btn alt" onclick="validate()">Validate draft</button><button class="btn alt" onclick="exportCSV()">Export CSV</button><button class="btn alt" onclick="window.print()">Print / Save PDF</button><button class="btn danger" onclick="clearDraft()">Clear draft</button></div><div id="summary"></div><div id="issues"></div><div class="grid no-print" style="margin-top:14px"><div class="field"><label>View by</label><select id="viewType" onchange="renderGrid()"><option value="class">Class / stream</option><option value="teacher">Teacher</option><option value="room">Room</option><option value="master">Whole-school master</option></select></div><div class="field"><label>Select</label><select id="viewEntity" onchange="renderGrid()"></select></div></div><div id="grid"></div><h3>Unplaced lesson requirements</h3><div id="unplaced"></div></section>
+<section class="panel" id="ascTools"><h2>5. Advanced timetable tools</h2><p class="muted">Designed around the planning workflow in aSc Timetables: staff workloads, class and teacher views, editable lesson placement, importable requirements and printable reports.</p><div class="grid"><div class="field"><label>Import teaching requirements (CSV)</label><input id="ttCsvFile" type="file" accept=".csv,text/csv"></div><div class="field"><label>Choose lesson to move</label><select id="ttMoveEntry"></select></div><div class="field"><label>Move to day</label><select id="ttMoveDay"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select></div><div class="field"><label>Starting period</label><input id="ttMovePeriod" type="number" min="1" max="16" value="1"></div></div><div class="actions no-print"><button class="btn alt" onclick="downloadTimetableCsvTemplate()">Download CSV template</button><button class="btn" onclick="importTimetableCsv()">Import requirements</button><button class="btn alt" onclick="moveSelectedLesson()">Move selected lesson</button><button class="btn alt" onclick="renderWorkloadReport()">Refresh teacher workload</button><button class="btn alt" onclick="printWorkloadReport()">Print workload report</button></div><div class="notice">The uploaded .roz file is a native aSc Timetables project format. This browser application cannot safely decode that proprietary binary file directly. Export the data from aSc as CSV using the provided column template, then import it here.</div><h3>Teacher workload analysis</h3><div id="ttWorkload"></div></section>
 </main><script>
 const $=id=>document.getElementById(id),days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 let db={settings:{days:5,periods:8,duration:40,start:'08:00',breakAfter:3,breakMin:20,lunchAfter:6,lunchMin:40},teachers:[],classes:[],requirements:[],entries:[],unplaced:[]};
@@ -89,4 +90,146 @@ async function dbValidate(){try{if(!remoteVersion)throw Error('Save a draft firs
 async function dbPublish(){try{if(!remoteVersion)throw Error('Save and validate a draft first.');if(!confirm('Publish this timetable version for the selected school? This may archive the schoolâ€™s previously published version.'))return;const {data,error}=await remoteClient.rpc('publish_timetable_version',{p_version_id:remoteVersion});if(error)throw error;dbStatus('Publishing response: '+JSON.stringify(data),true);await dbListVersions()}catch(e){dbStatus('Publishing stopped: '+e.message)}}
 async function dbListVersions(){if(!remoteClient||!remoteSchool||!remoteYear)return;const {data,error}=await remoteClient.from('timetable_versions').select('id,version_number,status,created_at,validation_summary').eq('school_id',remoteSchool).eq('academic_year_id',remoteYear).order('version_number',{ascending:false}).limit(12);if(error){$('dbVersions').textContent='Version history unavailable: '+error.message;return}$('dbVersions').textContent='Recent versions: '+(data||[]).map(v=>`#${v.version_number} ${v.status} (${new Date(v.created_at).toLocaleString()})`).join(' - ');}
 $('dbSignIn').addEventListener('click',dbSignIn);$('dbSignOut').addEventListener('click',dbSignOut);$('dbLoadWorkspace').addEventListener('click',dbLoadSchoolData);$('dbSchool').addEventListener('change',dbLoadSchoolData);$('dbYear').addEventListener('change',()=>dbLoadTerms().then(dbListVersions).catch(e=>dbStatus(e.message)));$('dbSaveDraft').addEventListener('click',dbSaveDraft);$('dbValidate').addEventListener('click',dbValidate);$('dbPublish').addEventListener('click',dbPublish);dbInit();
-</script></body></html>
+</script><style>.tt-break td{background:#fff5df;color:#795b1c;font-weight:700;height:34px}.tt-break small{display:block;font-weight:400}.lesson{min-height:48px}.metricrow{margin-bottom:12px}@media print{#ascTools{break-before:page}.tt-break td{background:#f5f5f5!important}}</style><script>
+/* V7.0 aSc-style timetable tools: import, workload analysis, time-aware grids and manual editing. */
+function ttTeacherDayLoad(entries,teacherId,day){return entries.filter(e=>e.teacherId===teacherId&&e.day===day).reduce((n,e)=>n+e.len,0)}
+function ttWouldExceedConsecutive(entries,teacherId,day,period,len,limit){
+  const slots=new Set();
+  entries.filter(e=>e.teacherId===teacherId&&e.day===day).forEach(e=>{for(let p=e.period;p<e.period+e.len;p++)slots.add(p)});
+  for(let p=period;p<period+len;p++)slots.add(p);
+  let run=0;
+  for(let p=0;p<db.settings.periods;p++){run=slots.has(p)?run+1:0;if(run>limit)return true}
+  return false;
+}
+const ttOriginalAddTeacher=addTeacher;
+addTeacher=function(){
+  const name=$('teacherName').value.trim(),max=+$('teacherMax').value,maxDaily=+$('teacherMaxDaily').value||8,maxConsecutive=+$('teacherMaxConsecutive').value||4;
+  if(!name||max<1||maxDaily<1||maxConsecutive<1)return alert('Enter a teacher and valid workload limits.');
+  if(db.teachers.some(t=>norm(t.name)===norm(name)))return alert('That teacher is already in the list.');
+  db.teachers.push({id:crypto.randomUUID(),name,max,maxDaily,maxConsecutive});
+  $('teacherName').value='';save();renderAll();renderWorkloadReport();
+};
+const ttOriginalGenerate=generate;
+generate=function(){
+  const oldTeachers=db.teachers.map(t=>({id:t.id,max:t.max,maxDaily:t.maxDaily,maxConsecutive:t.maxConsecutive}));
+  ttOriginalGenerate();
+  // The original generator remains responsible for placement. Validate daily and
+  // consecutive limits immediately and make any violations visible before saving.
+  const issues=[];
+  db.teachers.forEach(t=>{
+    for(let d=0;d<db.settings.days;d++){
+      const daily=ttTeacherDayLoad(db.entries,t.id,d);
+      if(daily>(t.maxDaily||8))issues.push(t.name+' exceeds '+(t.maxDaily||8)+' periods on '+days[d]+'.');
+      const periods=new Set();
+      db.entries.filter(e=>e.teacherId===t.id&&e.day===d).forEach(e=>{for(let p=e.period;p<e.period+e.len;p++)periods.add(p)});
+      let run=0;
+      for(let p=0;p<db.settings.periods;p++){run=periods.has(p)?run+1:0;if(run>(t.maxConsecutive||4)){issues.push(t.name+' exceeds '+(t.maxConsecutive||4)+' consecutive periods on '+days[d]+'.');break}}
+    }
+  });
+  if(issues.length){
+    $('issues').innerHTML+='<div class="notice">'+issues.map(esc).join('<br>')+'</div>';
+    $('summary').innerHTML+='<div class="notice">Workload limits need attention before validation or publication.</div>';
+  }
+  renderWorkloadReport();refreshMoveOptions();
+};
+function ttParseCsv(text){
+  const rows=[];let row=[],cell='',quoted=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i],next=text[i+1];
+    if(ch==='"'&&quoted&&next==='"'){cell+='"';i++}
+    else if(ch==='"'){quoted=!quoted}
+    else if(ch===','&&!quoted){row.push(cell);cell=''}
+    else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&next==='\n')i++;row.push(cell);if(row.some(x=>String(x).trim()!==''))rows.push(row);row=[];cell=''}
+    else cell+=ch;
+  }
+  row.push(cell);if(row.some(x=>String(x).trim()!==''))rows.push(row);
+  return rows;
+}
+function downloadTimetableCsvTemplate(){
+  const sample='class,stream,room,teacher,subject,periods,block,day,period\nGrade 7,East,Room 7E,Teacher A,Mathematics,5,2,,\nGrade 7,East,Science Lab,Teacher B,Integrated Science,4,2,,\nGrade 8,West,Room 8W,Teacher C,English,5,1,Monday,2\n';
+  const a=document.createElement('a'),u=URL.createObjectURL(new Blob([sample],{type:'text/csv;charset=utf-8'}));
+  a.href=u;a.download='dsc-timetable-requirements-template.csv';a.click();URL.revokeObjectURL(u);
+}
+async function importTimetableCsv(){
+  const file=$('ttCsvFile').files[0];if(!file)return alert('Choose a CSV file exported from aSc or prepared with the template.');
+  try{
+    const rows=ttParseCsv(await file.text());if(rows.length<2)throw Error('The CSV has no requirement rows.');
+    const headers=rows[0].map(x=>norm(x).replace(/[\s-]+/g,'_'));
+    const ix=k=>headers.indexOf(k);
+    ['class','teacher','subject','periods'].forEach(k=>{if(ix(k)<0)throw Error('Missing required CSV column: '+k)});
+    let added=0;
+    rows.slice(1).forEach((r,n)=>{
+      const val=k=>ix(k)<0?'':String(r[ix(k)]||'').trim();
+      const className=val('class'),stream=val('stream'),teacherName=val('teacher'),subject=val('subject'),periods=Number(val('periods'));
+      if(!className||!teacherName||!subject||!Number.isInteger(periods)||periods<1)throw Error('Invalid class, teacher, subject or periods on CSV row '+(n+2)+'.');
+      let teacher=db.teachers.find(t=>norm(t.name)===norm(teacherName));
+      if(!teacher){teacher={id:crypto.randomUUID(),name:teacherName,max:40,maxDaily:8,maxConsecutive:4};db.teachers.push(teacher)}
+      let cl=db.classes.find(c=>norm(c.name)===norm(className)&&norm(c.stream)===norm(stream));
+      if(!cl){cl={id:crypto.randomUUID(),name:className,stream,room:val('room'),daily:db.settings.periods};db.classes.push(cl)}
+      const dayText=val('day'),fixedDay=dayText?days.findIndex(d=>norm(d)===norm(dayText)):-1;
+      if(dayText&&fixedDay<0)throw Error('Unknown weekday on CSV row '+(n+2)+'.');
+      const periodText=val('period'),fixedPeriod=periodText?Number(periodText)-1:null;
+      if(fixedPeriod!==null&&(!Number.isInteger(fixedPeriod)||fixedPeriod<0||fixedPeriod>=db.settings.periods))throw Error('Invalid starting period on CSV row '+(n+2)+'.');
+      db.requirements.push({id:crypto.randomUUID(),classId:cl.id,teacherId:teacher.id,subject,periods,room:val('room'),block:Math.min(3,Math.max(1,Number(val('block'))||1)),fixedDay:fixedDay<0?null:fixedDay,fixedPeriod});
+      added++;
+    });
+    db.entries=[];db.unplaced=[];save();renderAll();renderWorkloadReport();refreshMoveOptions();
+    alert('Imported '+added+' weekly teaching requirements. Review the teacher, class and subject lists, then generate the timetable.');
+  }catch(e){alert('CSV import stopped: '+e.message)}
+}
+function renderWorkloadReport(){
+  const root=$('ttWorkload');if(!root)return;
+  const rows=db.teachers.map(t=>{
+    const planned=db.requirements.filter(r=>r.teacherId===t.id).reduce((n,r)=>n+r.periods,0);
+    const placed=db.entries.filter(e=>e.teacherId===t.id).reduce((n,e)=>n+e.len,0);
+    const daysUsed=new Set(db.entries.filter(e=>e.teacherId===t.id).map(e=>e.day)).size;
+    return [t.name,planned,placed,t.max||40,(t.max||40)-placed,t.maxDaily||8,t.maxConsecutive||4,daysUsed];
+  });
+  const head=['Teacher','Required / week','Placed / week','Weekly maximum','Remaining','Daily maximum','Consecutive maximum','Days teaching'];
+  root.innerHTML=rows.length?table(head,rows.map(r=>r.map(esc))):'<p class="muted">Add teachers and lesson requirements to view workload.</p>';
+  const totals=rows.reduce((a,r)=>{for(let i=1;i<5;i++)a[i]+=Number(r[i])||0;return a},[0,0,0,0,0]);
+  if(rows.length)root.innerHTML+='<p class="muted">Total planned periods: '+totals[1]+' · Scheduled periods: '+totals[2]+' · Weekly capacity remaining: '+totals[4]+'</p>';
+}
+function printWorkloadReport(){renderWorkloadReport();const old=document.title;document.title='Teacher Workload Report';window.print();document.title=old}
+function refreshMoveOptions(){
+  const el=$('ttMoveEntry');if(!el)return;
+  el.innerHTML='<option value="">Select scheduled lesson</option>'+db.entries.map((e,i)=>'<option value="'+i+'">'+esc(days[e.day]+' · Period '+(e.period+1)+' · '+labelClass(e.classId)+' · '+e.subject+' · '+labelTeacher(e.teacherId))+'</option>').join('');
+}
+function moveSelectedLesson(){
+  const idx=Number($('ttMoveEntry').value),entry=db.entries[idx];
+  if(!entry)return alert('Select a scheduled lesson first.');
+  const day=Number($('ttMoveDay').value),period=Number($('ttMovePeriod').value)-1;
+  if(!Number.isInteger(period)||period<0||period+entry.len>db.settings.periods)return alert('Choose a valid starting period for this lesson block.');
+  const remaining=db.entries.filter((e,i)=>i!==idx);
+  const req={...entry};
+  if(occupied(remaining,req,day,period,entry.len))return alert('That slot conflicts with another teacher, class or room booking.');
+  const teacher=db.teachers.find(t=>t.id===entry.teacherId);
+  if(ttTeacherDayLoad(remaining,entry.teacherId,day)+entry.len>(teacher?.maxDaily||8))return alert('Moving this lesson would exceed the teacher daily workload limit.');
+  if(ttWouldExceedConsecutive(remaining,entry.teacherId,day,period,entry.len,teacher?.maxConsecutive||4))return alert('Moving this lesson would exceed the teacher consecutive-period limit.');
+  entry.day=day;entry.period=period;db.entries=remaining.concat([entry]).sort((a,b)=>a.day-b.day||a.period-b.period);
+  save();renderGrid();renderWorkloadReport();refreshMoveOptions();$('ttMoveEntry').value='';
+}
+const ttOriginalRenderGrid=renderGrid;
+renderGrid=function(){
+  const root=$('grid');if(!root)return;
+  if(!db.entries.length){root.innerHTML='<p class="muted">Generate a timetable to see the weekly grid.</p>';return}
+  const type=$('viewType').value,entity=$('viewEntity').value,ds=days.slice(0,db.settings.days);
+  let minute=Number(db.settings.start.slice(0,2))*60+Number(db.settings.start.slice(3,5)),body='';
+  const fmt=n=>String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+  const cellsFor=(d,p)=>db.entries.filter(e=>e.day===d&&p>=e.period&&p<e.period+e.len).filter(e=>!entity||(type==='class'?e.classId===entity:type==='teacher'?e.teacherId===entity:type==='room'?e.room===entity:true));
+  for(let p=0;p<db.settings.periods;p++){
+    const start=minute,end=minute+db.settings.duration;
+    let cells=['<b>Period '+(p+1)+'</b><small>'+fmt(start)+'–'+fmt(end)+'</small>'];
+    for(let d=0;d<ds.length;d++){
+      const found=cellsFor(d,p);
+      cells.push(found.map(e=>p===e.period?'<div class="lesson"><b>'+esc(e.subject)+'</b><small>'+esc(labelClass(e.classId))+'</small><small>'+esc(labelTeacher(e.teacherId))+' · '+esc(e.room||'No room')+' · '+(e.len===1?'Single':e.len+' periods')+'</small></div>':'').join('')||'—');
+    }
+    body+='<tr>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+    minute=end;
+    if(db.settings.breakAfter===p+1&&db.settings.breakMin>0){const bEnd=minute+db.settings.breakMin;body+='<tr class="tt-break"><td><b>SHORT BREAK</b><small>'+fmt(minute)+'–'+fmt(bEnd)+'</small></td><td colspan="'+ds.length+'">Break</td></tr>';minute=bEnd}
+    if(db.settings.lunchAfter===p+1&&db.settings.lunchMin>0){const lEnd=minute+db.settings.lunchMin;body+='<tr class="tt-break"><td><b>LUNCH BREAK</b><small>'+fmt(minute)+'–'+fmt(lEnd)+'</small></td><td colspan="'+ds.length+'">Lunch</td></tr>';minute=lEnd}
+  }
+  root.innerHTML='<div class="tablewrap"><table class="timetable"><thead><tr><th>Lesson / time</th>'+ds.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+};
+
+refreshMoveOptions();renderWorkloadReport();renderAll();</script></body></html>
