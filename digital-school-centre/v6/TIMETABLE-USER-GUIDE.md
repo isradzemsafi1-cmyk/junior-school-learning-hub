@@ -21,7 +21,8 @@ The supplied `.roz` file is a native aSc project file and is not a CSV spreadshe
 - A teacher cannot be assigned to two classes in the same period.
 - A class/stream cannot receive two lessons in the same period.
 - A room cannot host two lessons in the same period.
-- Weekly, daily and consecutive-period limits are shown for each teacher.
+- Weekly, daily and consecutive-period limits are enforced during generation and shown for each teacher.
+- Each teacher must explicitly list every learning area they are qualified to teach. The database validator checks those qualifications before publication.
 - Double and triple blocks are preferred when requested, but the generator may split blocks when necessary.
 - Unplaced lessons remain visible and must be resolved before a draft can be saved.
 
