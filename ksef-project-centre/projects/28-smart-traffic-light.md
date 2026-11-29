@@ -176,3 +176,50 @@ Before presenting:
 - Do not display prohibited materials or carry out work involving humans, animals, living organisms, microbial cultures, hazardous substances, unsealed food/water or unsafe apparatus unless the relevant KSEF rules expressly permit it with the required qualified supervision and written approvals. When uncertain, stop and ask the school KSEF coordinator/SRC before proceeding.
 
 These requirements are based on the revised June 2026 KSEF rules copy and the Ministry of Education circular introducing KSEF to Junior Schools. Rules and local implementation instructions can change; the current written direction from the KSEF organising committee and your school/SRC is authoritative.
+
+
+---
+
+# Extended build-and-test dossier (competition preparation)
+
+## A. Dimensioned prototype specification
+A 60 × 40 cm tabletop road junction model, four low-voltage red/amber/green LED signal heads, resistors, timer/controller or simple switches, cardboard road lanes and toy vehicles.
+
+Prepare dimensioned top, side and front sketches before building. Label every component, materials, joining points, power source, movement/flow direction and exact measurement locations. Record the dimensions and mass of the actual prototype; do not claim these suggested specifications are completed construction.
+
+## B. Reproducible experimental protocol
+Program or operate a fixed signal sequence and compare it with a second timing plan. Use toy cars, fixed entry intervals and the same number of vehicles per approach. Run at least five 2-minute simulations per timing plan; record queue length and waiting time for each approach. Do not test on public roads or use real traffic participants.
+
+Conduct a pilot run, then at least five repeated trials per condition where practical. Change one independent variable at a time. Record instrument resolution, settings, date, environmental conditions, all raw observations and any faults. Retain failed trials and explain exclusions transparently. Randomise condition order where practical.
+
+## C. Data analysis and evidence requirements
+Mean waiting time (s), maximum queue length (vehicles), completed model crossings and cycle duration. Compare plans using mean and range; explain that the toy model cannot predict real traffic without validated traffic data.
+
+Use raw-data tables with units and one row per trial. Show formulas, one worked calculation using the learner's actual readings, means and ranges. Graph the independent variable against the measured dependent variable with a clear title, labelled axes, units and sensible scale. Include genuine photographs of construction, test setup and the learner's actual prototype.
+
+## D. Final research report to complete after testing
+- **Abstract:** Write last (150–250 words); state the real problem, aim, method, trial count, key measured result and evidence-based conclusion.
+- **Background and literature:** Explain the science in your own words and cite at least three sources actually consulted.
+- **Methodology:** Give dimensions, quantities, equipment specifications, settings, sequence and repeat count so another learner can reproduce the test.
+- **Results:** Present original data, calculations, graphs and genuine photographs without invented values.
+- **Discussion:** Explain patterns, variability, unexpected results, measurement limits and comparison with published science.
+- **Conclusion:** Answer the research question and state whether the actual evidence supports the hypothesis.
+- **Recommendations:** Give measurable next steps and realistic design improvements.
+
+## E. Competition display board and demonstration
+Three-panel layout: left—problem, background, aim, objectives and hypothesis; centre—large labelled photograph/drawing of the actual prototype; right—method, key results graph, conclusion, limitations and recommendations. Demonstrate one safe, repeatable operation. Keep printed raw data, calculations, risk assessment and a backup explanation available for judges.
+
+## F. Likely judges' questions
+1. What exact need does the project address?
+2. Which feature did you design or improve yourself?
+3. Explain the science behind the model.
+4. How did you keep the comparison fair?
+5. Show one original reading and the calculation based on it.
+6. What went wrong during construction or testing, and what did you learn?
+7. What does this model demonstrate and what can it not prove?
+8. What would you test next to improve the design?
+
+## G. Project-specific safety boundary
+Low-voltage LEDs only, no public-road testing, no human participants unless approved, secure wires and keep small parts away from young children.
+
+Obtain teacher inspection and required school/SRC review before testing. Confirm current KSEF rules, category requirements, report format and deadlines with the school. This dossier is a detailed research framework, not a completed experiment, certified product or substitute for genuine learner evidence.
