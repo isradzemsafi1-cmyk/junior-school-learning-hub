@@ -1,5 +1,7 @@
 # Project 24: SOLAR TRACKER
 
+![Labelled construction diagram](../diagrams/24-solar-tracker.svg)
+
 **Category:** Solar energy and control systems  
 **Level:** Junior School (Grades 7–9)  
 **Access:** Free learner and teacher research guide  
