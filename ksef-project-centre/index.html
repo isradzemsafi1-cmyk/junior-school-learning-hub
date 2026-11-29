@@ -43,7 +43,7 @@ const modal=document.getElementById('projectModal'), content=document.getElement
 function escapeHtml(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function renderMarkdown(md){
 const lines=md.replace(/\r/g,'').split('\n');let out='',list=false,ordered=false;
-const inline=s=>{let x=escapeHtml(s);x=x.replace(/!\\[([^\\]]*)\\]\\(diagrams\\/([^\\)]+)\\)/g,'<img src="../diagrams/$2" alt="$1" loading="lazy">');return x.replace(/\\*\\*(.+?)\\*\\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');};
+const inline=s=>{let x=escapeHtml(s);x=x.replace(/!\[([^\]]*)\]\(diagrams\/([^\)]+)\)/g,'<img src="./diagrams/$2" alt="$1" loading="lazy">');return x.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');};
 const closeLists=()=>{if(list){out+='</ul>';list=false;}if(ordered){out+='</ol>';ordered=false;}};
 for(let i=0;i<lines.length;i++){
 const t=lines[i].trim();
