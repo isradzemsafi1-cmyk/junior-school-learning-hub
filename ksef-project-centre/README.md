@@ -1,6 +1,6 @@
 # KSEF Project Centre — expanded collection
 
-The expanded collection contains 40 project concepts: the existing 21-project collection and 19 additional independent research-ready plans numbered 22–40. Project guides 22–40 are published in `projects/` and are readable directly from the KSEF Project Centre at no cost. Select **Open project guide** on a project card.
+The expanded collection contains 40 project concepts: the existing 21-project collection and 19 additional independent research-ready plans numbered 22–40. All 40 individual project guides (1–40) are published in `projects/` and are readable directly from the KSEF Project Centre at no cost. Select **Open project guide** on a project card.
 
 | No. | Project | Investigation |
 |---:|---|---|
@@ -55,9 +55,9 @@ The original collection contains 19 independent project dossiers plus MTAANI SOU
 
 ## Diagrams and learner worksheets
 
-- Each project 1–21 guide includes a dedicated labelled schematic in `diagrams/`.
+- Each of the 40 project guides includes a dedicated labelled SVG schematic in `diagrams/`; projects 20 and 21 include expanded component-level diagrams.
 - Open [the printable KSEF research workbook](./printable-research-worksheets.html) for project identification, background and variables, design and risk assessment, raw data, analysis and presentation worksheets.
 - Diagrams are labelled schematics, not scale engineering drawings. Learners must sketch and photograph their own actual prototype.
 - Guides are research plans. No experimental results, approval letters, learner declarations, signatures or photographs of unbuilt prototypes are fabricated.
 
-**Integrity note:** These are proposed project plans, not completed experimental reports. Learners must conduct original experiments, collect and analyse their own data, maintain dated portfolios and obtain school/SRC approval. Access is free: no checkout, payment, ZIP entitlement or learner-account purchase is required to read the published guides.
+**Integrity note:** These are research plans, not completed experimental reports. Learners must conduct original experiments, collect and analyse their own data, maintain dated portfolios and obtain school/SRC approval. Access is free: no checkout, payment, ZIP entitlement or learner-account purchase is required to read the published guides.
