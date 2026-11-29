@@ -1,0 +1,4 @@
+class,stream,room,teacher,subject,periods,block,day,period
+Grade 7,East,Room 7E,Teacher A,Mathematics,5,2,,
+Grade 7,East,Science Lab,Teacher B,Integrated Science,4,2,,
+Grade 8,West,Room 8W,Teacher C,English,5,1,Monday,2
