@@ -1,5 +1,7 @@
 # Project 36: SMART SECURITY ALARM
 
+![Labelled construction diagram](../diagrams/36-smart-security-alarm.svg)
+
 **Research category:** Electronics and control systems  
 **Target level:** Junior School, Grades 7–9  
 **Access:** Free learner and teacher guide  
