@@ -175,3 +175,50 @@ Plan a three-panel display board using the dimensions confirmed by the school SR
 - [ ] I can explain the project, its limitations and its safety controls to judges.
 
 **Integrity notice:** This guide is a research plan and report-writing framework, not a completed experiment. It does not provide fabricated results, learner photographs, approvals, signatures, consultations or references. The learner must perform the work and write conclusions from the evidence.
+
+
+---
+
+# Extended build-and-test dossier (competition preparation)
+
+## A. Dimensioned prototype specification
+A 40 × 30 × 30 cm ventilated drying box with clear cover, dark absorber tray, mesh shelves, thermometer and humidity meter if available. Prepare identical apple slices or another teacher-approved food sample.
+
+Draw front, side and top views of the version you will actually construct. Include dimensions, materials, joining details, component labels and measurement positions. Record any changes from this suggested design in your journal.
+
+## B. Reproducible experimental protocol
+Weigh equal sample portions and cut to equal thickness. Compare covered solar dryer with a shaded open-air control using equal starting masses and identical exposure periods. Record mass at 20-minute intervals, box temperature and ambient temperature. Rotate sample positions and repeat on at least three sessions; do not consume test samples.
+
+Run a pilot first. For the final investigation, use at least three valid repeats per condition (five recommended), reset the apparatus between trials and keep a dated record of instrument, settings, environmental conditions and any faults. Randomise condition order when practical. Retain failed trials and explain why they were invalid rather than deleting them silently.
+
+## C. Data analysis and evidence
+Mass loss (g), percentage mass loss = (initial mass − final mass)/initial mass × 100, drying time and temperature. Plot mass against time for dryer and control. Avoid claiming food is microbiologically safe from mass loss alone.
+
+Provide a raw-data table with units and individual trial values, then calculate means and ranges. Include a graph with labelled axes, units and a suitable scale. Show one worked calculation from the raw readings. Include genuine build photographs and a dimensioned drawing; do not present the schematic as proof of construction.
+
+## D. Presentation-ready report to complete after testing
+- **Abstract:** Write last; summarise the actual problem, aim, method, number of trials, principal measured result and evidence-based conclusion in 150–250 words.
+- **Background:** Explain the relevant science and cite at least three sources actually consulted.
+- **Method:** Give exact quantities, dimensions, instrument models/settings, test sequence and repeat count.
+- **Results:** Insert original data tables, graphs and genuine photographs only.
+- **Discussion:** Explain trends, variation, faults, limitations and how results compare with the science reviewed.
+- **Conclusion:** Answer the research question; state whether evidence supports the hypothesis.
+- **Recommendations:** Propose specific improvements and the next measurable experiment.
+
+## E. Display board and demonstration
+Use three panels: left—problem, background, aim, objectives and hypothesis; centre—large labelled prototype photograph and design drawing; right—method, selected raw data, graph, conclusion, limitations and recommendations. Demonstrate one repeatable operation safely and point to the data that supports the claim. Keep a printed backup of the report and data.
+
+## F. Judges' questions
+1. What exact problem does the project address?
+2. Which feature is your own design contribution?
+3. Explain the science that makes the model operate.
+4. How did you keep the test fair and repeat it?
+5. Show a raw reading and explain how it appears in your graph.
+6. What failed or surprised you during construction or testing?
+7. What does your evidence support, and what does it not prove?
+8. What is your next improvement and how will you measure its effect?
+
+## G. Project-specific safety boundary
+Use clean food samples but do not eat experimental samples. Protect from insects/dust, avoid sharp tools without supervision and do not use flames.
+
+Teacher inspection and required SRC review/approval must occur before testing. Confirm current KSEF category rules, report format and deadlines with the school. This guide is a detailed research plan—not a completed experiment, certified product or substitute for learner-generated evidence.
