@@ -1,5 +1,7 @@
 # Project 32: EARTHQUAKE-RESISTANT BUILDING
 
+![Labelled construction diagram](../diagrams/32-earthquake-resistant-building.svg)
+
 **Research category:** Civil engineering and disaster-risk education  
 **Target level:** Junior School, Grades 7–9  
 **Access:** Free learner and teacher guide  
