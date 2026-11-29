@@ -1,5 +1,7 @@
 # Project 22: WINDPOWER MINI — Low-Cost Wind Turbine Performance Investigation
 
+![Labelled construction diagram](../diagrams/22-windpower-mini.svg)
+
 **Category:** Renewable energy and mechanical engineering  
 **Level:** Junior School (Grades 7–9)  
 **Access:** Free learner and teacher research guide  
