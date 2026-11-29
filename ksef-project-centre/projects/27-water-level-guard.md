@@ -1,5 +1,7 @@
 # Project 27: WATER LEVEL GUARD
 
+![Labelled construction diagram](../diagrams/27-water-level-guard.svg)
+
 **Category:** Water conservation and instrumentation  
 **Level:** Junior School (Grades 7–9)  
 **Access:** Free learner and teacher research guide  
