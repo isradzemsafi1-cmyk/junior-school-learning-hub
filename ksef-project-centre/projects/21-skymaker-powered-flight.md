@@ -125,3 +125,50 @@ Keep dated sketches, dimension records, actual material costs, motor and battery
 - [ ] Limitations, safety controls and future improvements are explained.
 
 **Integrity notice:** This is a project plan, not a completed experimental report. Do not invent flight distances, photographs, approvals, signatures or references.
+
+
+---
+
+# Extended build-and-test dossier (competition preparation)
+
+## A. Dimensioned prototype specification
+Use a lightweight 35–45 cm wingspan foam/card airframe, straight reinforced fuselage, tailplane, vertical fin, small educational low-voltage motor, purpose-made lightweight propeller with guard and matching protected battery pack. Record wingspan, chord, fuselage length, total mass and centre-of-gravity position.
+
+Prepare dimensioned top, side and front sketches before building. Label every component, materials, joining points, power source, movement/flow direction and exact measurement locations. Record the dimensions and mass of the actual prototype; do not claim these suggested specifications are completed construction.
+
+## B. Reproducible experimental protocol
+Build three interchangeable wing designs while keeping fuselage, tail, motor and battery constant. Check symmetry and balance before each flight. In a large designated open field under teacher supervision, conduct five trials per design using the same launch method and direction. Record wind and postpone tests in gusty conditions. Measure flight distance and time; document stalls, turns, dives and safe landings. Disconnect battery before every adjustment.
+
+Conduct a pilot run, then at least five repeated trials per condition where practical. Change one independent variable at a time. Record instrument resolution, settings, date, environmental conditions, all raw observations and any faults. Retain failed trials and explain exclusions transparently. Randomise condition order where practical.
+
+## C. Data analysis and evidence requirements
+Mean distance (m), flight time (s), range, flight-path category and landing behaviour. Calculate mean and range per wing design; compare distance and stability together. Do not discard short or failed flights unless a documented procedural fault invalidated them.
+
+Use raw-data tables with units and one row per trial. Show formulas, one worked calculation using the learner's actual readings, means and ranges. Graph the independent variable against the measured dependent variable with a clear title, labelled axes, units and sensible scale. Include genuine photographs of construction, test setup and the learner's actual prototype.
+
+## D. Final research report to complete after testing
+- **Abstract:** Write last (150–250 words); state the real problem, aim, method, trial count, key measured result and evidence-based conclusion.
+- **Background and literature:** Explain the science in your own words and cite at least three sources actually consulted.
+- **Methodology:** Give dimensions, quantities, equipment specifications, settings, sequence and repeat count so another learner can reproduce the test.
+- **Results:** Present original data, calculations, graphs and genuine photographs without invented values.
+- **Discussion:** Explain patterns, variability, unexpected results, measurement limits and comparison with published science.
+- **Conclusion:** Answer the research question and state whether the actual evidence supports the hypothesis.
+- **Recommendations:** Give measurable next steps and realistic design improvements.
+
+## E. Competition display board and demonstration
+Three-panel layout: left—problem, background, aim, objectives and hypothesis; centre—large labelled photograph/drawing of the actual prototype; right—method, key results graph, conclusion, limitations and recommendations. Demonstrate one safe, repeatable operation. Keep printed raw data, calculations, risk assessment and a backup explanation available for judges.
+
+## F. Likely judges' questions
+1. What exact need does the project address?
+2. Which feature did you design or improve yourself?
+3. Explain the science behind the model.
+4. How did you keep the comparison fair?
+5. Show one original reading and the calculation based on it.
+6. What went wrong during construction or testing, and what did you learn?
+7. What does this model demonstrate and what can it not prove?
+8. What would you test next to improve the design?
+
+## G. Project-specific safety boundary
+Teacher/SRC approval essential. Guard propeller; low-voltage only; disconnect battery before handling. No fuel, combustion, high-energy motors, payloads or flights near roads, people, animals, buildings, airports or power lines. Stop if parts loosen.
+
+Obtain teacher inspection and required school/SRC review before testing. Confirm current KSEF rules, category requirements, report format and deadlines with the school. This dossier is a detailed research framework, not a completed experiment, certified product or substitute for genuine learner evidence.
