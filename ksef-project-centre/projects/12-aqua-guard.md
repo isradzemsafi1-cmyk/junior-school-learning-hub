@@ -175,3 +175,50 @@ Plan a three-panel display board using the dimensions confirmed by the school SR
 - [ ] I can explain the project, its limitations and its safety controls to judges.
 
 **Integrity notice:** This guide is a research plan and report-writing framework, not a completed experiment. It does not provide fabricated results, learner photographs, approvals, signatures, consultations or references. The learner must perform the work and write conclusions from the evidence.
+
+
+---
+
+# Extended build-and-test dossier (competition preparation)
+
+## A. Dimensioned prototype specification
+A 40 × 25 cm sloped roof panel, 30 cm gutter, removable 100–250 mL first-flush chamber, clear collection bottles, measuring jug and clean-water supply.
+
+Draw front, side and top views of the version you will actually construct. Include dimensions, materials, joining details, component labels and measurement positions. Record any changes from this suggested design in your journal.
+
+## B. Reproducible experimental protocol
+Apply the same measured water volume to the roof at a fixed pouring height and rate. Compare diverter chamber settings of 100, 150 and 200 mL. Use clean water with a measured, safe soil/dust substitute only if teacher-approved. Collect first-flush and later runoff separately; score visible particles against the same printed clarity card under fixed lighting. Repeat three to five times.
+
+Run a pilot first. For the final investigation, use at least three valid repeats per condition (five recommended), reset the apparatus between trials and keep a dated record of instrument, settings, environmental conditions and any faults. Randomise condition order when practical. Retain failed trials and explain why they were invalid rather than deleting them silently.
+
+## C. Data analysis and evidence
+First-flush volume, later collected volume, visible clarity score and leakage. Calculate diversion fraction (%) = diverted volume/total runoff × 100. Visual clarity is not a test for pathogens or chemical safety.
+
+Provide a raw-data table with units and individual trial values, then calculate means and ranges. Include a graph with labelled axes, units and a suitable scale. Show one worked calculation from the raw readings. Include genuine build photographs and a dimensioned drawing; do not present the schematic as proof of construction.
+
+## D. Presentation-ready report to complete after testing
+- **Abstract:** Write last; summarise the actual problem, aim, method, number of trials, principal measured result and evidence-based conclusion in 150–250 words.
+- **Background:** Explain the relevant science and cite at least three sources actually consulted.
+- **Method:** Give exact quantities, dimensions, instrument models/settings, test sequence and repeat count.
+- **Results:** Insert original data tables, graphs and genuine photographs only.
+- **Discussion:** Explain trends, variation, faults, limitations and how results compare with the science reviewed.
+- **Conclusion:** Answer the research question; state whether evidence supports the hypothesis.
+- **Recommendations:** Propose specific improvements and the next measurable experiment.
+
+## E. Display board and demonstration
+Use three panels: left—problem, background, aim, objectives and hypothesis; centre—large labelled prototype photograph and design drawing; right—method, selected raw data, graph, conclusion, limitations and recommendations. Demonstrate one repeatable operation safely and point to the data that supports the claim. Keep a printed backup of the report and data.
+
+## F. Judges' questions
+1. What exact problem does the project address?
+2. Which feature is your own design contribution?
+3. Explain the science that makes the model operate.
+4. How did you keep the test fair and repeat it?
+5. Show a raw reading and explain how it appears in your graph.
+6. What failed or surprised you during construction or testing?
+7. What does your evidence support, and what does it not prove?
+8. What is your next improvement and how will you measure its effect?
+
+## G. Project-specific safety boundary
+Use clean water and safe inert soil only; no roof climbing or real roof installation. Never drink collected water; the model does not certify potability.
+
+Teacher inspection and required SRC review/approval must occur before testing. Confirm current KSEF category rules, report format and deadlines with the school. This guide is a detailed research plan—not a completed experiment, certified product or substitute for learner-generated evidence.
