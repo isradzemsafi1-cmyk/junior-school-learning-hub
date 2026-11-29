@@ -1,5 +1,7 @@
 # Project 26: AUTO BIN
 
+![Labelled construction diagram](../diagrams/26-auto-bin.svg)
+
 **Category:** Engineering and waste management  
 **Level:** Junior School (Grades 7–9)  
 **Access:** Free learner and teacher research guide  

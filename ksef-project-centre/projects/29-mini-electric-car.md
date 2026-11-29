@@ -1,5 +1,7 @@
 # Project 29: MINI ELECTRIC CAR
 
+![Labelled construction diagram](../diagrams/29-mini-electric-car.svg)
+
 **Category:** Mechanical engineering and motion  
 **Level:** Junior School (Grades 7–9)  
 **Access:** Free learner and teacher research guide  

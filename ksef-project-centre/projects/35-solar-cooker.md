@@ -1,5 +1,7 @@
 # Project 35: SOLAR COOKER
 
+![Labelled construction diagram](../diagrams/35-solar-cooker.svg)
+
 **Research category:** Solar energy and thermal science  
 **Target level:** Junior School, Grades 7–9  
 **Access:** Free learner and teacher guide  

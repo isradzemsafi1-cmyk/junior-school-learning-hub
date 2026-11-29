@@ -1,5 +1,7 @@
 # Project 23: HYDROPOWER LAB
 
+![Labelled construction diagram](../diagrams/23-hydropower-lab.svg)
+
 **Category:** Renewable energy and fluid mechanics  
 **Level:** Junior School (Grades 7–9)  
 **Access:** Free learner and teacher research guide  

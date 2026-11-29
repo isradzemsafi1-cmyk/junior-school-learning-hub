@@ -1,5 +1,7 @@
 # Project 37: AUTOMATIC STREET LIGHT
 
+![Labelled construction diagram](../diagrams/37-automatic-street-light.svg)
+
 **Research category:** Energy conservation and electronics  
 **Target level:** Junior School, Grades 7–9  
 **Access:** Free learner and teacher guide  

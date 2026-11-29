@@ -1,6 +1,6 @@
 # KSEF Project Centre — expanded collection
 
-The expanded collection contains 40 project concepts: the existing 21-project collection and 19 additional independent research-ready plans numbered 22–40. Project guides 22–40 are published in `projects/` and are readable directly from the KSEF Project Centre at no cost. Select **Open project guide** on a project card.
+The expanded collection contains 40 project concepts: the existing 21-project collection and 19 additional independent research-ready plans numbered 22–40. All 40 individual project guides (1–40) are published in `projects/` and are readable directly from the KSEF Project Centre at no cost. Select **Open project guide** on a project card.
 
 | No. | Project | Investigation |
 |---:|---|---|
@@ -24,4 +24,40 @@ The expanded collection contains 40 project concepts: the existing 21-project co
 | 39 | MINI WEATHER STATION | Low-cost temperature, humidity and rainfall station; compare readings with reference instruments over several days. |
 | 40 | SMART POULTRY MONITOR | Non-invasive model poultry-house monitor; test temperature/humidity sensing and alert response without live birds. |
 
-**Integrity note:** These are proposed project plans, not completed experimental reports. Learners must conduct original experiments, collect and analyse their own data, maintain dated portfolios and obtain school/SRC approval. Access is free: no checkout, payment, ZIP entitlement or learner-account purchase is required to read the published guides.
+
+## Original first 21 projects — restored from the KSEF 2027 collection
+
+| No. | Original project | Research focus |
+|---:|---|---|
+| 1 | SMARTFARM 360 | Moisture-based smart irrigation |
+| 2 | SMART DRAIN GUARDIAN | Drain blockage and flood warning |
+| 3 | ECOSORT AI | Image-based classification of clean recyclable materials |
+| 4 | SOLARTHERM AQUA | Solar water distillation |
+| 5 | REGENRIDE | Regenerative braking demonstration |
+| 6 | MATHQUEST | Gamified mathematics practice and learning evaluation |
+| 7 | MECHASORT 360 | Mechanical sorting of clean sample materials |
+| 8 | AQUACLEAN 360 | Floating river-waste interceptor model |
+| 9 | ECOPAVE 360 | Recycled-paper-fibre compressed-soil paving tiles |
+| 10 | ECO-SOUND | Low-cost speaker using recovered components |
+| 11 | FIREGUARD 360 | Non-flame heat warning and gravity-fed model response |
+| 12 | AQUA-GUARD | First-flush rainwater diversion |
+| 13 | SOLARDRY MINI | Solar dryer and moisture/mass-loss tests |
+| 14 | EROSION SHIELD | Surface covers and soil erosion |
+| 15 | COOLBOX PASSIVE | Passive insulation comparison |
+| 16 | FOOTFLOW | Foot-operated handwashing dispenser |
+| 17 | SUNLITE STUDY | Solar LED study lamp |
+| 18 | QUIETCLASS | Recycled-material sound insulation |
+| 19 | LEAKALERT | Low-voltage water leak detector |
+| 20 | MTAANI SOUND | Locally fabricated electromagnetic loudspeaker |
+| 21 | SKYMAKER – POWERED FLIGHT | Low-voltage electric motor-powered model aeroplane |
+
+The original collection contains 19 independent project dossiers plus MTAANI SOUND and SKYMAKER. These titles and research focuses were recovered from the saved KSEF 2027 collection archive.
+
+## Diagrams and learner worksheets
+
+- Each of the 40 project guides includes a dedicated labelled SVG schematic in `diagrams/`; projects 20 and 21 include expanded component-level diagrams.
+- Open [the printable KSEF research workbook](./printable-research-worksheets.html) for project identification, background and variables, design and risk assessment, raw data, analysis and presentation worksheets.
+- Diagrams are labelled schematics, not scale engineering drawings. Learners must sketch and photograph their own actual prototype.
+- Guides are research plans. No experimental results, approval letters, learner declarations, signatures or photographs of unbuilt prototypes are fabricated.
+
+**Integrity note:** These are research plans, not completed experimental reports. Learners must conduct original experiments, collect and analyse their own data, maintain dated portfolios and obtain school/SRC approval. Access is free: no checkout, payment, ZIP entitlement or learner-account purchase is required to read the published guides.

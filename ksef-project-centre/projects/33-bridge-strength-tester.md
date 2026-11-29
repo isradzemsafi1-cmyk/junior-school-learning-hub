@@ -1,5 +1,7 @@
 # Project 33: BRIDGE STRENGTH TESTER
 
+![Labelled construction diagram](../diagrams/33-bridge-strength-tester.svg)
+
 **Research category:** Civil engineering and materials  
 **Target level:** Junior School, Grades 7–9  
 **Access:** Free learner and teacher guide  

@@ -1,5 +1,7 @@
 # Project 31: HYDRAULIC LIFT
 
+![Labelled construction diagram](../diagrams/31-hydraulic-lift.svg)
+
 **Category:** Applied physics and fluid systems  
 **Level:** Junior School (Grades 7–9)  
 **Access:** Free learner and teacher research guide  

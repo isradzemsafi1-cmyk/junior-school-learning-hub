@@ -1,5 +1,7 @@
 # Project 28: SMART TRAFFIC LIGHT
 
+![Labelled construction diagram](../diagrams/28-smart-traffic-light.svg)
+
 **Category:** Programming and transport engineering  
 **Level:** Junior School (Grades 7–9)  
 **Access:** Free learner and teacher research guide  

@@ -1,5 +1,7 @@
 # Project 38: WATER SAVER TAP
 
+![Labelled construction diagram](../diagrams/38-water-saver-tap.svg)
+
 **Research category:** Water conservation and fluid flow  
 **Target level:** Junior School, Grades 7–9  
 **Access:** Free learner and teacher guide  
