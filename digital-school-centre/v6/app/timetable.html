@@ -199,7 +199,12 @@ function moveSelectedLesson(){
   if(!Number.isInteger(period)||period<0||period+entry.len>db.settings.periods)return alert('Choose a valid starting period for this lesson block.');
   const remaining=db.entries.filter((e,i)=>i!==idx);
   const req={...entry};
+  if(entry.fixedDay!==null&&entry.fixedDay!==undefined&&day!==entry.fixedDay)return alert('This lesson has a fixed day and cannot be moved to another day.');
+  if(entry.fixedPeriod!==null&&entry.fixedPeriod!==undefined&&period!==entry.fixedPeriod)return alert('This lesson has a fixed starting period and cannot be moved to another period.');
   if(occupied(remaining,req,day,period,entry.len))return alert('That slot conflicts with another teacher, class or room booking.');
+  if(remaining.some(e=>sameTeachingGroup(e,entry)&&e.day===day&&e.subject===entry.subject))return alert('This learning area is already scheduled for this class/stream on that day.');
+  const cl=db.classes.find(x=>x.id===entry.classId);
+  if(classDailyLoad(remaining,entry.classId,day)+entry.len>(cl?.daily||db.settings.periods))return alert('Moving this lesson would exceed the class daily lesson limit.');
   const teacher=db.teachers.find(t=>t.id===entry.teacherId);
   if(ttTeacherDayLoad(remaining,entry.teacherId,day)+entry.len>(teacher?.maxDaily||8))return alert('Moving this lesson would exceed the teacher daily workload limit.');
   if(ttWouldExceedConsecutive(remaining,entry.teacherId,day,period,entry.len,teacher?.maxConsecutive||4))return alert('Moving this lesson would exceed the teacher consecutive-period limit.');
