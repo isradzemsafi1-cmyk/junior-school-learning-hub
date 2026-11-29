@@ -25,31 +25,33 @@ The expanded collection contains 40 project concepts: the existing 21-project co
 | 40 | SMART POULTRY MONITOR | Non-invasive model poultry-house monitor; test temperature/humidity sensing and alert response without live birds. |
 
 
-## First 21 projects — new detailed research plans
+## Original first 21 projects — restored from the KSEF 2027 collection
 
-| No. | Project | Core investigation |
+| No. | Original project | Research focus |
 |---:|---|---|
-| 1 | Rainwater Harvesting Model | Compare catchment surfaces and gutter slopes using runoff volume and visual debris indicators. |
-| 2 | Low-Cost Water Filter Model | Compare safe media arrangements using turbidity visibility and flow time; samples are not potable. |
-| 3 | Drip Irrigation Efficiency Test | Measure water delivery rate and consistency for different outlet designs. |
-| 4 | Soil Erosion Control Model | Compare surface covers by measuring runoff and sediment. |
-| 5 | Recycled Paper Strength | Test how sheet thickness affects load-bearing capacity. |
-| 6 | Natural Fibre Composite | Compare fibre reinforcement in small paper-pulp panels. |
-| 7 | Low-Cost Sound Insulation | Compare lining materials in a controlled, low-volume sound test. |
-| 8 | Thermal Insulation Box | Compare cooling rates of warm water in lined boxes. |
-| 9 | Hand-Crank Generator | Relate crank rate to low-voltage output from a small DC motor. |
-| 10 | Low-Voltage Water Leak Alarm | Test a battery-powered water-contact sensor. |
-| 11 | Flood Early-Warning Model | Measure warning time at different sensor heights in a contained channel. |
-| 12 | Wind Direction and Speed Indicator | Measure vane response and cup-rotor rate under low-speed airflow. |
-| 13 | Rain Gauge Design Comparison | Compare simple gauge designs against known water volumes. |
-| 14 | Passive Cooling Building Model | Compare vent arrangements using temperature measurements. |
-| 15 | Smart Irrigation Controller Model | Test moisture-sensor thresholds using a low-voltage indicator. |
-| 16 | Solar Still Water Model | Compare cover angle or basin colour using condensate volume; do not drink samples. |
-| 17 | Solar-Powered Ventilation Model | Test panel orientation and fan operation. |
-| 18 | Pulley Mechanical Advantage Model | Compare effort force in fixed and movable pulley arrangements. |
-| 19 | Accessible Ramp Design Model | Measure how ramp gradient affects trolley pulling force. |
-| 20 | Low-Cost Solar Oven Model | Compare reflector arrangements using temperature only; do not cook food. |
-| 21 | Water Flow Meter Calibration | Compare timed-volume flow estimates with a measuring-cylinder reference. |
+| 1 | SMARTFARM 360 | Moisture-based smart irrigation |
+| 2 | SMART DRAIN GUARDIAN | Drain blockage and flood warning |
+| 3 | ECOSORT AI | Image-based classification of clean recyclable materials |
+| 4 | SOLARTHERM AQUA | Solar water distillation |
+| 5 | REGENRIDE | Regenerative braking demonstration |
+| 6 | MATHQUEST | Gamified mathematics practice and learning evaluation |
+| 7 | MECHASORT 360 | Mechanical sorting of clean sample materials |
+| 8 | AQUACLEAN 360 | Floating river-waste interceptor model |
+| 9 | ECOPAVE 360 | Recycled-paper-fibre compressed-soil paving tiles |
+| 10 | ECO-SOUND | Low-cost speaker using recovered components |
+| 11 | FIREGUARD 360 | Non-flame heat warning and gravity-fed model response |
+| 12 | AQUA-GUARD | First-flush rainwater diversion |
+| 13 | SOLARDRY MINI | Solar dryer and moisture/mass-loss tests |
+| 14 | EROSION SHIELD | Surface covers and soil erosion |
+| 15 | COOLBOX PASSIVE | Passive insulation comparison |
+| 16 | FOOTFLOW | Foot-operated handwashing dispenser |
+| 17 | SUNLITE STUDY | Solar LED study lamp |
+| 18 | QUIETCLASS | Recycled-material sound insulation |
+| 19 | LEAKALERT | Low-voltage water leak detector |
+| 20 | MTAANI SOUND | Locally fabricated electromagnetic loudspeaker |
+| 21 | SKYMAKER – POWERED FLIGHT | Low-voltage electric motor-powered model aeroplane |
+
+The original collection contains 19 independent project dossiers plus MTAANI SOUND and SKYMAKER. These titles and research focuses were recovered from the saved KSEF 2027 collection archive.
 
 ## Diagrams and learner worksheets
 
