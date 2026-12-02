@@ -62,6 +62,7 @@ const mpesaBaseUrl = isProduction
     grade9_notes: 30,
     career_guidance_full_package: 30,
     grade10_selection_form: 30,
+    ksef_project_centre: 300,
     ...Object.fromEntries(
       Object.values(teacherCatalog).flat().map(item => [item.product_id, item.price_kes])
     )
@@ -76,6 +77,7 @@ const mpesaBaseUrl = isProduction
     premium_quizzes: 24,
     career_guidance_full_package: 720,
     grade10_selection_form: 720,
+    ksef_project_centre: 876000,
     ...Object.fromEntries(
       Object.values(teacherCatalog).flat().map(item => [item.product_id, 168])
     )
@@ -294,12 +296,14 @@ const mpesaBaseUrl = isProduction
     }
 
     const hours = durations[payment.product_id];
-    if (!isRevisionResource && (!Number.isFinite(hours) || hours <= 0)) {
+    const isLifetimeKsef = payment.product_id === "ksef_project_centre";
+    if (!isRevisionResource && !isLifetimeKsef && (!Number.isFinite(hours) || hours <= 0)) {
       throw new Error("Unknown entitlement duration.");
     }
     // A paid KJSEA PDF is a one-time purchase with permanent repeat access.
     const isLifetimeGrade10Selection =
-      payment.product_id === "grade10_selection_form";
+      payment.product_id === "grade10_selection_form" ||
+      payment.product_id === "ksef_project_centre";
     const expiry = (isRevisionResource || isLifetimeGrade10Selection)
       ? new Date("9999-12-31T23:59:59.999Z")
       : new Date(Date.now() + hours * 60 * 60 * 1000);
