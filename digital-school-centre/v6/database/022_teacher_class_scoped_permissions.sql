@@ -125,15 +125,7 @@ on public.learners for select to authenticated
 using (public.has_school_role(school_id,array['school_owner','director','headteacher','deputy_headteacher','dos','administrator','registrar','auditor']));
 create policy "teachers read assigned learners"
 on public.learners for select to authenticated
-using (
-  exists (
-    select 1 from public.staff_profiles sp
-    join public.teacher_class_assignments tca on tca.teacher_id=sp.id and tca.school_id=sp.school_id
-    where sp.school_id=learners.school_id and sp.auth_user_id=auth.uid()
-      and sp.active and tca.active and tca.grade_id=learners.grade_id
-      and (tca.stream_id is null or tca.stream_id is not distinct from learners.stream_id)
-  )
-);
+using (private.teacher_has_class_scope(school_id,grade_id,stream_id));
 
 -- Remove legacy permissive policies. PostgreSQL combines permissive policies with OR,
 -- so leaving these in place would silently defeat the narrower assignment policies.
@@ -169,11 +161,8 @@ using (
   public.has_school_role(school_id,array['school_owner','director','headteacher','deputy_headteacher','dos','administrator','registrar','auditor'])
   or exists (
     select 1 from public.learners l
-    join public.staff_profiles sp on sp.school_id=l.school_id and sp.auth_user_id=auth.uid() and sp.active
-    join public.teacher_class_assignments tca on tca.school_id=sp.school_id and tca.teacher_id=sp.id and tca.active
     where l.id=report_card_snapshots.learner_id and l.school_id=report_card_snapshots.school_id
-      and tca.grade_id=l.grade_id
-      and (tca.stream_id is null or tca.stream_id is not distinct from l.stream_id)
+      and private.teacher_has_class_scope(report_card_snapshots.school_id,l.grade_id,l.stream_id)
   )
 );
 
