@@ -5,7 +5,7 @@
   async function authEmailFor(value){
     const normalized=normalizeIdentifier(value);
     if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized))return normalized;
-    const slug=normalized.normalize("NFKD").replace(/[\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,".").replace(/^\.+|\.+$/g,"").slice(0,36)||"user";
+    const slug=normalized.normalize("NFKD").replace(/[^a-z0-9]+/g,".").split(".").filter(Boolean).join(".").slice(0,36)||"user";
     const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(normalized));
     const hash=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16);
     return slug+"."+hash+"@login.juniorschoollearninghub.co.ke";
