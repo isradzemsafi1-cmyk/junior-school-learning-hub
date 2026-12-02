@@ -9,9 +9,9 @@ export default async (request) => {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (request.method !== "POST") return reply(405, { error: "Method not allowed." });
 
-  const url = (process.env.SUPABASE_URL || "").replace(/\/$/, "");
-  const anonKey = process.env.SUPABASE_ANON_KEY || "";
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+  const url = (Netlify.env.get("SUPABASE_URL") || "").replace(/\/$/, "");
+  const anonKey = Netlify.env.get("SUPABASE_PUBLISHABLE_KEY") || Netlify.env.get("SUPABASE_ANON_KEY") || "";
+  const serviceKey = Netlify.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
   if (!url || !anonKey || !serviceKey) {
     return reply(503, { error: "Name sign-in is not configured. Please sign in with your email address." });
   }
