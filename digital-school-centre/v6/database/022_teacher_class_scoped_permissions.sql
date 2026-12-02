@@ -207,3 +207,44 @@ begin
 end $$;
 revoke all on function public.teacher_register_learner(text,text,uuid,uuid) from public,anon;
 grant execute on function public.teacher_register_learner(text,text,uuid,uuid) to authenticated;
+
+
+-- Link by the teacher's already-registered account email; no user ID needs to be copied.
+create or replace function public.link_teacher_account_by_email(p_staff_id uuid,p_email text)
+returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
+declare v_school uuid; v_user uuid; v_count integer;
+begin
+  select school_id into v_school from public.staff_profiles where id=p_staff_id and active for update;
+  if not found then raise exception 'Active staff record not found'; end if;
+  if not public.has_school_role(v_school,array['school_owner','director','headteacher','administrator']) then
+    raise exception 'Only school leadership can link teacher accounts';
+  end if;
+  select count(*),min(id) into v_count,v_user from auth.users where lower(email)=lower(btrim(p_email));
+  if v_count=0 then raise exception 'No registered account found for that email. Ask the teacher to create an account first.'; end if;
+  if v_count>1 then raise exception 'More than one account matched this email. Contact platform support.'; end if;
+  return public.link_teacher_account(p_staff_id,v_user);
+end $$;
+revoke all on function public.link_teacher_account_by_email(uuid,text) from public,anon;
+grant execute on function public.link_teacher_account_by_email(uuid,text) to authenticated;
+
+create or replace function public.assign_teacher_learning_area(p_staff_id uuid,p_learning_area_id uuid)
+returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
+declare v_school uuid;
+begin
+  select school_id into v_school from public.staff_profiles where id=p_staff_id and active for update;
+  if not found then raise exception 'Active staff record not found'; end if;
+  if not public.has_school_role(v_school,array['school_owner','director','headteacher','administrator']) then
+    raise exception 'Only school leadership can assign learning areas';
+  end if;
+  if not exists(select 1 from public.learning_areas where id=p_learning_area_id and school_id=v_school) then
+    raise exception 'Learning area does not belong to this school';
+  end if;
+  insert into public.teacher_learning_areas(school_id,teacher_id,learning_area_id,qualified)
+    values(v_school,p_staff_id,p_learning_area_id,true)
+    on conflict(teacher_id,learning_area_id) do update set qualified=true;
+  insert into public.audit_events(school_id,actor_user_id,action,entity_table,entity_id,reason)
+    values(v_school,auth.uid(),'teacher_learning_area_assigned','teacher_learning_areas',p_staff_id::text,'Learning area assigned by school leadership');
+  return jsonb_build_object('assigned',true,'staff_id',p_staff_id,'learning_area_id',p_learning_area_id);
+end $$;
+revoke all on function public.assign_teacher_learning_area(uuid,uuid) from public,anon;
+grant execute on function public.assign_teacher_learning_area(uuid,uuid) to authenticated;
