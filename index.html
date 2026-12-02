@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1730a8">
 <meta name="application-name" content="Junior School Learning Hub">
 <meta name="apple-mobile-web-app-title" content="Junior School Learning Hub">
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="index, follow">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="alternate icon" href="/favicon.svg">
 <link rel="canonical" href="https://juniorschoollearninghub.co.ke/">
@@ -656,7 +656,6 @@ body.homepage-clean #learner-account.account-modal.is-open #source-topical-quiz-
   <a href="#home">Home</a>
   <a href="#learner-centre">Learner Centre</a>
   <a href="#games-centre">🎮 Learning Games</a>
-  <a href="#games-centre">Learning Games</a>
   <a href="#teacher-centre">Teacher Centre</a>
   <a href="#school-centre">Digital School Centre</a>
   <a href="#career-centre">Career &amp; Excellence</a>
@@ -1076,17 +1075,7 @@ body.homepage-clean #learner-account.account-modal.is-open #source-topical-quiz-
 </section>
 
 
-<section class="centre-workspace alt" id="tuition-overview">
- <div class="heading"><span class="eyebrow">Online Tuition Centre</span><h2>🎓 Learn with Guided Tuition</h2><p>Access the dedicated tuition timetable and programme for Grades 7–9.</p></div>
- <div class="panel tuition-panel">
-  <div class="cards">
-   <article class="card"><div class="icon">🗓️</div><h3>Weekly Timetables</h3><p>View the available tuition schedule for your grade.</p></article>
-   <article class="card"><div class="icon">💻</div><h3>Online Lessons</h3><p>Use the tuition centre to access scheduled online learning sessions.</p></article>
-   <article class="card"><div class="icon">🏫</div><h3>Physical Tuition</h3><p>Check the programme information for in-person tuition support.</p></article>
-  </div>
-  <p style="text-align:center;margin-top:20px"><a class="btn blue" href="/tuition-centre/">Enter Online Tuition Centre</a></p>
- </div>
-</section>
+
 
 
 
@@ -1117,9 +1106,6 @@ body.homepage-clean #learner-account.account-modal.is-open #source-topical-quiz-
    <a class="btn outline" href="#register">Register a Learner</a>
   </div>
  </div>
- <figure class="founder-banner reveal">
-  <img src="assets/promo-banner.webp" alt="Junior School Learning Hub promotional banner featuring Mr. Israel" width="1200" height="630" loading="lazy" onerror="this.parentNode.remove()">
- </figure>
 </section>
 
 
@@ -2984,19 +2970,6 @@ buildQuiz();
 .dash-leader-empty{padding:18px;text-align:center;border:1px dashed #ffffff55;border-radius:13px;color:#e4f0fb;font-size:13px}
 .dash-leader-you{outline:2px solid #ffd66b;background:#ffffff20}
 @media(max-width:600px){.dash-leaderboard{padding:16px}.dash-leader-row{grid-template-columns:36px minmax(0,1fr) auto;gap:8px;padding:9px}.dash-leader-quizzes{grid-column:2 / 4;text-align:left}.dash-leader-score{grid-column:3;grid-row:1}}
-  <section class="dash-leaderboard" aria-labelledby="learner-leaderboard-title">
-   <div class="dash-leaderboard-head">
-    <div class="dash-leader-empty">Loading the leaderboard…</div>
-    list.innerHTML = '<div class="dash-leader-empty">Loading the leaderboard…</div>';
-        list.innerHTML = '<div class="dash-leader-empty">No quiz results yet. Be among the first learners to complete a quiz!</div>';
-      list.innerHTML = '<div class="dash-leaderboard-list">' + learners.map((learner) => {
-        return `<div class="dash-leader-row">
-          <span class="dash-leader-rank">${medal}</span>
-          <div><div class="dash-leader-name">${safeText(learner.learner_name)}${isYou ? " · You" : ""}</div>
-          <div class="dash-leader-grade">${safeText(learner.grade)}</div></div>
-          <div class="dash-leader-score">${Number(learner.average_score)}% avg</div>
-          <div class="dash-leader-quizzes">${Number(learner.quizzes_completed)} quizzes</div>
-      list.innerHTML = '<div class="dash-leader-empty">The leaderboard could not load. Please check the Supabase function setup.</div>';
 /* Theme refresh for the learner account & dashboard */
 #learner-account .heading h2{color:var(--navy)}
 .auth-shell{border-radius:30px;border-color:var(--line);box-shadow:var(--shadow)}
