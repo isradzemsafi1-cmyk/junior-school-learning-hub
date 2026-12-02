@@ -115,7 +115,7 @@ async function saveRecord(e,tab,cfg){
  if(tab==="streams"){row.grade_id=$("f_grade").value}
  if(tab==="learners"){row.grade_id=$("f_grade").value;row.stream_id=$("f_stream").value||null}
  if(tab==="areas"){const {data,error}=await sb.from("education_stages").select("id").eq("code",$("f_stage").value).single();if(error){msg("workspaceStatus",error.message);return}row.stage_id=data.id}
- const {error}=await sb.from(cfg.table).insert(row);
+ if(tab==="learners"&&currentRole==="teacher"){const {error}=await sb.rpc("teacher_register_learner",{p_admission_number:row.admission_number,p_full_name:row.full_name,p_grade_id:row.grade_id,p_stream_id:row.stream_id||null});if(error){msg("workspaceStatus","Learner registration failed: "+error.message);return}msg("workspaceStatus","Learner registered in your assigned class.");await renderTab();return}const {error}=await sb.from(cfg.table).insert(row);
  if(error){msg("workspaceStatus","Save failed: "+error.message);return}
  msg("workspaceStatus","Record saved.");await renderTab();
 }
