@@ -7,3 +7,5 @@ drop policy if exists "Teachers can share reviewed curriculum designs" on public
 create policy "Teachers can share reviewed curriculum designs" on public.teacher_curriculum_designs for insert to authenticated with check(auth.uid()=created_by);
 drop policy if exists "Authors can update their curriculum designs" on public.teacher_curriculum_designs;
 create policy "Authors can update their curriculum designs" on public.teacher_curriculum_designs for update to authenticated using(auth.uid()=created_by) with check(auth.uid()=created_by);
+GRANT USAGE ON SCHEMA public TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.teacher_curriculum_designs TO authenticated;
