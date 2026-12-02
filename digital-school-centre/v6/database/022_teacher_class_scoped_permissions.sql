@@ -19,7 +19,7 @@ create table if not exists public.teacher_class_assignments (
 );
  
 create or replace function public.guard_teacher_class_assignment()
-returns trigger language plpgsql security invoker set search_path='' as $
+returns trigger language plpgsql security invoker set search_path='' as $$
 begin
   if not exists(select 1 from public.staff_profiles sp where sp.id=new.teacher_id and sp.school_id=new.school_id and sp.active) then
     raise exception 'Teacher staff profile must be active and belong to this school';
