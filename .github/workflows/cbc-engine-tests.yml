@@ -1,0 +1,21 @@
+name: CBC engine tests
+on:
+  push:
+    paths:
+      - 'digital-school-centre/v6/app/cbc-engine.js'
+      - 'digital-school-centre/v6/app/cbc-engine.test.cjs'
+      - '.github/workflows/cbc-engine-tests.yml'
+  pull_request:
+    paths:
+      - 'digital-school-centre/v6/app/cbc-engine.js'
+      - 'digital-school-centre/v6/app/cbc-engine.test.cjs'
+      - '.github/workflows/cbc-engine-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node digital-school-centre/v6/app/cbc-engine.test.cjs
