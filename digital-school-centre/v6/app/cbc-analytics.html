@@ -38,7 +38,7 @@ async function loadData(){message('Loading school assessment records…');try{co
  sb.from('school_grades').select('*').eq('school_id',sid),
  sb.from('school_streams').select('*').eq('school_id',sid),
  sb.from('school_assessment_bands').select('*').eq('school_id',sid).order('sort_order')
-]);for(const q of queries)if(q.error)throw q.error;[data.assessments,data.components,data.learners,data.areas,data.grades,data.streams,data.bands]=queries.map(q=>q.data||[]);
+]);for(const q of queries)if(q.error)throw q.error;[data.assessments=(queries[0].data||[]).filter(x=>['CBC','CBE'].includes(String(x.curriculum_family||'').toUpperCase()));[data.components,data.learners,data.areas,data.grades,data.streams,data.bands]=queries.slice(1).map(q=>q.data||[]);
  const examIds=data.assessments.map(x=>x.id);if(examIds.length){const {data:marks,error}=await sb.from('assessment_marks').select('*').eq('school_id',sid).in('assessment_id',examIds);if(error)throw error;data.marks=marks||[]}else data.marks=[];
  setOptions('exam',data.assessments,x=>x.name+' · '+x.status,'Select examination');setOptions('grade',data.grades,x=>x.name,'All grades');setOptions('stream',data.streams,x=>x.name,'All streams');setOptions('learner',data.learners,x=>x.full_name+' · '+x.admission_number,'Select learner');message('Loaded '+data.learners.length+' learners, '+data.assessments.length+' assessments and '+data.marks.length+' mark records.');render()
  }catch(e){message('Unable to load records: '+e.message)}}
