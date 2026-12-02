@@ -16,7 +16,7 @@ create table if not exists public.teacher_class_assignments (
 );
  
 create or replace function public.guard_teacher_class_assignment()
-returns trigger language plpgsql security definer set search_path=public,pg_temp as $$
+returns trigger language plpgsql security definer set search_path='' as $$
 begin
   if not exists(select 1 from public.staff_profiles sp where sp.id=new.teacher_id and sp.school_id=new.school_id and sp.active) then
     raise exception 'Teacher staff profile must be active and belong to this school';
@@ -55,7 +55,7 @@ using (exists (
 create or replace function public.teacher_has_class_scope(
   p_school_id uuid, p_grade_id uuid, p_stream_id uuid
 ) returns boolean
-language sql stable security definer set search_path=public,pg_temp as $$
+language sql stable security definer set search_path='' as $$
   select public.is_school_member(p_school_id) and (
     public.has_school_role(p_school_id,array['school_owner','director','headteacher','deputy_headteacher','dos','administrator','registrar'])
     or exists (
@@ -71,7 +71,7 @@ $$;
 create or replace function public.can_access_assessment_component(
   p_school_id uuid, p_assessment_id uuid, p_component_id uuid
 ) returns boolean
-language sql stable security definer set search_path=public,pg_temp as $$
+language sql stable security definer set search_path='' as $$
   select public.is_school_member(p_school_id) and (
     public.has_school_role(p_school_id,array['school_owner','director','headteacher','deputy_headteacher','dos','administrator','registrar'])
     or exists (
@@ -96,7 +96,7 @@ $$;
 create or replace function public.can_access_assessment_mark(
   p_school_id uuid, p_assessment_id uuid, p_component_id uuid, p_learner_id uuid
 ) returns boolean
-language sql stable security definer set search_path=public,pg_temp as $$
+language sql stable security definer set search_path='' as $$
   select public.can_access_assessment_component(p_school_id,p_assessment_id,p_component_id)
     and exists (
       select 1 from public.learners l
@@ -155,7 +155,7 @@ for update to authenticated using (
 
 -- Link an existing staff register entry to an existing teacher account.
 create or replace function public.link_teacher_account(p_staff_id uuid,p_user_id uuid)
-returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
+returns jsonb language plpgsql security definer set search_path='' as $$
 declare v_school uuid; v_role text; v_email text;
 begin
   select school_id,email into v_school,v_email from public.staff_profiles
@@ -183,7 +183,7 @@ grant execute on function public.link_teacher_account(uuid,uuid) to authenticate
 -- Assign a teacher to a grade and optionally a specific stream.
 create or replace function public.assign_teacher_class(
   p_staff_id uuid,p_grade_id uuid,p_stream_id uuid default null
-) returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
+) returns jsonb language plpgsql security definer set search_path='' as $$
 declare v_school uuid; v_role text;
 begin
   select school_id into v_school from public.staff_profiles where id=p_staff_id and active for update;
@@ -213,7 +213,7 @@ grant execute on function public.assign_teacher_class(uuid,uuid,uuid) to authent
 -- Teacher may register learners only in the teacher's assigned class/stream.
 create or replace function public.teacher_register_learner(
   p_admission_number text,p_full_name text,p_grade_id uuid,p_stream_id uuid default null
-) returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
+) returns jsonb language plpgsql security definer set search_path='' as $$
 declare v_school uuid; v_id uuid;
 begin
   select school_id into v_school from public.school_memberships
@@ -234,7 +234,7 @@ grant execute on function public.teacher_register_learner(text,text,uuid,uuid) t
 
 -- Link by the teacher's already-registered account email; no user ID needs to be copied.
 create or replace function public.link_teacher_account_by_email(p_staff_id uuid,p_email text)
-returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
+returns jsonb language plpgsql security definer set search_path='' as $$
 declare v_school uuid; v_user uuid; v_count integer;
 begin
   select school_id into v_school from public.staff_profiles where id=p_staff_id and active for update;
@@ -251,7 +251,7 @@ revoke all on function public.link_teacher_account_by_email(uuid,text) from publ
 grant execute on function public.link_teacher_account_by_email(uuid,text) to authenticated;
 
 create or replace function public.assign_teacher_learning_area(p_staff_id uuid,p_learning_area_id uuid)
-returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
+returns jsonb language plpgsql security definer set search_path='' as $$
 declare v_school uuid;
 begin
   select school_id into v_school from public.staff_profiles where id=p_staff_id and active for update;
