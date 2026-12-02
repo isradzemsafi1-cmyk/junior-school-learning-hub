@@ -1,1 +1,37 @@
-﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Digital School Centre V6</title><meta name="description" content="A complete school management platform for schools from Pre-primary to Senior School."><style>body{margin:0;font-family:Inter,system-ui,Arial;background:#f3f6fb;color:#17243b}header{padding:20px 5vw;background:#10213d;color:white}main{max-width:1100px;margin:55px auto;padding:0 18px}.hero{background:white;padding:42px;border-radius:18px;box-shadow:0 8px 30px #10213d12}.hero h1{font-size:clamp(32px,5vw,54px);margin:0 0 12px}.hero p{font-size:18px;color:#5d6b80;max-width:760px;line-height:1.6}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:25px}.card{background:#fff;border:1px solid #dce4ef;border-radius:13px;padding:20px}.card h3{margin-top:0}.btn{display:inline-block;padding:12px 17px;border-radius:8px;background:#2457d6;color:white;text-decoration:none;font-weight:700;margin:6px 8px 0 0}.btn.alt{background:#eaf0fa;color:#203c68}small{color:#c8d5e9}</style></head><body><header><b>Digital School Centre V6</b><br><small>Independent School Management Platform - Kenya</small></header><main><section class="hero"><h1>One platform. Every stage of learning.</h1><p>Manage school operations from Pre-primary through Primary, Junior School and Senior School, with configurable support for stage-based and alternative pathways.</p><a class="btn" href="./account.html">Sign in / Create account</a><a class="btn" href="./live.html">School workspace setup</a><a class="btn alt" href="./operations.html">Academic operations</a><a class="btn alt" href="./team.html">School team access</a><a class="btn" href="./exam-analytics.html">Exam Analytics</a><a class="btn alt" href="./public-exam-analytics.html">Public Exam Analytics · No login</a><a class="btn" href="./timetable.html">Automatic timetable generator</a></section><section class="cards"><div class="card"><h3>Academic management</h3><p>School years, terms, grades, streams, staff, learners and learning areas.</p></div><div class="card"><h3>Timetable operations</h3><p>Configure teaching requirements, manage timetable versions and publish after server-side clash validation.</p></div><div class="card"><h3>Assessment & reporting</h3><p>Capture numeric and competency evidence, moderate results, lock approved records and create report snapshots.</p></div><div class="card"><h3>School isolation</h3><p>Each school operates in its own protected workspace with role-based access.</p></div></section><p style="color:#738096;font-size:13px;margin-top:24px">School onboarding: create a separate workspace for each school, configure the academic year and learning areas, add staff and learners, then run a test examination before using the system for official school reporting.</p></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital School Centre V6</title>
+<meta name="description" content="A simple, secure school management workspace for schools from Pre-primary to Senior School.">
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#17243b;background:#f3f6fb}
+*{box-sizing:border-box}body{margin:0}header{background:#10213d;color:#fff;padding:18px max(5vw,18px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:19px}.sub{display:block;color:#c9d7ed;font-size:12px;margin-top:4px}
+main{max-width:1120px;margin:32px auto;padding:0 18px}.welcome{margin-bottom:22px}.welcome h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px}.welcome p{color:#65738a;line-height:1.6;margin:0;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;min-height:185px;background:#fff;border:1px solid #dce4ef;border-radius:14px;padding:20px;text-decoration:none;color:inherit;box-shadow:0 4px 16px #10213d08;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:#9db5e4}.icon{width:42px;height:42px;border-radius:11px;background:#edf3ff;color:#2457d6;display:grid;place-items:center;font-size:21px;font-weight:800}
+.card h2{font-size:18px;margin:15px 0 7px}.card p{font-size:13px;line-height:1.5;color:#68768b;margin:0 0 16px}.open{margin-top:auto;color:#2457d6;font-weight:750;font-size:13px}
+.note{margin-top:18px;background:#fff;border:1px solid #dce4ef;border-radius:12px;padding:15px;color:#65738a;font-size:13px;line-height:1.55}
+footer{text-align:center;color:#8a96a8;font-size:12px;padding:25px 16px}
+@media(max-width:560px){main{margin:24px auto}.card{min-height:165px;padding:16px}}
+</style>
+</head>
+<body>
+<header><div><span class="brand">Digital School Centre V6</span><span class="sub">Simple school management · Pre-primary to Senior School</span></div><a href="./account.html" style="color:#fff;font-weight:700;text-decoration:none">Sign in / Create account</a></header>
+<main>
+<section class="welcome"><h1>Your school, organised in one place.</h1><p>Choose a section to open its own workspace. Information and tools are separated so the dashboard stays clear and easy to use.</p></section>
+<section class="grid" aria-label="Main school sections">
+<a class="card" href="./live.html"><span class="icon" aria-hidden="true">▦</span><h2>School</h2><p>School profile, academic years, terms, grades, streams and learning areas.</p><span class="open">Open School →</span></a>
+<a class="card" href="./live.html#learners"><span class="icon" aria-hidden="true">♙</span><h2>Learners</h2><p>Learner registration, admission details, class placement and learner records.</p><span class="open">Open Learners →</span></a>
+<a class="card" href="./team.html"><span class="icon" aria-hidden="true">♧</span><h2>Teachers & Staff</h2><p>Staff profiles, school invitations, roles and team access.</p><span class="open">Open Teachers →</span></a>
+<a class="card" href="./operations.html"><span class="icon" aria-hidden="true">▤</span><h2>Exams</h2><p>Create assessments, enter marks, manage moderation and prepare report snapshots.</p><span class="open">Open Exams →</span></a>
+<a class="card" href="./exam-analytics.html"><span class="icon" aria-hidden="true">▥</span><h2>Analysis & Reports</h2><p>Review examination performance, compare results and generate analysis reports.</p><span class="open">Open Analysis →</span></a>
+</section>
+<div class="note"><strong>More tools:</strong> Timetable management is available within the academic operations workspace. Learning areas and learner registers are managed through the School workspace. Use the same Digital School Centre account across all sections.</div>
+</main>
+<footer>Digital School Centre V6 · Secure school workspace</footer>
+</body>
+</html>
