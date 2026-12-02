@@ -11,9 +11,27 @@ create table if not exists public.teacher_class_assignments (
   active boolean not null default true,
   assigned_by uuid references auth.users(id),
   created_at timestamptz not null default now(),
-  foreign key (grade_id, school_id) references public.school_grades(id, school_id) on delete cascade,
-  foreign key (stream_id, school_id) references public.school_streams(id, school_id) on delete cascade
+  foreign key (grade_id) references public.school_grades(id) on delete cascade,
+  foreign key (stream_id) references public.school_streams(id) on delete cascade
 );
+ 
+create or replace function public.guard_teacher_class_assignment()
+returns trigger language plpgsql security definer set search_path=public,pg_temp as $$
+begin
+  if not exists(select 1 from public.staff_profiles sp where sp.id=new.teacher_id and sp.school_id=new.school_id and sp.active) then
+    raise exception 'Teacher staff profile must be active and belong to this school';
+  end if;
+  if not exists(select 1 from public.school_grades g where g.id=new.grade_id and g.school_id=new.school_id) then
+    raise exception 'Grade must belong to this school';
+  end if;
+  if new.stream_id is not null and not exists(select 1 from public.school_streams st where st.id=new.stream_id and st.school_id=new.school_id and st.grade_id=new.grade_id) then
+    raise exception 'Stream must belong to this school and selected grade';
+  end if;
+  return new;
+end $$;
+drop trigger if exists trg_guard_teacher_class_assignment on public.teacher_class_assignments;
+create trigger trg_guard_teacher_class_assignment before insert or update on public.teacher_class_assignments
+for each row execute function public.guard_teacher_class_assignment();
 create unique index if not exists teacher_class_assignment_unique
 on public.teacher_class_assignments(teacher_id, grade_id, coalesce(stream_id, '00000000-0000-0000-0000-000000000000'::uuid));
 create index if not exists teacher_class_assignment_lookup
