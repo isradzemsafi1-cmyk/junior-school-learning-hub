@@ -28,14 +28,16 @@ function validateBands(bands){
  const b=bands.map(x=>({code:String(x.code||x.name||'').trim(),min:num(x.min??x.min_percent),max:num(x.max??x.max_percent),level:String(x.level||x.performance_level||''),points:num(x.points),order:num(x.order??x.sort_order)})).sort((a,b)=>a.min-b.min);
  for(let i=0;i<b.length;i++){
   const x=b[i]; if(!x.code||x.min===null||x.max===null||x.min<0||x.max>100||x.min>x.max)throw new RangeError('Achievement bands must have names and valid 0–100 boundaries.');
-  if(i&&x.min<=b[i-1].max)throw new RangeError('Achievement bands overlap.');\n  if(i&&x.min-b[i-1].max>0.010001)throw new RangeError('Achievement bands must not leave percentage gaps.');
+  if(i&&x.min<=b[i-1].max)throw new RangeError('Achievement bands overlap.');
+  if(i&&x.min-b[i-1].max>0.010001)throw new RangeError('Achievement bands must not leave percentage gaps.');
  }
  if(b[0].min!==0||b[b.length-1].max!==100)throw new RangeError('Achievement bands must cover 0% through 100%.');
  return b;
 }
 function classify(percent,bands=DEFAULT_BANDS){
  if(percent===null||percent===undefined)return null;
- const raw=Number(percent); if(!Number.isFinite(raw)||raw<0||raw>100)throw new RangeError('Percentage must be between 0 and 100.');\n const p=round(raw,2);
+ const raw=Number(percent); if(!Number.isFinite(raw)||raw<0||raw>100)throw new RangeError('Percentage must be between 0 and 100.');
+ const p=round(raw,2);
  const b=validateBands(bands).find(x=>p>=x.min&&p<=x.max+1e-8);
  return b?{code:b.code,level:b.level,points:b.points}:null;
 }
