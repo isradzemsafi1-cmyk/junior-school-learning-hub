@@ -41,7 +41,8 @@ An assignment to a whole grade (no stream selected) covers every stream in that 
 - The seeded ranges follow the V6 platform reference already stored in the foundation schema. School leadership must verify the current applicable KNEC/CBC reference and confirm the school's ranges before official use.
 - Learning-area and stream rankings use learner means to avoid overweighting learners with multiple components.
 - Improvement compares a learner's mean numeric percentage across two selected assessments. It is a percentage-point comparison and does not adjust for assessment difficulty or different subject coverage.
-- Equal learner/stream means share positions; missing marks are not treated as zero.
+- Equal learner/stream and improvement means share positions; missing marks are not treated as zero.
+- Calculated CBC achievement codes are included in report previews and saved report snapshots.
 
 ## Required acceptance tests before production
 
