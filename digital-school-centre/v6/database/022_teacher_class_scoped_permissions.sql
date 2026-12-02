@@ -102,7 +102,7 @@ language sql stable security definer set search_path=public,pg_temp as $$
       select 1 from public.learners l
       join public.school_assessments sa on sa.id=p_assessment_id and sa.school_id=p_school_id
       where l.id=p_learner_id and l.school_id=p_school_id
-        and l.grade_id=sa.grade_id
+        and (sa.grade_id is null or l.grade_id=sa.grade_id)
         and public.teacher_has_class_scope(p_school_id,l.grade_id,l.stream_id)
     );
 $$;
