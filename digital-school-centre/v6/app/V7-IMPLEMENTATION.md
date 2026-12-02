@@ -5,7 +5,8 @@ This branch adds a CBC/CBE-only assessment engine foundation. It deliberately ex
 ## What is included
 - Pure CBC engine: score normalization, weighted multi-component aggregation, school-configurable achievement bands, learner-level aggregation, tie-aware ranking, cohort statistics, progress comparison and mark completeness.
 - An engine test script runnable with Node.js.
-- V7 entry point and a dedicated analytics workbench that reuses the existing Supabase authentication and V6 school-scoped tables.
+- V7 entry point, a dedicated CBC/CBE examination centre, and a dedicated analytics workbench. The examination centre includes assessment creation, component setup, mark entry, bulk CSV import, workflow transitions, result analysis, learner ranking, band configuration and report-card snapshots. It reuses the existing Supabase authentication and school-scoped tables.
+- The V7 home page separates examination operations from performance analytics and retains links to the existing school setup, team, timetable and parent-progress modules.
 - Existing V6 workflows remain available and unchanged on the main branch.
 
 ## Data and grading rules
@@ -20,6 +21,7 @@ This branch adds a CBC/CBE-only assessment engine foundation. It deliberately ex
 
 ## Files
 - `v7.html`: V7 landing page.
+- `cbc-exam-centre.html`: dedicated CBC/CBE examination operations, copied from the existing V6 examination workflow and filtered so only `CBC` or `CBE` assessments are displayed. New assessments are created with `curriculum_family: 'CBE'`.
 - `cbc-analytics.html`: authenticated CBC analytics workbench.
 - `cbc-engine.js`: pure calculation engine.
 - `cbc-engine.test.cjs`: Node.js tests.
@@ -29,9 +31,16 @@ This branch adds a CBC/CBE-only assessment engine foundation. It deliberately ex
 node digital-school-centre/v6/app/cbc-engine.test.cjs
 ```
 
+## Scope still requiring completion before production
+- Separate V7 Supabase project/configuration and verified RLS for every school role.
+- End-to-end browser testing with fictional accounts for school-owner, administrator, teacher, learner and guardian roles.
+- Dedicated CBC/CBE learner and guardian portals, attendance, lesson planning, competency evidence portfolios, finance/fees, notifications and audit dashboards.
+- Confirmed KICD/KNEC-approved assessment descriptors and report templates for each grade/learning area; configurable local bands are not official national grading rules.
+- Automated verification of teacher assignment restrictions, assessment locking, report snapshot integrity, and data export permissions.
+
 ## Safe rollout
 1. Deploy this branch to a Netlify Deploy Preview, not production.
-2. Configure the preview to use a separate Supabase development project.
+2. Configure the preview to use a separate Supabase development project. The examination centre is write-enabled against the project configured in `supabase-config.js`; the safety banner warns against using real learner data until this is done.
 3. Use fictional learners and marks.
 4. Test multiple papers, partial submissions, ties, streams, missing marks, teacher restrictions, moderation, approval, locking and report snapshots.
 5. Review RLS policies and server-side RPCs before allowing any real school data.
