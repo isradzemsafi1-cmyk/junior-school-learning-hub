@@ -489,6 +489,46 @@ details>summary{cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
 @media(max-width:760px){section{padding:clamp(28px,6vw,42px) 4%}.heading{margin-bottom:22px}.heading p{font-size:15px}.card,.panel{padding:18px}#jslh-learning-world{padding:0 10px;margin:16px auto}#jslh-learning-world .lw-tabs{top:60px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#jslh-learning-world .lw-tab{width:100%;font-size:13px;padding:10px 8px}#jslh-learning-world .lw-section{padding:12px 4px}}
 @media(max-width:420px){.btn{padding:10px 14px;font-size:13px}.controls{display:grid;grid-template-columns:minmax(0,1fr)}#jslh-learning-world .lw-tabs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#jslh-learning-world .lw-hero{padding:20px 16px}}
 </style>
+<style id="learner-centre-navigation-refresh">
+/* Learner Centre: compact, predictable navigation and mobile-safe spacing */
+#learner-resources{padding-top:34px!important;padding-bottom:34px!important}
+#learner-resources>.heading{max-width:900px;margin:0 auto 18px!important}
+#learner-resources>.heading h2{font-size:clamp(27px,4vw,38px);margin:5px 0 8px}
+#learner-resources>.heading p{max-width:760px;margin:0 auto;color:var(--muted)}
+.learner-quick-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:1160px;margin:0 auto 18px!important}
+.learner-quick-nav a{min-width:0;display:grid!important;grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:9px;row-gap:0;padding:11px 13px!important;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--navy);box-shadow:0 5px 15px -12px #1730a866;transition:transform .16s,border-color .16s}
+.learner-quick-nav a:hover{transform:translateY(-2px);border-color:#9aacf0}
+.learner-quick-nav a>span{grid-row:1/3;font-size:23px;text-align:center}
+.learner-quick-nav a b{font-size:13px;line-height:1.2}
+.learner-quick-nav a small{font-size:10px;color:var(--muted);line-height:1.25;margin-top:3px}
+#learner-resources .workspace-list{gap:10px}
+#learner-resources .workspace-accordion{border-radius:15px}
+#learner-resources .workspace-accordion>summary{padding:14px 18px}
+#learner-resources .workspace-accordion>summary strong{font-size:16px}
+#learner-resources .workspace-accordion>section{padding:24px 3%}
+#learner-resources .kjsea-feature-card{margin-bottom:12px}
+#career-resources{padding-top:34px!important}
+.quick-dock{max-width:calc(100vw - 20px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.quick-dock::-webkit-scrollbar{display:none}
+body{padding-bottom:76px}
+#grades,#learning,#revision,#payments,#quiz,#learner-account{scroll-margin-top:90px}
+@media(max-width:760px){
+ .learner-quick-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .learner-quick-nav a{padding:10px!important}
+ #learner-resources{padding-left:4%!important;padding-right:4%!important}
+ #learner-resources .workspace-accordion>section{padding:18px 12px}
+ #learner-resources .kjsea-feature-card{grid-template-columns:42px minmax(0,1fr);padding:15px;gap:10px}
+ #learner-resources .kjsea-feature-action{grid-column:1/-1}
+}
+@media(max-width:420px){
+ .learner-quick-nav a{grid-template-columns:30px minmax(0,1fr);column-gap:6px}
+ .learner-quick-nav a>span{font-size:20px}
+ .learner-quick-nav a b{font-size:12px}
+ .learner-quick-nav a small{font-size:9px}
+ .quick-dock{left:6px;right:6px;bottom:6px;gap:3px;padding:5px}
+ .quick-dock a{font-size:10px;padding:9px 6px}
+}
+</style>
 </head>
 <body class="learner-only">
 <header>
@@ -639,17 +679,17 @@ details>summary{cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
 
 
 <section class="centre-workspace alt" id="learner-resources">
- <div class="heading"><span class="eyebrow">Learner Centre</span><h2>📚 Your Learning Space</h2><p>All learner libraries, nine learning areas, revision resources and interactive quizzes are organised in one colourful learning hub.</p><a class="btn blue" href="/learner-centre/">🚀 Open the Learner Centre</a></div>
- <nav class="learner-quick-nav" aria-label="Learner Centre quick links" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;max-width:1240px;margin:0 auto 24px">
-  <a href="/learner-centre/kjsea-2027-revision.html" style="display:flex;align-items:center;gap:10px;padding:15px;background:#fff;border:1px solid #e2e7f6;border-radius:16px;text-decoration:none;font-weight:800;color:#1730a8;box-shadow:0 8px 22px -12px #1730a866">🏆 <span>KJSEA 2027 Revision</span></a>
-  <a href="#grades" style="display:flex;align-items:center;gap:10px;padding:15px;background:#fff;border:1px solid #e2e7f6;border-radius:16px;text-decoration:none;font-weight:800;color:#1730a8">📘 <span>Grade Libraries</span></a>
-  <a href="#learning" style="display:flex;align-items:center;gap:10px;padding:15px;background:#fff;border:1px solid #e2e7f6;border-radius:16px;text-decoration:none;font-weight:800;color:#1730a8">📖 <span>Learning Notes</span></a>
-  <a href="#revision" style="display:flex;align-items:center;gap:10px;padding:15px;background:#fff;border:1px solid #e2e7f6;border-radius:16px;text-decoration:none;font-weight:800;color:#1730a8">📝 <span>Revision Papers</span></a>
-  <a href="#quiz" style="display:flex;align-items:center;gap:10px;padding:15px;background:#fff;border:1px solid #e2e7f6;border-radius:16px;text-decoration:none;font-weight:800;color:#1730a8">⚡ <span>AI Quiz Generator</span></a>
-  <a href="#payments" style="display:flex;align-items:center;gap:10px;padding:15px;background:#fff;border:1px solid #e2e7f6;border-radius:16px;text-decoration:none;font-weight:800;color:#1730a8">💳 <span>Learning Purchases</span></a>
-  <a href="#learner-account" style="display:flex;align-items:center;gap:10px;padding:15px;background:#fff;border:1px solid #e2e7f6;border-radius:16px;text-decoration:none;font-weight:800;color:#1730a8">🎓 <span>My Dashboard</span></a>
-  <a href="/learner-centre/my-progress.html" style="display:flex;align-items:center;gap:10px;padding:15px;background:#fff;border:1px solid #e2e7f6;border-radius:16px;text-decoration:none;font-weight:800;color:#1730a8">📈 <span>My Learning Progress</span></a>
-  <a href="/learner-centre/learning-videos.html" style="display:flex;align-items:center;gap:10px;padding:15px;background:#fff;border:1px solid #e2e7f6;border-radius:16px;text-decoration:none;font-weight:800;color:#1730a8">🎬 <span>Video & Digital Learning Library</span></a>
+ <div class="heading"><span class="eyebrow">LEARNER CENTRE · CBC / CBE</span><h2>📚 Your Learning Space</h2><p>One organised place for Grade 7–9 libraries, notes, KJSEA revision, quizzes, learning videos, virtual laboratories and your personal progress.</p></div>
+ <nav class="learner-quick-nav" aria-label="Learner Centre quick links">
+  <a href="/learner-centre/kjsea-2027-revision.html"><span>🏆</span><b>KJSEA 2027</b><small>Revision centre</small></a>
+  <a href="#grades"><span>📘</span><b>Grade libraries</b><small>Grades 7–9</small></a>
+  <a href="#learning"><span>📖</span><b>Learning notes</b><small>Guided topics</small></a>
+  <a href="#revision"><span>📝</span><b>Revision papers</b><small>Practice & exams</small></a>
+  <a href="#quiz"><span>⚡</span><b>Quizzes & games</b><small>AI quiz · Quiz League</small></a>
+  <a href="#payments"><span>💳</span><b>Payments</b><small>M-Pesa purchases</small></a>
+  <a href="#learner-account"><span>🎓</span><b>My dashboard</b><small>Sign in / account</small></a>
+  <a href="/learner-centre/learning-videos.html"><span>🎬</span><b>Video library</b><small>Videos & virtual labs</small></a>
+  <a href="/learner-centre/my-progress.html"><span>📈</span><b>My progress</b><small>Quiz performance</small></a>
  </nav>
  <div class="workspace-list">
   <article class="kjsea-feature-card" aria-labelledby="kjsea-feature-title">
@@ -819,7 +859,7 @@ details>summary{cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
   <p><a class="btn blue" href="/career-guidance-centre/">Open Career Guidance Centre</a> <a class="btn outline" href="#jslh-learning-world">Explore the Learning World ↓</a></p>
  </div>
  <div class="workspace-list">
-  <details class="workspace-accordion" open>
+  <details class="workspace-accordion">
    <summary><span><strong>⚡ AI Quiz Generator &amp; Quiz League Arena</strong><small>Create practice quizzes automatically, join live games and track your progress</small></span><span class="quiz-toggle-icon">＋</span></summary>
    <section class="alt" id="quiz">
  <div class="heading"><h2>⚡ AI Quiz Generator &amp; 🏆 Quiz League Arena</h2><p>Choose your grade and learning area to generate fresh AI practice questions—no PDF or curriculum upload needed. Then practise independently or host a live competition.</p><a class="btn blue" href="#qla-auto-generator">Go to AI Quiz Generator ↓</a></div>
