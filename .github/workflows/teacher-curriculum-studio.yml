@@ -33,6 +33,7 @@ jobs:
       - name: Check Netlify function syntax
         run: |
           node --check netlify/functions/teacher-curriculum-extract.mjs
+          node --check netlify/functions/teacher-curriculum-library.mjs
           node --check netlify/functions/teacher-curriculum-recommend.mjs
           node --check netlify/functions/teacher-document-generate.mjs
           node --check netlify/functions/teacher-document-refine.mjs

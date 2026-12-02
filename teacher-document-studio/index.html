@@ -50,7 +50,7 @@
 <button class="btn secondary mini" type="button" id="recommendOutcomes">✨ AI-select outcomes for my topic</button>
 <button class="btn secondary mini" type="button" id="loadSavedOutcomes">Load saved outcomes</button>
 </div>
-<div class="outcome-list" id="outcomePicker"><p class="muted">Import a design or load saved outcomes to see selectable outcomes here.</p></div>
+<div class="source-row"><button class="btn secondary mini" type="button" id="loadSharedCurriculum">☁️ Load shared curriculum library</button><button class="btn mini" type="button" id="saveSharedCurriculum">☁️ Share reviewed design with teachers</button></div><div class="fields" style="margin:10px 0"><div class="field"><label for="strandFilter">Filter by strand</label><select id="strandFilter"><option value="">All strands</option></select></div><div class="field"><label for="subStrandFilter">Filter by sub-strand</label><select id="subStrandFilter"><option value="">All sub-strands</option></select></div></div><p class="hint" id="sharedCurriculumNote">Official strand and sub-strand options are loaded from teacher-reviewed KICD source designs; none are invented.</p><div class="outcome-list" id="outcomePicker"><p class="muted">Import a design or load saved outcomes to see selectable outcomes here.</p></div>
 <p class="hint">Official wording is kept separate from AI suggestions. You can edit every selected outcome in the editable learning-outcomes box below. This library is currently stored in this browser; it is not yet shared across different teacher accounts or devices.</p>
 </section></div><div class="field full"><label for="outcomes">Specific learning outcomes</label><textarea id="outcomes" placeholder="Paste the relevant outcomes, one per line. Include Knowledge, Skills and Attitudes where available."></textarea></div>
 <div class="field full"><label for="notes">Curriculum notes / source content</label><textarea id="notes" placeholder="Paste curriculum design extracts, scope and sequence, or teacher notes. AI will avoid guessing where details are missing."></textarea></div>
@@ -325,5 +325,6 @@ $("refineDoc").addEventListener("click",async()=>{
 $("clear").addEventListener("click",()=>{["school","teacher","strand","topic","outcomes","notes","weeks","lessons","midterm","assessment","instructions"].forEach(id=>$(id).value="");generated="";$("paper").innerHTML='<div class="empty">Complete the details and select Generate.</div>';$("word").disabled=true;$("pdf").disabled=true;$("editDoc").disabled=true;$("refineDoc").disabled=true;$("paper").contentEditable="false";isDocumentEditable=false;status("Form cleared.");});
 (async()=>{const {data}=await sb.auth.getSession();if(data.session)status("Signed in. Teacher access will be verified securely when you generate a document.","success");})();
 </script>
+<script src="/teacher-document-studio/curriculum-library.js"></script>
 <script src="/assets/js/site-activity-tracker.js" defer></script>
 </body></html>
