@@ -8,12 +8,64 @@ main{max-width:1180px;margin:0 auto;padding:24px 18px 60px}.notice{background:#f
 .controls{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;background:#eaf0fa;padding:14px;border-radius:14px;margin:18px 0}.controls label{font-size:12px;font-weight:900;color:#27456c}.controls input,.controls select{width:100%;padding:11px;border:1px solid #cbd7e7;border-radius:9px;background:#fff;margin-top:5px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 12px 32px #142c4d12;display:flex;flex-direction:column;min-height:205px}.card .ico{font-size:27px}.card h3{margin:8px 0 5px;color:var(--navy);font-size:18px}.card p{margin:0 0 14px;color:var(--muted);font-size:14px}.card .meta{font-size:11px;color:#0b7770;font-weight:900;text-transform:uppercase;letter-spacing:.06em}.card .btn{margin-top:auto;align-self:flex-start}.empty{display:none;background:#fff;border:1px dashed #aebdd0;border-radius:12px;padding:18px;color:var(--muted)}
 .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.level,.update{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.level h3,.update h3{margin:0 0 6px;color:var(--navy)}.level p,.update p{font-size:13px;color:var(--muted);margin:0 0 12px}.resource-links{display:flex;gap:8px;flex-wrap:wrap}.resource-links a{background:#edf3fb;border-radius:9px;padding:8px 11px;text-decoration:none;font-size:13px;font-weight:800}.updates{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.update h3{font-size:16px}.update a{font-weight:900;font-size:13px}.sharebox{background:linear-gradient(120deg,#e9f3ff,#e8fbf6);border:1px solid #cfe4ef;border-radius:16px;padding:20px}.sharebox h2{margin:0 0 6px;color:var(--navy)}.sharebox p{margin:0 0 12px;color:#53657c}footer{background:var(--navy);color:#dce8fb;text-align:center;padding:26px 16px;font-size:13px}footer a{color:#ffda7d;font-weight:800}
 @media(max-width:700px){.controls{grid-template-columns:1fr}.hero{padding-top:38px}.nav{gap:2px}.nav a{padding:6px 7px}}@media print{header,.hero .actions,.controls,.btn,footer{display:none!important}body{background:#fff}.hero{background:#fff;color:#111;padding:15px}.hero p{color:#333}main{padding:0}.card,.level,.update{box-shadow:none;break-inside:avoid}}
+
+/* Teacher Centre visual upgrade */
+:root{--navy:#102b55;--blue:#2456d9;--gold:#ffc34d;--teal:#078b8d;--ink:#17243a;--muted:#64748b;--paper:#f4f7fc;--line:#dce5ef}
+body{background:linear-gradient(180deg,#f4f7fc 0%,#eef3fb 100%)}
+header{padding-top:14px;padding-bottom:14px}
+.brand{font-size:20px;letter-spacing:-.02em}
+.nav a{padding:8px 12px}
+.hero{padding-top:64px;padding-bottom:60px;background:radial-gradient(circle at 88% 10%,#ffffff25 0 9%,transparent 10%),radial-gradient(circle at 95% 95%,#ffc34d33 0 16%,transparent 17%),linear-gradient(120deg,#102b55,#2456d9 58%,#078b8d)}
+.hero h1{font-size:clamp(36px,5vw,56px);letter-spacing:-.035em}
+.hero p{max-width:850px;font-size:18px}
+main{max-width:1240px;padding:30px 20px 70px}
+.section{margin:42px 0}
+.section-head{margin-bottom:20px}
+.section-head p{max-width:760px}
+.quick-hub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:8px 0 42px}
+.quick-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;min-height:175px;padding:20px;border:1px solid var(--line);border-radius:19px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 12px 32px #142c4d0d;transition:transform .2s,box-shadow .2s}
+.quick-card:hover{transform:translateY(-5px);box-shadow:0 18px 36px #142c4d1b}
+.quick-card .qico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#e8efff,#e5f8f5);font-size:25px}
+.quick-card strong{font-size:17px;color:var(--navy)}
+.quick-card span:last-child{font-size:13px;line-height:1.45;color:var(--muted)}
+.quick-card:after{content:"↗";position:absolute;right:17px;top:16px;color:#2456d9;font-weight:900}
+.quick-card:nth-child(1){border-top:5px solid #2456d9}.quick-card:nth-child(2){border-top:5px solid #078b8d}.quick-card:nth-child(3){border-top:5px solid #8654d9}.quick-card:nth-child(4){border-top:5px solid #e59a22}
+#tool-grid .card:nth-child(4n+1){border-top:4px solid #2456d9}#tool-grid .card:nth-child(4n+2){border-top:4px solid #078b8d}#tool-grid .card:nth-child(4n+3){border-top:4px solid #8654d9}#tool-grid .card:nth-child(4n){border-top:4px solid #e59a22}
+.updates .update:nth-child(1){border-top:4px solid #2456d9}.updates .update:nth-child(2){border-top:4px solid #078b8d}.updates .update:nth-child(3){border-top:4px solid #8654d9}.updates .update:nth-child(4){border-top:4px solid #e59a22}.updates .update:nth-child(5){border-top:4px solid #e35a86}.updates .update:nth-child(6){border-top:4px solid #6477b9}
+.level:nth-child(1){border-top:4px solid #078b8d}.level:nth-child(2){border-top:4px solid #2456d9}.level:nth-child(3){border-top:4px solid #8654d9}.level:nth-child(4){border-top:4px solid #e59a22}
+.section-head h2{letter-spacing:-.025em}
+.controls{grid-template-columns:1.5fr 1fr 1fr;background:#eaf0fa;border:1px solid #dce5ef;padding:17px}
+.controls input,.controls select{border-radius:11px;padding:12px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}
+.card{border-radius:18px;padding:21px;min-height:225px;box-shadow:0 12px 30px #142c4d0c;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 38px #142c4d18}
+.card .ico{width:50px;height:50px;display:grid;place-items:center;border-radius:15px;background:#edf2ff;font-size:25px}
+.card h3{font-size:19px;line-height:1.25}
+.card .meta{margin-top:8px;color:#176b78}
+.card .btn{border-radius:999px;padding:10px 16px}
+.levels{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.level{padding:20px;border-radius:18px;box-shadow:0 12px 30px #142c4d0c;transition:transform .2s}
+.level:hover{transform:translateY(-4px)}
+.level h3{font-size:18px}
+.resource-links a{border-radius:999px;padding:9px 13px;background:#edf3fb}
+.updates{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.update{padding:20px;border-radius:18px;box-shadow:0 12px 30px #142c4d0c;transition:transform .2s}
+.update:hover{transform:translateY(-3px)}
+.update h3{font-size:17px}
+.sharebox{border-radius:22px;padding:26px;box-shadow:0 14px 32px #142c4d10}
+@media(max-width:900px){.quick-hub{grid-template-columns:repeat(2,minmax(0,1fr))}.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.updates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.quick-hub,.levels,.updates{grid-template-columns:1fr}.hero{padding:42px 6%}.hero p{font-size:16px}main{padding-left:14px;padding-right:14px}.section{margin:32px 0}.section-head{align-items:flex-start}.section-head .btn{width:100%}}
 </style></head><body>
 <header><div class="top"><a class="brand" href="/">📚 Junior School Learning Hub<small>Teacher Resource Centre · Kenya</small></a><nav class="nav" aria-label="Teacher navigation"><a href="/">Home</a><a href="#free-tools">Free downloads</a><a href="#libraries">Grade libraries</a><a href="#updates">Education updates</a><a href="/teacher-document-studio/">Document Studio</a></nav></div></header>
-<section class="hero"><span class="eyebrow">A practical workspace for educators</span><h1>Teacher Resource Centre</h1><p>Free, easy-to-use teaching templates, classroom resources, planning support and official education links. Built around CBC/CBE practice in Kenya and designed to help teachers prepare, teach, assess and share learning materials.</p><div class="actions"><a class="btn" href="#free-tools">⬇ Get free teacher tools</a><a class="btn alt" href="#libraries">Browse grade resources</a><a class="btn ghost" href="/teacher-document-studio/">✨ Open AI Document Studio</a></div></section>
+<section class="hero"><span class="eyebrow">A practical workspace for educators</span><h1>👩‍🏫 Teacher Resource Centre</h1><p>Free, easy-to-use teaching templates, classroom resources, planning support and official education links. Built around CBC/CBE practice in Kenya and designed to help teachers prepare, teach, assess and share learning materials.</p><div class="actions"><a class="btn" href="#free-tools">⬇ Get free teacher tools</a><a class="btn alt" href="#libraries">Browse grade resources</a><a class="btn ghost" href="/teacher-document-studio/">✨ Open AI Document Studio</a></div></section>
 <main>
-<div class="notice"><strong>Free access promise:</strong> Every template in the Free Teacher Toolkit below can be downloaded without payment or an account. Existing Grade 7–9 PDF libraries may have their own access rules; this hub links to those libraries without bypassing any existing payment or security controls. Check curriculum details against the current KICD design before classroom use.</div>
-<section class="section" id="free-tools"><div class="section-head"><div><h2>⬇ Free Teacher Toolkit</h2><p>Editable Word-compatible templates you can download, customise, print and share with colleagues.</p></div><button class="btn alt" type="button" onclick="window.print()">🖨 Print this toolkit page</button></div>
+<section class="quick-hub" aria-label="Teacher Centre quick access">
+<a class="quick-card" href="#free-tools"><span class="qico">🧰</span><strong>Free Teacher Toolkit</strong><span>Download planning, assessment, classroom and school-record templates.</span></a>
+<a class="quick-card" href="#libraries"><span class="qico">📚</span><strong>Grade Resource Libraries</strong><span>Jump directly to Grade 7, Grade 8 and Grade 9 teacher collections.</span></a>
+<a class="quick-card" href="/teacher-document-studio/"><span class="qico">✨</span><strong>AI Document Studio</strong><span>Create and prepare teaching documents with AI support.</span></a>
+<a class="quick-card" href="#updates"><span class="qico">📢</span><strong>Education Updates & Links</strong><span>Quick links to KICD, TSC, KNEC, Ministry and Kenya Education Cloud.</span></a>
+</section>
+<section class="section" id="free-tools"><div class="section-head"><div><h2>🧰 Free Teacher Toolkit</h2><p>Ready-to-use templates for planning, teaching, assessment, learner support and everyday school work. Search or filter to find what you need.</p></div><button class="btn alt" type="button" onclick="window.print()">🖨 Print this toolkit page</button></div>
 <div class="controls"><label>Search resources<input id="search" type="search" placeholder="Search lesson plans, schemes, assessment..."></label><label>Education level<select id="level"><option value="all">All levels</option><option value="preprimary">Pre-Primary</option><option value="primary">Primary · Grades 1–6</option><option value="junior">Junior School · Grades 7–9</option><option value="senior">Senior School · Grades 10–12</option></select></label><label>Resource type<select id="kind"><option value="all">All resource types</option><option value="planning">Planning</option><option value="assessment">Assessment</option><option value="classroom">Classroom & learner support</option><option value="records">School records</option></select></label></div>
 <div class="grid" id="tool-grid">
 <article class="card" data-level="all" data-kind="planning" data-search="scheme schemes work term annual week lesson learning outcomes"><span class="ico">🗓️</span><span class="meta">Planning · All levels</span><h3>CBC/CBE Scheme of Work</h3><p>Editable term planner with week, lesson, strand, sub-strand, learning outcomes, learning experiences, resources and reflection columns.</p><button class="btn download" data-doc="scheme">Download Word template</button></article>
@@ -26,24 +78,24 @@ main{max-width:1180px;margin:0 auto;padding:24px 18px 60px}.notice{background:#f
 <article class="card" data-level="all" data-kind="classroom" data-search="project worksheet practical investigation design process learner worksheet"><span class="ico">🔬</span><span class="meta">Classroom · All levels</span><h3>Project & Practical Worksheet</h3><p>Reusable learner worksheet for inquiry, design challenges, practical activities and reflection.</p><button class="btn download" data-doc="project">Download Word template</button></article>
 <article class="card" data-level="all" data-kind="records" data-search="class timetable weekly schedule lesson allocation teacher"><span class="ico">⏰</span><span class="meta">Records · All levels</span><h3>Weekly Class Timetable</h3><p>Blank timetable grid for lessons, breaks, clubs, practical sessions and teacher allocation.</p><button class="btn download" data-doc="timetable">Download Word template</button></article>
 </div><p class="empty" id="empty">No toolkit items match your search. Try a different keyword or filter.</p></section>
-<section class="section" id="libraries"><div class="section-head"><div><h2>📚 Teaching Resource Libraries</h2><p>Open the resource collection for the level you teach. Each library organises resources by learning area and document type.</p></div></div>
+<section class="section" id="libraries"><div class="section-head"><div><h2>📚 Teaching Resource Libraries</h2><p>Choose your level and open its organised teaching collection. Junior School libraries are one tap away.</p></div></div>
 <div class="levels">
 <div class="level"><h3>🌈 Pre-Primary</h3><p>Early learning activities, play-based experiences, observation records and curriculum guidance.</p><div class="resource-links"><a href="https://kicd.ac.ke/" target="_blank" rel="noopener">KICD curriculum resources ↗</a></div></div>
 <div class="level"><h3>📘 Primary · Grades 1–6</h3><p>Teaching templates above are free to use. Check official curriculum designs and approved materials for each grade.</p><div class="resource-links"><a href="https://kicd.ac.ke/" target="_blank" rel="noopener">KICD resources ↗</a><a href="https://kec.ac.ke/" target="_blank" rel="noopener">Kenya Education Cloud ↗</a></div></div>
 <div class="level"><h3>🎓 Junior School · Grades 7–9</h3><p>Browse the current Junior School teacher PDF collections.</p><div class="resource-links"><a href="/grade7-teacher-resources/">Grade 7 library</a><a href="/grade8-teacher-resources/">Grade 8 library</a><a href="/grade9-teacher-resources/">Grade 9 library</a></div></div>
 <div class="level"><h3>🚀 Senior School · Grades 10–12</h3><p>Use the free planning, assessment and learner-support templates while consulting current Senior School curriculum designs.</p><div class="resource-links"><a href="https://kicd.ac.ke/" target="_blank" rel="noopener">KICD curriculum resources ↗</a><a href="https://www.education.go.ke/" target="_blank" rel="noopener">Ministry of Education ↗</a></div></div>
 </div></section>
-<section class="section" id="updates"><div class="section-head"><div><h2>📢 Official Education Updates & Teacher Links</h2><p>Quick access to official Kenyan education bodies. These links open the source websites; check them for the latest notices and circulars.</p></div></div>
+<section class="section" id="updates"><div class="section-head"><div><h2>📢 Education Updates & Professional Links</h2><p>Keep useful education institutions and teacher-support services close at hand.</p></div></div>
 <div class="updates">
-<article class="update"><h3>KICD · Curriculum & Designs</h3><p>Curriculum designs, curriculum support materials and curriculum reform information.</p><a href="https://kicd.ac.ke/" target="_blank" rel="noopener">Visit KICD ↗</a></article>
-<article class="update"><h3>TSC · Teacher Service Commission</h3><p>Teacher services, professional development, circulars, notices and official announcements.</p><a href="https://www.tsc.go.ke/" target="_blank" rel="noopener">Visit TSC ↗</a></article>
-<article class="update"><h3>KNEC · Assessment & Examinations</h3><p>National assessment information, examination notices, guidelines and candidate services.</p><a href="https://www.knec.ac.ke/" target="_blank" rel="noopener">Visit KNEC ↗</a></article>
-<article class="update"><h3>Ministry of Education</h3><p>Education policy, national announcements, circulars and sector updates.</p><a href="https://www.education.go.ke/" target="_blank" rel="noopener">Visit Ministry ↗</a></article>
-<article class="update"><h3>Kenya Education Cloud</h3><p>Digital learning materials and education content for teachers and learners.</p><a href="https://kec.ac.ke/" target="_blank" rel="noopener">Visit KEC ↗</a></article>
-<article class="update"><h3>AI Teacher Document Studio</h3><p>Create and edit schemes, lesson plans, records, assessments and other teaching documents.</p><a href="/teacher-document-studio/">Open Document Studio →</a></article>
+<article class="update"><h3>📘 KICD · Curriculum & Designs</h3><p>Curriculum designs, curriculum support materials and curriculum reform information.</p><a href="https://kicd.ac.ke/" target="_blank" rel="noopener">Visit KICD ↗</a></article>
+<article class="update"><h3>👩‍🏫 TSC · Teacher Service Commission</h3><p>Teacher services, professional development, circulars, notices and official announcements.</p><a href="https://www.tsc.go.ke/" target="_blank" rel="noopener">Visit TSC ↗</a></article>
+<article class="update"><h3>📝 KNEC · Assessment & Examinations</h3><p>National assessment information, examination notices, guidelines and candidate services.</p><a href="https://www.knec.ac.ke/" target="_blank" rel="noopener">Visit KNEC ↗</a></article>
+<article class="update"><h3>🏛️ Ministry of Education</h3><p>Education policy, national announcements, circulars and sector updates.</p><a href="https://www.education.go.ke/" target="_blank" rel="noopener">Visit Ministry ↗</a></article>
+<article class="update"><h3>☁️ Kenya Education Cloud</h3><p>Digital learning materials and education content for teachers and learners.</p><a href="https://kec.ac.ke/" target="_blank" rel="noopener">Visit KEC ↗</a></article>
+<article class="update"><h3>✨ AI Teacher Document Studio</h3><p>Create and edit schemes, lesson plans, records, assessments and other teaching documents.</p><a href="/teacher-document-studio/">Open Document Studio →</a></article>
 </div></section>
-<section class="section sharebox"><h2>📤 Share resources with learners</h2><p>Download a template, adapt it for your class, then share the file through WhatsApp, email, your class group or your school's learning platform. You can also share this free Teacher Centre link with colleagues.</p><div class="actions"><button class="btn" id="share-page" type="button">Share Teacher Centre</button><a class="btn alt" href="https://wa.me/?text=Explore%20the%20free%20Teacher%20Resource%20Centre%3A%20https%3A%2F%2Fjuniorschoollearninghub.co.ke%2Fteacher-centre%2F" target="_blank" rel="noopener">Share on WhatsApp</a></div><p id="share-status" role="status" aria-live="polite"></p></section>
-<p style="font-size:12px;color:#64748b">Resource note: Templates are general editable planning aids, not official KICD documents. Teachers should adapt them to their learners, school calendar, learning area and current approved curriculum design. Official external sites are independently maintained.</p>
+<section class="section sharebox"><h2>🤝 Share resources with learners</h2><p>Download a template, adapt it for your class, then share the file through WhatsApp, email, your class group or your school's learning platform. You can also share this free Teacher Centre link with colleagues.</p><div class="actions"><button class="btn" id="share-page" type="button">Share Teacher Centre</button><a class="btn alt" href="https://wa.me/?text=Explore%20the%20free%20Teacher%20Resource%20Centre%3A%20https%3A%2F%2Fjuniorschoollearninghub.co.ke%2Fteacher-centre%2F" target="_blank" rel="noopener">Share on WhatsApp</a></div><p id="share-status" role="status" aria-live="polite"></p></section>
+
 </main><footer>© Junior School Learning Hub · <a href="/">Home</a> · <a href="/contact-us/">Contact</a></footer>
 <script>
 function rows(count,cols){let out="";for(let i=0;i<count;i++){out+="<tr>";for(let j=0;j<cols;j++)out+="<td>&nbsp;</td>";out+="</tr>"}return out}
