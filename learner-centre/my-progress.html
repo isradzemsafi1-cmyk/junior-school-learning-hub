@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1730a8">
+<meta name="description" content="Private learner progress dashboard for Grades 7–9 CBC/CBE practice and revision.">
+<title>My Learning Progress | Junior School Learning Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0c1a4b;--blue:#2347e0;--purple:#7b3fe4;--gold:#ffc23d;--ink:#1c2547;--muted:#5d6788;--paper:#f6f8ff;--line:#e2e7f6;--green:#087f5b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Nunito,Arial,sans-serif}a{color:var(--blue);font-weight:800}.top{background:linear-gradient(120deg,var(--navy),var(--blue),var(--purple));color:#fff;padding:28px 5%}.wrap{max-width:1120px;margin:auto}.brand{font-weight:900;letter-spacing:.1em;font-size:12px;color:#ffe08a}.top h1{font:800 clamp(30px,5vw,46px)/1.1 'Baloo 2',sans-serif;margin:10px 0}.top p{color:#e5eaff;max-width:700px;margin:0}.top a{color:#fff}.main{max-width:1120px;margin:24px auto;padding:0 16px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 22px -14px #1730a866;margin-bottom:18px}.hidden{display:none!important}.message{padding:12px 14px;border-radius:12px;background:#eef2ff;color:#1730a8;font-weight:800}.message.error{background:#fff0f0;color:#a12626}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat{padding:17px;border-radius:15px;background:#f2f5ff;border:1px solid var(--line)}.stat small{display:block;color:var(--muted);font-weight:800}.stat strong{display:block;font:800 30px 'Baloo 2';color:var(--navy)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.toolbar label{display:block;font-size:12px;font-weight:900;color:var(--muted)}select,input{padding:11px 12px;border:1px solid #cbd5ee;border-radius:10px;font:inherit;background:white;min-width:150px}.btn{border:0;border-radius:999px;padding:11px 17px;background:var(--blue);color:#fff;font:800 14px Nunito;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn.secondary{background:#eef2ff;color:var(--blue)}.btn.gold{background:var(--gold);color:var(--navy)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.bar-row{display:grid;grid-template-columns:minmax(120px,190px) 1fr 55px;gap:12px;align-items:center;margin:12px 0}.bar{height:12px;background:#edf0fb;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:99px}.recommend{border-left:5px solid var(--gold);background:#fff9e8;padding:14px 16px;border-radius:10px;margin:10px 0}.muted{color:var(--muted)}footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:16px}.bar-row{grid-template-columns:105px 1fr 42px;gap:8px}.toolbar>*{flex:1 1 100%}.toolbar select,.toolbar input{width:100%}}@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand">JUNIOR SCHOOL LEARNING HUB · LEARNER CENTRE</div><h1>My Learning Progress</h1><p>Review your saved practice results, see which learning areas need more attention and plan your next revision session. CBC/CBE · Grades 7–9.</p><p style="margin-top:12px"><a href="/learner-centre/">← Back to Learner Centre</a></p></div></header>
+<main class="main">
+<section id="loading" class="panel"><p class="message">Checking your learner account…</p></section>
+<section id="auth" class="panel hidden"><h2>Sign in to view your progress</h2><p class="muted">Your results are private. Sign in using your existing Junior School Learning Hub learner account.</p><a class="btn" href="/access/?next=%2Flearner-centre%2Fmy-progress.html">Sign in / Create account</a></section>
+<section id="dashboard" class="hidden">
+ <div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2 id="welcome" style="margin:0">Your learning overview</h2><p class="muted" id="accountNote" style="margin:4px 0">Your saved quiz results</p></div><button class="btn secondary" id="signOut" type="button">Sign out</button></div></div>
+ <div class="grid" style="margin-bottom:18px">
+  <div class="stat"><small>Quizzes completed</small><strong id="attemptCount">0</strong></div>
+  <div class="stat"><small>Average score</small><strong id="averageScore">—</strong></div>
+  <div class="stat"><small>Best score</small><strong id="bestScore">—</strong></div>
+  <div class="stat"><small>Learning areas practised</small><strong id="subjectCount">0</strong></div>
+ </div>
+ <section class="panel"><h2>Filter your results</h2><div class="toolbar"><div><label for="gradeFilter">Grade</label><select id="gradeFilter"><option value="">All Grades 7–9</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select></div><div><label for="subjectFilter">Learning area</label><select id="subjectFilter"><option value="">All learning areas</option></select></div><button class="btn" id="applyFilter" type="button">Apply filters</button><button class="btn secondary" id="clearFilter" type="button">Clear</button></div><p id="resultCount" class="muted" aria-live="polite"></p></section>
+ <section class="panel"><h2>Performance by learning area</h2><p class="muted">Average percentages from your saved quiz attempts. A small number of attempts may not represent your full ability.</p><div id="subjectBars"><p class="muted">Complete a quiz to begin building your progress record.</p></div></section>
+ <section class="panel"><h2>Recent practice</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Grade</th><th>Learning area</th><th>Score</th><th>Percentage</th></tr></thead><tbody id="attemptRows"><tr><td colspan="5">No saved quiz results yet.</td></tr></tbody></table></div><p style="margin-top:14px"><button class="btn secondary" id="exportCsv" type="button">Export my results (CSV)</button></p></section>
+ <section class="panel"><h2>Suggested next steps</h2><div id="recommendations"><p class="muted">Your recommendations will appear after you complete quizzes.</p></div><p class="muted" style="font-size:12px">These are study suggestions based on your saved practice scores, not formal school grades or KJSEA results.</p></section>
+</section>
+</main>
+<footer>Junior School Learning Hub · CBC/CBE only · Grades 7–9 · Your results are shown only to your signed-in account.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+const SUPABASE_URL='https://hqbqhnhgrgfxpedjzmnm.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_uaOcRVaIwnvRl_wZhMhJ-Q_DhrqZyS_';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+let allAttempts=[],filteredAttempts=[];
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gradeLabel=value=>{const m=String(value||'').match(/([789])/);return m?'Grade '+m[1]:String(value||'—')};
+function show(id,on){$(id).classList.toggle('hidden',!on)}
+function average(items){return items.length?items.reduce((n,x)=>n+Number(x.percentage||0),0)/items.length:null}
+function render(items){
+ filteredAttempts=items;
+ $('attemptCount').textContent=items.length;
+ const avg=average(items);$('averageScore').textContent=avg===null?'—':Math.round(avg)+'%';
+ $('bestScore').textContent=items.length?Math.max(...items.map(x=>Number(x.percentage||0)))+'%':'—';
+ $('subjectCount').textContent=new Set(items.map(x=>x.subject)).size;
+ $('resultCount').textContent=items.length+' saved attempt'+(items.length===1?'':'s')+' shown.';
+ const groups={};items.forEach(x=>{const key=x.subject||'Other';(groups[key]??=[]).push(Number(x.percentage||0))});
+ const sorted=Object.entries(groups).map(([subject,scores])=>({subject,avg:scores.reduce((a,b)=>a+b,0)/scores.length,count:scores.length})).sort((a,b)=>a.avg-b.avg);
+ $('subjectBars').innerHTML=sorted.length?sorted.map(x=>'<div class="bar-row"><strong>'+esc(x.subject)+'</strong><div class="bar"><span style="width:'+Math.max(0,Math.min(100,x.avg))+'%"></span></div><b>'+Math.round(x.avg)+'%</b></div>').join(''):'<p class="muted">No results match these filters.</p>';
+ $('attemptRows').innerHTML=items.length?items.slice(0,30).map(x=>'<tr><td>'+new Date(x.created_at).toLocaleDateString()+'</td><td>'+esc(gradeLabel(x.grade))+'</td><td>'+esc(x.subject)+'</td><td>'+Number(x.score)+' / '+Number(x.total)+'</td><td><strong>'+Math.round(Number(x.percentage))+'%</strong></td></tr>').join(''):'<tr><td colspan="5">No saved quiz results match these filters.</td></tr>';
+ $('recommendations').innerHTML=sorted.length?sorted.slice(0,3).map(x=>'<div class="recommend"><strong>'+esc(x.subject)+': '+Math.round(x.avg)+'% average</strong><div class="muted">'+(x.avg<50?'Revisit the notes for this learning area, practise one topic at a time and retry a short quiz.':x.avg<75?'Review questions you missed, then attempt another topic quiz to strengthen understanding.':'Good progress. Try more challenging application and problem-solving questions.')+'</div></div>').join(''):'<p class="muted">Complete a quiz to receive study suggestions.</p>';
+}
+function applyFilters(){const grade=$('gradeFilter').value,subject=$('subjectFilter').value;render(allAttempts.filter(x=>(!grade||gradeLabel(x.grade)===grade)&&(!subject||x.subject===subject)))}
+function exportCsv(){const rows=[['Date','Grade','Learning area','Score','Total','Percentage','Answered'],...filteredAttempts.map(x=>[new Date(x.created_at).toISOString(),gradeLabel(x.grade),x.subject,x.score,x.total,x.percentage,x.answered])];const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-learning-progress.csv';a.click();URL.revokeObjectURL(url)}
+async function boot(){
+ try{
+  const {data:{session},error}=await db.auth.getSession();if(error)throw error;
+  show('loading',false);
+  if(!session){show('auth',true);return}
+  $('welcome').textContent='Welcome, '+(session.user.user_metadata?.full_name||'Learner');
+  $('accountNote').textContent='Signed in · '+(session.user.email||'Learner account');
+  const {data,error:queryError}=await db.from('learner_quiz_attempts').select('grade,subject,score,total,percentage,answered,created_at').eq('user_id',session.user.id).order('created_at',{ascending:false}).limit(500);
+  if(queryError)throw queryError;
+  allAttempts=(data||[]).filter(x=>['Grade 7','Grade 8','Grade 9'].includes(gradeLabel(x.grade)));
+  const subjects=[...new Set(allAttempts.map(x=>x.subject).filter(Boolean))].sort();
+  $('subjectFilter').innerHTML='<option value="">All learning areas</option>'+subjects.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');
+  show('dashboard',true);render(allAttempts);
+ }catch(error){show('loading',false);show('auth',true);$('auth').insertAdjacentHTML('beforeend','<p class="message error">'+esc(error.message||'Unable to load your progress. Please sign in again.')+'</p>')}
+}
+$('applyFilter').addEventListener('click',applyFilters);
+$('clearFilter').addEventListener('click',()=>{$('gradeFilter').value='';$('subjectFilter').value='';applyFilters()});
+$('exportCsv').addEventListener('click',exportCsv);
+$('signOut').addEventListener('click',async()=>{await db.auth.signOut();location.href='/access/?next=%2Flearner-centre%2Fmy-progress.html'});
+db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT')location.href='/access/?next=%2Flearner-centre%2Fmy-progress.html'});
+boot();
+</script>
+</body>
+</html>

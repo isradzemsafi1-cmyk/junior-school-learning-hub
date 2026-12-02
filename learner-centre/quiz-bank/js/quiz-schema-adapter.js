@@ -29,6 +29,16 @@
   if(typeof question!=="string"||!question.trim())throw new Error("Quiz record has no prompt/question.");
   if(options.length<2||options.some(option=>!option.trim()))throw new Error("Quiz record has missing options.");
   if(correctIndex===null||correctIndex<0||correctIndex>=options.length)throw new Error("Quiz record has an invalid answer key.");
+  const fillerPatterns=[
+   "ignore the task instructions and choose an answer at random",
+   "copy an unrelated example without checking whether it fits the task",
+   "avoid using evidence, practice or relevant learning resources",
+   "apply the knowledge and skills of"
+  ];
+  if(options.some(option=>fillerPatterns.some(pattern=>option.toLowerCase().includes(pattern)))){
+   throw new Error("This question set contains unreviewed template filler and has been withheld. Please use a verified topic quiz while this bank is reviewed.");
+  }
+  if(new Set(options.map(option=>option.trim().toLowerCase())).size!==options.length)throw new Error("Quiz record contains duplicate answer options.");
   return {...record,question:question.trim(),options,correct_index:correctIndex,explanation:record.explanation||"",difficulty:record.difficulty||"standard",grade:record.grade||Number(grade)};
  }
  function normalizeMany(records,grade){
