@@ -1,4 +1,7 @@
 -- V6.22: secure teacher class/stream assignments and scoped learner/mark access.
+create schema if not exists private;
+revoke all on schema private from public, anon;
+grant usage on schema private to authenticated;
 -- Apply after migrations 001-014 on the V6 development Supabase project.
 -- Teacher identities must be linked by school leadership; never trust a browser-supplied role.
 
@@ -16,7 +19,7 @@ create table if not exists public.teacher_class_assignments (
 );
  
 create or replace function public.guard_teacher_class_assignment()
-returns trigger language plpgsql security definer set search_path='' as $$
+returns trigger language plpgsql security invoker set search_path='' as $
 begin
   if not exists(select 1 from public.staff_profiles sp where sp.id=new.teacher_id and sp.school_id=new.school_id and sp.active) then
     raise exception 'Teacher staff profile must be active and belong to this school';
@@ -52,7 +55,7 @@ using (exists (
     and sp.auth_user_id=auth.uid() and sp.active=true
 ));
 
-create or replace function public.teacher_has_class_scope(
+create or replace function private.teacher_has_class_scope(
   p_school_id uuid, p_grade_id uuid, p_stream_id uuid
 ) returns boolean
 language sql stable security definer set search_path='' as $$
@@ -68,7 +71,7 @@ language sql stable security definer set search_path='' as $$
   );
 $$;
 
-create or replace function public.can_access_assessment_component(
+create or replace function private.can_access_assessment_component(
   p_school_id uuid, p_assessment_id uuid, p_component_id uuid
 ) returns boolean
 language sql stable security definer set search_path='' as $$
@@ -93,26 +96,26 @@ language sql stable security definer set search_path='' as $$
   );
 $$;
 
-create or replace function public.can_access_assessment_mark(
+create or replace function private.can_access_assessment_mark(
   p_school_id uuid, p_assessment_id uuid, p_component_id uuid, p_learner_id uuid
 ) returns boolean
 language sql stable security definer set search_path='' as $$
-  select public.can_access_assessment_component(p_school_id,p_assessment_id,p_component_id)
+  select private.can_access_assessment_component(p_school_id,p_assessment_id,p_component_id)
     and exists (
       select 1 from public.learners l
       join public.school_assessments sa on sa.id=p_assessment_id and sa.school_id=p_school_id
       where l.id=p_learner_id and l.school_id=p_school_id
         and (sa.grade_id is null or l.grade_id=sa.grade_id)
-        and public.teacher_has_class_scope(p_school_id,l.grade_id,l.stream_id)
+        and private.teacher_has_class_scope(p_school_id,l.grade_id,l.stream_id)
     );
 $$;
 
-revoke all on function public.teacher_has_class_scope(uuid,uuid,uuid) from public;
-revoke all on function public.can_access_assessment_component(uuid,uuid,uuid) from public;
-revoke all on function public.can_access_assessment_mark(uuid,uuid,uuid,uuid) from public;
-grant execute on function public.teacher_has_class_scope(uuid,uuid,uuid) to authenticated;
-grant execute on function public.can_access_assessment_component(uuid,uuid,uuid) to authenticated;
-grant execute on function public.can_access_assessment_mark(uuid,uuid,uuid,uuid) to authenticated;
+revoke all on function private.teacher_has_class_scope(uuid,uuid,uuid) from public;
+revoke all on function private.can_access_assessment_component(uuid,uuid,uuid) from public;
+revoke all on function private.can_access_assessment_mark(uuid,uuid,uuid,uuid) from public;
+grant execute on function private.teacher_has_class_scope(uuid,uuid,uuid) to authenticated;
+grant execute on function private.can_access_assessment_component(uuid,uuid,uuid) to authenticated;
+grant execute on function private.can_access_assessment_mark(uuid,uuid,uuid,uuid) to authenticated;
 
 -- Remove the original all-members learner visibility policy. Leaders retain school-wide access;
 -- teachers can see only learners in their assigned grade and (if specified) stream.
@@ -138,23 +141,23 @@ drop policy if exists "marks assigned staff insert" on public.assessment_marks;
 drop policy if exists "marks assigned staff update" on public.assessment_marks;
 create policy "marks assigned scope read" on public.assessment_marks
 for select to authenticated using (
-  public.can_access_assessment_mark(school_id,assessment_id,component_id,learner_id)
+  private.can_access_assessment_mark(school_id,assessment_id,component_id,learner_id)
 );
 create policy "marks assigned scope insert" on public.assessment_marks
 for insert to authenticated with check (
-  public.can_access_assessment_mark(school_id,assessment_id,component_id,learner_id)
+  private.can_access_assessment_mark(school_id,assessment_id,component_id,learner_id)
   and entered_by=auth.uid()
 );
 create policy "marks assigned scope update" on public.assessment_marks
 for update to authenticated using (
-  public.can_access_assessment_mark(school_id,assessment_id,component_id,learner_id)
+  private.can_access_assessment_mark(school_id,assessment_id,component_id,learner_id)
 ) with check (
-  public.can_access_assessment_mark(school_id,assessment_id,component_id,learner_id)
+  private.can_access_assessment_mark(school_id,assessment_id,component_id,learner_id)
   and entered_by=auth.uid()
 );
 
 -- Link an existing staff register entry to an existing teacher account.
-create or replace function public.link_teacher_account(p_staff_id uuid,p_user_id uuid)
+create or replace function private.link_teacher_account(p_staff_id uuid,p_user_id uuid)
 returns jsonb language plpgsql security definer set search_path='' as $$
 declare v_school uuid; v_role text; v_email text;
 begin
@@ -177,11 +180,11 @@ begin
     values(v_school,auth.uid(),'teacher_account_linked','staff_profiles',p_staff_id::text,'Teacher account linked by school leadership');
   return jsonb_build_object('linked',true,'staff_id',p_staff_id,'user_id',p_user_id);
 end $$;
-revoke all on function public.link_teacher_account(uuid,uuid) from public,anon;
-grant execute on function public.link_teacher_account(uuid,uuid) to authenticated;
+revoke all on function private.link_teacher_account(uuid,uuid) from public,anon;
+grant execute on function private.link_teacher_account(uuid,uuid) to authenticated;
 
 -- Assign a teacher to a grade and optionally a specific stream.
-create or replace function public.assign_teacher_class(
+create or replace function private.assign_teacher_class(
   p_staff_id uuid,p_grade_id uuid,p_stream_id uuid default null
 ) returns jsonb language plpgsql security definer set search_path='' as $$
 declare v_school uuid; v_role text;
@@ -207,11 +210,11 @@ begin
     values(v_school,auth.uid(),'teacher_class_assigned','teacher_class_assignments',p_staff_id::text,'Class assignment created');
   return jsonb_build_object('assigned',true,'staff_id',p_staff_id,'grade_id',p_grade_id,'stream_id',p_stream_id);
 end $$;
-revoke all on function public.assign_teacher_class(uuid,uuid,uuid) from public,anon;
-grant execute on function public.assign_teacher_class(uuid,uuid,uuid) to authenticated;
+revoke all on function private.assign_teacher_class(uuid,uuid,uuid) from public,anon;
+grant execute on function private.assign_teacher_class(uuid,uuid,uuid) to authenticated;
 
 -- Teacher may register learners only in the teacher's assigned class/stream.
-create or replace function public.teacher_register_learner(
+create or replace function private.teacher_register_learner(
   p_admission_number text,p_full_name text,p_grade_id uuid,p_stream_id uuid default null
 ) returns jsonb language plpgsql security definer set search_path='' as $$
 declare v_school uuid; v_id uuid;
@@ -219,7 +222,7 @@ begin
   select school_id into v_school from public.school_memberships
     where user_id=auth.uid() and active and role='teacher' limit 1;
   if v_school is null then raise exception 'Teacher school membership not found'; end if;
-  if not public.teacher_has_class_scope(v_school,p_grade_id,p_stream_id) then raise exception 'You are not assigned to this class or stream'; end if;
+  if not private.teacher_has_class_scope(v_school,p_grade_id,p_stream_id) then raise exception 'You are not assigned to this class or stream'; end if;
   if nullif(btrim(p_admission_number),'') is null or nullif(btrim(p_full_name),'') is null then raise exception 'Admission number and learner name are required'; end if;
   insert into public.learners(school_id,admission_number,full_name,grade_id,stream_id,enrolment_status)
     values(v_school,btrim(p_admission_number),btrim(p_full_name),p_grade_id,p_stream_id,'active')
@@ -228,12 +231,12 @@ begin
     values(v_school,auth.uid(),'learner_registered_by_teacher','learners',v_id::text,'Learner registered in assigned class');
   return jsonb_build_object('learner_id',v_id,'registered',true);
 end $$;
-revoke all on function public.teacher_register_learner(text,text,uuid,uuid) from public,anon;
-grant execute on function public.teacher_register_learner(text,text,uuid,uuid) to authenticated;
+revoke all on function private.teacher_register_learner(text,text,uuid,uuid) from public,anon;
+grant execute on function private.teacher_register_learner(text,text,uuid,uuid) to authenticated;
 
 
 -- Link by the teacher's already-registered account email; no user ID needs to be copied.
-create or replace function public.link_teacher_account_by_email(p_staff_id uuid,p_email text)
+create or replace function private.link_teacher_account_by_email(p_staff_id uuid,p_email text)
 returns jsonb language plpgsql security definer set search_path='' as $$
 declare v_school uuid; v_user uuid; v_count integer;
 begin
@@ -245,12 +248,12 @@ begin
   select count(*),(array_agg(id))[1] into v_count,v_user from auth.users where lower(email)=lower(btrim(p_email));
   if v_count=0 then raise exception 'No registered account found for that email. Ask the teacher to create an account first.'; end if;
   if v_count>1 then raise exception 'More than one account matched this email. Contact platform support.'; end if;
-  return public.link_teacher_account(p_staff_id,v_user);
+  return private.link_teacher_account(p_staff_id,v_user);
 end $$;
-revoke all on function public.link_teacher_account_by_email(uuid,text) from public,anon;
-grant execute on function public.link_teacher_account_by_email(uuid,text) to authenticated;
+revoke all on function private.link_teacher_account_by_email(uuid,text) from public,anon;
+grant execute on function private.link_teacher_account_by_email(uuid,text) to authenticated;
 
-create or replace function public.assign_teacher_learning_area(p_staff_id uuid,p_learning_area_id uuid)
+create or replace function private.assign_teacher_learning_area(p_staff_id uuid,p_learning_area_id uuid)
 returns jsonb language plpgsql security definer set search_path='' as $$
 declare v_school uuid;
 begin
@@ -269,5 +272,42 @@ begin
     values(v_school,auth.uid(),'teacher_learning_area_assigned','teacher_learning_areas',p_staff_id::text,'Learning area assigned by school leadership');
   return jsonb_build_object('assigned',true,'staff_id',p_staff_id,'learning_area_id',p_learning_area_id);
 end $$;
+revoke all on function private.assign_teacher_learning_area(uuid,uuid) from public,anon;
+grant execute on function private.assign_teacher_learning_area(uuid,uuid) to authenticated;
+
+
+-- Public RPC entry points are SECURITY INVOKER wrappers. Privileged implementations and
+-- RLS helper functions remain in the non-exposed private schema.
+create or replace function public.link_teacher_account_by_email(p_staff_id uuid,p_email text)
+returns jsonb language sql security invoker set search_path='' as $$
+  select private.link_teacher_account_by_email(p_staff_id,p_email);
+$$;
+create or replace function public.assign_teacher_class(p_staff_id uuid,p_grade_id uuid,p_stream_id uuid default null)
+returns jsonb language sql security invoker set search_path='' as $$
+  select private.assign_teacher_class(p_staff_id,p_grade_id,p_stream_id);
+$$;
+create or replace function public.assign_teacher_learning_area(p_staff_id uuid,p_learning_area_id uuid)
+returns jsonb language sql security invoker set search_path='' as $$
+  select private.assign_teacher_learning_area(p_staff_id,p_learning_area_id);
+$$;
+create or replace function public.teacher_register_learner(p_admission_number text,p_full_name text,p_grade_id uuid,p_stream_id uuid default null)
+returns jsonb language sql security invoker set search_path='' as $$
+  select private.teacher_register_learner(p_admission_number,p_full_name,p_grade_id,p_stream_id);
+$$;
+revoke all on function public.link_teacher_account_by_email(uuid,text) from public,anon;
+revoke all on function public.assign_teacher_class(uuid,uuid,uuid) from public,anon;
 revoke all on function public.assign_teacher_learning_area(uuid,uuid) from public,anon;
+revoke all on function public.teacher_register_learner(text,text,uuid,uuid) from public,anon;
+grant execute on function public.link_teacher_account_by_email(uuid,text) to authenticated;
+grant execute on function public.assign_teacher_class(uuid,uuid,uuid) to authenticated;
 grant execute on function public.assign_teacher_learning_area(uuid,uuid) to authenticated;
+grant execute on function public.teacher_register_learner(text,text,uuid,uuid) to authenticated;
+
+grant execute on function private.teacher_has_class_scope(uuid,uuid,uuid) to authenticated;
+grant execute on function private.can_access_assessment_component(uuid,uuid,uuid) to authenticated;
+grant execute on function private.can_access_assessment_mark(uuid,uuid,uuid,uuid) to authenticated;
+grant execute on function private.link_teacher_account(uuid,uuid) to authenticated;
+grant execute on function private.link_teacher_account_by_email(uuid,text) to authenticated;
+grant execute on function private.assign_teacher_class(uuid,uuid,uuid) to authenticated;
+grant execute on function private.assign_teacher_learning_area(uuid,uuid) to authenticated;
+grant execute on function private.teacher_register_learner(text,text,uuid,uuid) to authenticated;
