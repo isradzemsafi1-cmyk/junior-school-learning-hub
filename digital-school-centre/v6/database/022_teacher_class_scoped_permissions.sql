@@ -195,9 +195,14 @@ begin
   if p_stream_id is not null and not exists(select 1 from public.school_streams where id=p_stream_id and school_id=v_school and grade_id=p_grade_id) then
     raise exception 'Stream must belong to the selected grade';
   end if;
-  insert into public.teacher_class_assignments(school_id,teacher_id,grade_id,stream_id,assigned_by)
-    values(v_school,p_staff_id,p_grade_id,p_stream_id,auth.uid())
-    on conflict do nothing;
+  update public.teacher_class_assignments
+    set active=true,assigned_by=auth.uid()
+    where school_id=v_school and teacher_id=p_staff_id and grade_id=p_grade_id
+      and stream_id is not distinct from p_stream_id;
+  if not found then
+    insert into public.teacher_class_assignments(school_id,teacher_id,grade_id,stream_id,assigned_by)
+      values(v_school,p_staff_id,p_grade_id,p_stream_id,auth.uid());
+  end if;
   insert into public.audit_events(school_id,actor_user_id,action,entity_table,entity_id,reason)
     values(v_school,auth.uid(),'teacher_class_assigned','teacher_class_assignments',p_staff_id::text,'Class assignment created');
   return jsonb_build_object('assigned',true,'staff_id',p_staff_id,'grade_id',p_grade_id,'stream_id',p_stream_id);
