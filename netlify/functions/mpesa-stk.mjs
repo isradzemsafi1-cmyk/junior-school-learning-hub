@@ -79,6 +79,7 @@ export default async (request) => {
     grade9_notes: 30,
     career_guidance_full_package: 30,
     grade10_selection_form: 30,
+    ksef_project_centre: 300,
     ...Object.fromEntries(
       Object.values(teacherCatalog).flat().map(item => [item.product_id, item.price_kes])
     )
