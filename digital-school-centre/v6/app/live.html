@@ -35,7 +35,7 @@
 </section>
 </main>
 <script>
-let sb=null,user=null,school=null,activeTab="years";
+let sb=null,user=null,school=null,activeTab="years",currentRole="";
 const $=id=>document.getElementById(id);
 function show(id,on=true){$(id).classList.toggle("hidden",!on)}
 function msg(id,t){$(id).textContent=t}
@@ -57,7 +57,7 @@ async function onSession(session){
  if(members.length>1){show("onboardPanel");msg("onboardStatus","This first release supports one school workspace per account. Contact the platform administrator for additional school access.");return}
  const {data:s,error:se}=await sb.from("schools").select("id,legal_name,display_name,county,sub_county,status").eq("id",members[0].school_id).single();
  if(se){show("onboardPanel");msg("onboardStatus","Could not load school profile: "+se.message);return}
- school=s;show("workspacePanel");$("schoolTitle").textContent=s.display_name;$("schoolMeta").textContent=[s.legal_name,s.county,s.sub_county,members[0].role].filter(Boolean).join(" · ");await refreshAll();
+ school=s;currentRole=members[0].role;show("workspacePanel");$("schoolTitle").textContent=s.display_name;$("schoolMeta").textContent=[s.legal_name,s.county,s.sub_county,members[0].role].filter(Boolean).join(" · ");await refreshAll();
  const requestedTab=location.hash.slice(1);if(["years","terms","grades","streams","staff","learners","areas"].includes(requestedTab))showTab(requestedTab);
 }
 async function signIn(){const email=$("email").value.trim().toLowerCase(),password=$("password").value;if(!email||!password){msg("authStatus","Enter your email and password.");return}msg("authStatus","Signing in…");const {error}=await sb.auth.signInWithPassword({email,password});msg("authStatus",error?(/invalid login credentials/i.test(error.message)?"Email/password not recognised. If this is your first visit, create an account. If you already registered, use Forgot password on the central account page.":error.message):"Signed in.");}
@@ -95,7 +95,15 @@ async function renderTab(){
  activeTab==="learners"?`<div class="field"><label>Grade</label><select id="f_grade">${(await getRows("school_grades","id,name")).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select></div><div class="field"><label>Stream (optional)</label><select id="f_stream"><option value="">Not assigned</option>${(await getRows("school_streams","id,name")).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select></div>`:
  activeTab==="areas"?`<div class="field"><label>Stage</label><select id="f_stage"><option value="PRE_PRIMARY">Pre-primary</option><option value="LOWER_PRIMARY">Lower Primary</option><option value="UPPER_PRIMARY">Upper Primary</option><option value="JUNIOR_SCHOOL">Junior School</option><option value="SENIOR_SCHOOL">Senior School</option><option value="STAGE_BASED">Stage-based / SNE</option><option value="ALTERNATIVE">Alternative curriculum</option></select></div>`:"";
  el.innerHTML=`<h3>${config.title}</h3><form id="recordForm" class="grid">${config.fields.map(f=>`<div class="field"><label>${f[1]}</label><input id="f_${f[0]}" type="${f[2]}" ${f[0]==="name"||f[0]==="full_name"||f[0]==="admission_number"?"required":""}></div>`).join("")}${extra}<div class="actions"><button class="btn" type="submit">Save record</button></div></form><div class="tablewrap"><table><thead><tr>${Object.keys(rows[0]||{}).filter(k=>k!=="id"&&k!=="school_id").map(k=>`<th>${esc(k.replaceAll("_"," "))}</th>`).join("")}<th>Action</th></tr></thead><tbody>${rows.map(row=>`<tr>${Object.keys(row).filter(k=>k!=="id"&&k!=="school_id").map(k=>`<td>${esc(row[k]??"—")}</td>`).join("")}<td><button class="btn danger" onclick="deleteRow('${config.table}','${row.id}')">Delete</button></td></tr>`).join("")||`<tr><td colspan="8" class="muted">No records found.</td></tr>`}</tbody></table></div>`;
- if(activeTab==="terms"){const ys=await getRows("academic_years","id,name");$("f_year").innerHTML=ys.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join("");}
+ 
+if(activeTab==="staff"&&["school_owner","director","headteacher","administrator"].includes(currentRole)){
+ const staffRows=rows||[], grades=await getRows("school_grades","id,name"), streams=await getRows("school_streams","id,name,grade_id"), areas=await getRows("learning_areas","id,name");
+ const html='<section class="panel" style="margin-top:18px"><h3>Teacher account and teaching assignments</h3><p class="muted">The teacher must first create an account using the email below. Then link that account and assign a grade/stream and learning area. Access is enforced by the database.</p><form id="teacherAssignForm" class="grid"><div class="field"><label>Staff member</label><select id="ta_staff" required><option value="">Select staff member</option>'+staffRows.map(x=>'<option value="'+x.id+'">'+esc(x.full_name)+' · '+esc(x.staff_number||'No staff number')+'</option>').join('')+'</select></div><div class="field"><label>Teacher login email (optional)</label><input id="ta_email" type="email" placeholder="Must match registered account"></div><div class="field"><label>Assigned grade / class (optional)</label><select id="ta_grade"><option value="">No change</option>'+grades.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('')+'</select></div><div class="field"><label>Assigned stream (optional)</label><select id="ta_stream"><option value="">Whole grade / no stream</option>'+streams.map(x=>'<option value="'+x.id+'" data-grade="'+x.grade_id+'">'+esc(x.name)+'</option>').join('')+'</select></div><div class="field"><label>Learning area (optional)</label><select id="ta_area"><option value="">No change</option>'+areas.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('')+'</select></div><div class="actions"><button class="btn" type="submit">Save teacher access</button></div></form><div id="teacherAssignStatus" class="status"></div></section>';
+ el.insertAdjacentHTML("beforeend",html);
+ const gradeEl=$("ta_grade"),streamEl=$("ta_stream");gradeEl.addEventListener("change",()=>{[...streamEl.options].forEach((o,i)=>{if(i===0)return;o.hidden=!!gradeEl.value&&o.dataset.grade!==gradeEl.value;if(o.hidden&&o.selected)streamEl.value="";});});
+ $("teacherAssignForm").addEventListener("submit",async e=>{e.preventDefault();const staffId=$("ta_staff").value,email=$("ta_email").value.trim(),grade=gradeEl.value,stream=streamEl.value,area=$("ta_area").value;const status=$("teacherAssignStatus");if(!staffId||(!email&&!grade&&!area)){status.textContent="Select a staff member and provide an email, class assignment or learning area.";return;}status.textContent="Saving teacher access…";try{if(email){const {error}=await sb.rpc("link_teacher_account_by_email",{p_staff_id:staffId,p_email:email});if(error)throw error;}if(grade){const {error}=await sb.rpc("assign_teacher_class",{p_staff_id:staffId,p_grade_id:grade,p_stream_id:stream||null});if(error)throw error;}if(area){const {error}=await sb.rpc("assign_teacher_learning_area",{p_staff_id:staffId,p_learning_area_id:area});if(error)throw error;}status.textContent="Teacher access saved. The teacher should sign in again to refresh their permissions.";e.target.reset();}catch(err){status.textContent="Could not save teacher access: "+err.message;}});
+}
+if(activeTab==="terms"){const ys=await getRows("academic_years","id,name");$("f_year").innerHTML=ys.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join("");}
  $("recordForm").addEventListener("submit",e=>saveRecord(e,activeTab,config));
 }
 async function getRows(table,select){const {data,error}=await sb.from(table).select(select).eq("school_id",school.id).order("name");if(error){console.warn(error);return []}return data||[]}
@@ -107,7 +115,7 @@ async function saveRecord(e,tab,cfg){
  if(tab==="streams"){row.grade_id=$("f_grade").value}
  if(tab==="learners"){row.grade_id=$("f_grade").value;row.stream_id=$("f_stream").value||null}
  if(tab==="areas"){const {data,error}=await sb.from("education_stages").select("id").eq("code",$("f_stage").value).single();if(error){msg("workspaceStatus",error.message);return}row.stage_id=data.id}
- const {error}=await sb.from(cfg.table).insert(row);
+ if(tab==="learners"&&currentRole==="teacher"){const {error}=await sb.rpc("teacher_register_learner",{p_admission_number:row.admission_number,p_full_name:row.full_name,p_grade_id:row.grade_id,p_stream_id:row.stream_id||null});if(error){msg("workspaceStatus","Learner registration failed: "+error.message);return}msg("workspaceStatus","Learner registered in your assigned class.");await renderTab();return}const {error}=await sb.from(cfg.table).insert(row);
  if(error){msg("workspaceStatus","Save failed: "+error.message);return}
  msg("workspaceStatus","Record saved.");await renderTab();
 }
