@@ -529,6 +529,26 @@ body{padding-bottom:76px}
  .quick-dock a{font-size:10px;padding:9px 6px}
 }
 </style>
+
+<style id="learner-centre-mobile-flow-fix">
+/* Final mobile flow guard: keep the quick links and Career workspace in separate rows. */
+.learner-quick-nav{position:relative!important;display:grid!important;clear:both!important;float:none!important;transform:none!important;z-index:1}
+#career-resources{display:flow-root!important;position:relative!important;inset:auto!important;clear:both!important;float:none!important;transform:none!important;z-index:0!important;margin:0!important;padding:clamp(38px,6vw,64px) 5%!important;overflow:visible!important}
+#career-resources>.heading{position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;float:none!important;clear:both!important;display:block!important;transform:none!important;opacity:1!important;z-index:auto!important;width:100%!important;max-width:820px!important;margin:0 auto 28px!important}
+#career-resources>.heading *{position:static!important;transform:none!important}
+#career-resources>.workspace-list{position:relative!important;inset:auto!important;float:none!important;clear:both!important;display:grid!important;width:100%!important;margin:0 auto!important;transform:none!important}
+#career-resources .workspace-accordion{position:relative!important;float:none!important;clear:both!important;transform:none!important}
+@media(max-width:760px){
+ .learner-quick-nav{margin:0 auto!important;padding:18px 4%!important;gap:10px!important}
+ .learner-quick-nav a{min-width:0!important;min-height:76px!important}
+ #career-resources{padding:38px 4% 46px!important}
+ #career-resources>.heading{margin:0 auto 24px!important;padding:0!important}
+ #career-resources>.heading h2{font-size:clamp(25px,7vw,34px)!important;line-height:1.18!important}
+ #career-resources>.heading p{margin:0 auto 14px!important}
+ #career-resources>.workspace-list{gap:12px!important}
+}
+</style>
+
 </head>
 <body class="learner-only">
 <header>
