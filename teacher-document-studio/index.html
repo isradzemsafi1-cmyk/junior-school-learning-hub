@@ -216,6 +216,69 @@ function markdownToHtml(md){
 function header(){const school=$("school").value.trim(),teacher=$("teacher").value.trim();return '<div class="brand"><strong>JUNIOR SCHOOL LEARNING HUB</strong><span>Professional CBC / CBE Teaching Document</span></div><h1>'+esc(generatedTitle)+'</h1><p><strong>School:</strong> '+esc(school||"____________________________")+' &nbsp; <strong>Teacher:</strong> '+esc(teacher||"____________________________")+'</p><p><strong>Grade:</strong> '+esc($("grade").value)+' &nbsp; <strong>Learning Area:</strong> '+esc($("area").value)+' &nbsp; <strong>Term:</strong> '+esc($("term").value)+' &nbsp; <strong>Year:</strong> '+esc($("year").value)+'</p><hr>';}
 $("instructions").value="Use five lessons per teaching week: three single lessons and one double lesson (Lessons 4–5 combined). Reserve the final week for end-term assessment and school closing. For Terms 1 and 2, reserve Week 8 for midterm break.";
 $("term").addEventListener("change",()=>{const t=$("term").value;if(t==="Term 1"){$("weeks").value=14;$("midterm").value="8";$("assessment").value="14";}else if(t==="Term 2"){$("weeks").value=13;$("midterm").value="8";$("assessment").value="13";}else if(t==="Term 3"){$("weeks").value=9;$("midterm").value="";$("assessment").value="9";}else{$("weeks").value="";$("midterm").value="";$("assessment").value="";}});
+
+function offlineDraft(p){
+ const clean=v=>String(v||"").trim();
+ const list=v=>clean(v).split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ const outcomes=list(p.learningOutcomes), notes=clean(p.curriculumNotes);
+ const title=clean(p.documentType), topic=clean(p.topic)||"[TEACHER TO COMPLETE]";
+ const grade=clean(p.grade), area=clean(p.learningArea), term=clean(p.term), year=clean(p.academicYear);
+ const school=clean(p.schoolName)||"________________________", teacher=clean(p.teacherName)||"________________________";
+ const header="## Document details\n\n- **School:** "+school+"\n- **Teacher:** "+teacher+"\n- **Grade:** "+grade+"\n- **Learning area:** "+area+"\n- **Term / Year:** "+term+" / "+year+"\n- **Strand:** "+(clean(p.strand)||"[Verify from current KICD design]")+"\n- **Sub-strand / Topic:** "+topic+"\n";
+ const outcomeBlock=outcomes.length?outcomes.map(x=>"- "+x).join("\n"):"- [Insert the exact, verified specific learning outcomes from the current KICD curriculum design.]";
+ const verification="\n\n> **Curriculum accuracy notice:** This is an offline structured draft. Confirm the strand, sub-strand, specific learning outcomes, suggested learning experiences and assessment expectations against the current official KICD curriculum design. No official curriculum wording has been invented.\n";
+ const weeks=Math.max(1,Math.min(20,Number(p.termWeeks)||14)), per=Math.max(1,Math.min(12,Number(p.lessonsPerWeek)||5));
+ const mid=new Set(list(p.midtermWeeks).flatMap(x=>x.split(",").map(y=>Number(y.trim())).filter(Number.isFinite)));
+ const assess=new Set(list(p.assessmentWeeks).flatMap(x=>x.split(",").map(y=>Number(y.trim())).filter(Number.isFinite)));
+ let body="";
+ if(title==="Scheme of Work"){
+  body="## Scheme of Work\n\n| WK | LSN | TOPIC | SUB-TOPIC | OBJECTIVES | L/ACTIVITIES | L/T AIDS | REFERENCE | REMARKS |\n|---:|---:|---|---|---|---|---|---|---|\n";
+  for(let w=1;w<=weeks;w++){
+   if(mid.has(w)){body+="| "+w+" | — | MIDTERM BREAK | — | — | — | — | — | Break |\n";continue;}
+   if(assess.has(w)){body+="| "+w+" | — | Assessment and school closing | Revision / assessment | Assess the taught outcomes | Learners complete appropriate assessment tasks | Approved assessment materials | Current KICD design; school assessment plan | Assessment / closing |\n";continue;}
+   for(let l=1;l<=per;l++){
+    const lessonLabel=per===5&&l===4?"4–5 (Double lesson)":String(l);
+    body+="| "+w+" | "+lessonLabel+" | "+topic+" | [Break topic into verified sub-topics] | "+(outcomes[0]||"[Insert verified outcome]")+" | Engage learners in discussion, demonstration, guided practice and evidence-based tasks appropriate to the outcome | Relevant locally available materials; approved texts | Current KICD curriculum design; approved course book | [Teacher to complete] |\n";
+    if(per===5&&l===4) l=5;
+   }
+  }
+  body+="\n**Planning note:** Confirm actual school calendar, lesson allocation and content sequence. Weeks marked as midterm or assessment are excluded from ordinary teaching lessons.\n";
+ }else if(title==="Lesson Plan"){
+  body="## Lesson Plan\n"+header+"\n### Specific learning outcomes\n"+outcomeBlock+"\n\n### Lesson intentions\n- **Knowledge:** Learners explain or identify the key ideas in "+topic+". [Align to the verified outcome]\n- **Skills:** Learners demonstrate the relevant process or skill through guided practice.\n- **Attitudes:** Learners show curiosity, responsibility, cooperation and respect for others' contributions.\n\n### Key inquiry question(s)\n- [Insert the question(s) from the current KICD design or teacher-approved lesson sequence]\n\n### Learning experiences\n1. **Introduction:** Activate prior knowledge and introduce the learning challenge.\n2. **Exploration:** In groups learners are guided to study the available resources, discuss the task and identify relevant ideas.\n3. **Development:** Learners demonstrate, practise, investigate or solve a grade-appropriate task while the teacher facilitates and checks understanding.\n4. **Application:** Learners apply the learning to a familiar context and explain their reasoning or process.\n5. **Conclusion:** Learners share findings, summarise learning and identify an area for further practice.\n\n### CBC/CBE integration\n- **Core competencies:** [Select only those supported by the activity and curriculum design]\n- **Values:** [Identify values intentionally developed]\n- **Pertinent and contemporary issues:** [Include only where relevant]\n- **Inclusion and differentiation:** Provide varied materials, guided support and extension tasks according to learner needs.\n\n### Learning resources\n[Insert available, safe and grade-appropriate materials]\n\n### Assessment and evidence of learning\n- Observe learner participation and practical performance.\n- Use oral questions, learner explanations and a short task aligned to the selected outcome.\n- Record evidence and provide timely feedback.\n\n### Reflection / follow-up\n- What did learners achieve? [Complete after lesson]\n- Which learners need support or extension? [Complete after lesson]\n- What will be adjusted in the next lesson? [Complete after lesson]\n";
+ }else if(title==="Records of Work"){
+  body="## Records of Work\n\n| Strand | Subject Strand / Sub-strand | Week | Date | Lesson | Work Covered | Sign |\n|---|---|---:|---|---:|---|---|\n";
+  for(let w=1;w<=weeks;w++) for(let l=1;l<=per;l++) body+="| "+(clean(p.strand)||"[Verify strand]")+" | "+topic+" | "+w+" |  | "+l+" | [Enter actual work covered] |  |\n";
+ }else if(/Assessment|Examination|CAT/.test(title)){
+  body="## "+title+"\n\n**Instructions to learners**\n1. Read all questions carefully.\n2. Answer in the spaces or on the answer sheets provided.\n3. Show working where required.\n4. Check your answers before submitting.\n\n**Assessment coverage:** "+topic+"\n\n### Section A: Short-response items\n";
+  for(let i=1;i<=10;i++) body+=i+". [Write a grade-appropriate question aligned to a verified learning outcome.] **( __ marks)**\n\n";
+  body+="### Section B: Structured / application task\n1. [Set a practical, contextualised task. Include the stimulus or data needed and clear sub-questions.]\n   - (a) [Question] (__ marks)\n   - (b) [Question] (__ marks)\n   - (c) [Question] (__ marks)\n\n**TOTAL: [Teacher to set and verify] marks**\n\n**Teacher quality check:** Complete the questions, balance cognitive demand, provide all required data, and verify every mark and the total before administering.\n";
+ }else if(title==="Marking Scheme"){
+  body="## Marking Scheme\n\n| Question | Expected response / working | Mark allocation | Total |\n|---|---|---:|---:|\n";
+  for(let i=1;i<=10;i++) body+="| "+i+" | [Insert correct response and acceptable alternatives] | [ ] | [ ] |\n";
+  body+="\n**TOTAL: [Verify sum of all marks]**\n\nAward marks consistently. Accept scientifically or mathematically equivalent responses where appropriate and specified.\n";
+ }else if(title==="Assessment Rubric"){
+  body="## Assessment Rubric\n\n| Criteria | Exceeding expectation | Meeting expectation | Approaching expectation | Beginning | Evidence / notes |\n|---|---|---|---|---|---|\n";
+  for(const c of ["Understanding of the task","Application of knowledge","Practical / communication skills","Collaboration and responsibility"]) body+="| "+c+" | [Observable descriptor] | [Observable descriptor] | [Observable descriptor] | [Observable descriptor] |  |\n";
+ }else if(title==="Lesson Notes"){
+  body="## Lesson Notes\n\n### Learning focus\n"+topic+"\n\n### Learning outcomes to address\n"+outcomeBlock+"\n\n### Key concepts\n[Add accurate explanations drawn from the approved grade-level course material and curriculum design.]\n\n### Explanation and examples\n[Develop a clear explanation, labelled examples and worked demonstrations suitable for "+grade+".]\n\n### Learner activity\n[Add a practical, safe and inclusive activity with clear instructions.]\n\n### Summary\n[Summarise the key ideas and link them to the learning outcomes.]\n\n### Practice questions\n1. [Recall / understanding]\n2. [Application]\n3. [Reasoning / investigation]\n\n### Suggested answers\n[Teacher to complete and verify.]\n";
+ }else if(title==="Topical Questions"||title==="Worksheet"){
+  body="## "+title+"\n\n**Instructions:** Attempt each task and show your reasoning or working.\n\n### A. Remember and understand\n1. [Question linked to a verified learning outcome]\n2. [Question linked to a verified learning outcome]\n\n### B. Apply\n3. [Contextualised application question]\n4. [Practical or problem-solving task]\n\n### C. Analyse and create\n5. [Open-ended task requiring explanation, investigation or design]\n\n### Reflection\nWhat did you learn about "+topic+"? Which part needs more practice?\n\n### Teacher answer guide\n[Insert and verify expected responses / marking guidance.]\n";
+ }else if(title==="Remedial Teaching Plan"){
+  body="## Remedial Teaching Plan\n\n| Learner / group | Identified learning gap (evidence) | Target outcome | Support activity | Resources | Review date | Progress / next action |\n|---|---|---|---|---|---|---|\n| [Use authorised learner identifier] | [Record observed evidence] | [Verified outcome] | [Targeted guided practice] | [List] | [Date] | [Complete after review] |\n\n### Teaching approach\nUse short, focused modelling, guided practice, feedback and a follow-up task. Provide extension for learners who have already met the target.\n";
+ }else if(title==="Learner Progress Report"){
+  body="## Learner Progress Report\n\n- **Learner:** [Authorised learner name / identifier]\n- **Reporting period:** "+term+" "+year+"\n- **Learning area:** "+area+"\n\n| Learning outcome / focus | Evidence observed | Achievement / progress | Support or next step |\n|---|---|---|---|\n| "+topic+" | [Assessment / learner work] | [Evidence-based comment] | [Specific action] |\n\n### Teacher comment\n[Write a factual, strengths-based comment supported by observed evidence.]\n\n### Parent / guardian follow-up\n[Record agreed action, if applicable, using approved school procedures.]\n";
+ }else if(title==="Class Timetable"){
+  body="## Class Timetable\n\n| Day | Time / lesson | Learning area | Teacher | Venue |\n|---|---|---|---|---|\n";
+  for(const day of ["Monday","Tuesday","Wednesday","Thursday","Friday"]) for(let l=1;l<=Math.min(per,8);l++) body+="| "+day+" | Period "+l+" | [Learning area] | [Teacher] | [Venue] |\n";
+  body+="\n[Confirm school start/end times, break periods, teacher availability and room constraints.]\n";
+ }else if(title==="Meeting Minutes"){
+  body="## Meeting Minutes\n\n- **Meeting:** [Title]\n- **Date / time:** [Complete]\n- **Venue:** [Complete]\n- **Chairperson:** [Complete]\n- **Minute taker:** [Complete]\n\n### Attendance and apologies\n[Record attendees and apologies]\n\n### Agenda and discussion\n1. [Agenda item and factual summary]\n2. [Agenda item and factual summary]\n\n### Resolutions and action points\n| Action / resolution | Responsible person | Due date | Status |\n|---|---|---|---|\n| [Agreed action] | [Name / role] | [Date] | Pending |\n\n### Next meeting\n[Date / time / venue]\n";
+ }else{
+  body="## "+title+"\n\n### Purpose\n[State the purpose and scope of this document.]\n\n### Context and evidence\n[Insert verified school / class information, relevant dates and evidence.]\n\n### Key information\n[Complete the sections relevant to this document type.]\n\n### Actions and responsibilities\n| Action | Responsible person | Timeline | Evidence of completion |\n|---|---|---|---|\n| [Agreed action] | [Role / name] | [Date] | [Evidence] |\n\n### Review and follow-up\n[Record the review date, progress and next steps.]\n";
+ }
+ return "# "+title+" — "+area+" ("+grade+")\n"+header+"\n"+body+(notes?"\n## Teacher-supplied curriculum notes\n\n"+notes+"\n":"")+verification+"\n\n**Prepared in offline template mode.** Complete all bracketed fields and review before official school use.";
+}
+
 $("generate").addEventListener("click",async()=>{
  const {data,error}=await sb.auth.getSession();if(error||!data.session){status("Please sign in first. Open the homepage and use your authorised teacher account.","error");return;}
  const topic=$("topic").value.trim();if(!topic){status("Enter the sub-strand or topic before generating.","error");$("topic").focus();return;}
@@ -229,7 +292,15 @@ $("generate").addEventListener("click",async()=>{
   $("paper").contentEditable="false";isDocumentEditable=false;$("editDoc").disabled=false;$("refineDoc").disabled=false;
   $("previewSub").textContent="Generated successfully · Review and edit the source details before exporting.";
   $("word").disabled=false;$("pdf").disabled=false;status("Document generated successfully. Review all content before downloading or printing.","success");
- }catch(e){status(e.message,"error");}
+ }catch(e){
+  const draft=offlineDraft(payload);
+  generated=draft;generatedTitle=payload.documentType+" — "+payload.learningArea+" "+payload.grade;
+  $("paper").innerHTML=header()+markdownToHtml(generated)+'<hr><p class="placeholder"><em>Offline template draft. Complete all placeholders and verify curriculum details before use.</em></p>';
+  $("paper").contentEditable="false";isDocumentEditable=false;
+  $("editDoc").disabled=false;$("refineDoc").disabled=true;$("word").disabled=false;$("pdf").disabled=false;
+  $("previewSub").textContent="Offline template generated · AI service unavailable";
+  status("AI generation was unavailable ("+e.message+"). A structured offline draft has been prepared instead. This fallback does not use AI; complete the highlighted placeholders and verify curriculum details.","error");
+ }
  finally{btn.disabled=false;btn.textContent="✨ Generate document with AI";}
 });
 $("word").addEventListener("click",()=>{if(!generated)return;const html='<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;color:#202b3d;line-height:1.5}.brand{text-align:center;border-bottom:2px solid #1d4e89;padding:12px}.brand strong{display:block;color:#173b70;font-size:18px}h1{text-align:center;color:#15376c}h2{color:#174d80;border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%;font-size:10pt}td,th{border:1px solid #999;padding:6px;vertical-align:top}th{background:#eaf1f8}</style></head><body>'+$("paper").innerHTML+'</body></html>';const blob=new Blob([html],{type:"application/msword"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(generatedTitle.replace(/[^a-z0-9]+/gi,"-").toLowerCase()||"teacher-document")+".doc";a.click();URL.revokeObjectURL(url);});
