@@ -219,7 +219,7 @@ begin
   if not public.has_school_role(v_school,array['school_owner','director','headteacher','administrator']) then
     raise exception 'Only school leadership can link teacher accounts';
   end if;
-  select count(*),min(id) into v_count,v_user from auth.users where lower(email)=lower(btrim(p_email));
+  select count(*),(array_agg(id))[1] into v_count,v_user from auth.users where lower(email)=lower(btrim(p_email));
   if v_count=0 then raise exception 'No registered account found for that email. Ask the teacher to create an account first.'; end if;
   if v_count>1 then raise exception 'More than one account matched this email. Contact platform support.'; end if;
   return public.link_teacher_account(p_staff_id,v_user);
