@@ -3,34 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Digital School Centre V6</title>
-<meta name="description" content="A simple, secure school management workspace for schools from Pre-primary to Senior School.">
+<title>Digital School Centre V6 | School Management</title>
+<meta name="description" content="Simple, secure school management for schools in Kenya, from Pre-primary to Senior School.">
 <style>
-:root{font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#17243b;background:#f3f6fb}
-*{box-sizing:border-box}body{margin:0}header{background:#10213d;color:#fff;padding:18px max(5vw,18px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:19px}.sub{display:block;color:#c9d7ed;font-size:12px;margin-top:4px}
-main{max-width:1120px;margin:32px auto;padding:0 18px}.welcome{margin-bottom:22px}.welcome h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px}.welcome p{color:#65738a;line-height:1.6;margin:0;max-width:720px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{display:flex;flex-direction:column;min-height:185px;background:#fff;border:1px solid #dce4ef;border-radius:14px;padding:20px;text-decoration:none;color:inherit;box-shadow:0 4px 16px #10213d08;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-2px);border-color:#9db5e4}.icon{width:42px;height:42px;border-radius:11px;background:#edf3ff;color:#2457d6;display:grid;place-items:center;font-size:21px;font-weight:800}
-.card h2{font-size:18px;margin:15px 0 7px}.card p{font-size:13px;line-height:1.5;color:#68768b;margin:0 0 16px}.open{margin-top:auto;color:#2457d6;font-weight:750;font-size:13px}
-.note{margin-top:18px;background:#fff;border:1px solid #dce4ef;border-radius:12px;padding:15px;color:#65738a;font-size:13px;line-height:1.55}
-footer{text-align:center;color:#8a96a8;font-size:12px;padding:25px 16px}
-@media(max-width:560px){main{margin:24px auto}.card{min-height:165px;padding:16px}}
+:root{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#17243b;background:#f4f7fc}
+*{box-sizing:border-box}body{margin:0}a{color:inherit}
+header{background:#10213d;color:#fff;padding:17px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:800;letter-spacing:-.3px}.brand small{display:block;color:#bdcce2;font-size:12px;font-weight:500;margin-top:4px}
+.signin{background:#fff;color:#17335d;padding:10px 15px;border-radius:9px;text-decoration:none;font-weight:750;font-size:13px}
+main{max-width:1120px;margin:0 auto;padding:38px 20px 20px}
+.hero{background:linear-gradient(120deg,#e8f0ff,#f8fbff);border:1px solid #d9e5f7;border-radius:20px;padding:clamp(24px,5vw,42px);margin-bottom:26px}
+.eyebrow{color:#2457b8;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px}
+h1{font-size:clamp(28px,4.5vw,42px);line-height:1.12;letter-spacing:-1px;margin:10px 0 12px;color:#142847}
+.intro{font-size:15px;line-height:1.7;color:#586981;max-width:680px;margin:0}
+.stages{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.stages span{background:#fff;border:1px solid #dce6f5;border-radius:30px;padding:7px 12px;font-size:12px;color:#395274;font-weight:650}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}
+.section-head h2{font-size:20px;margin:0;color:#182b49}.section-head p{margin:4px 0 0;color:#718097;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;min-height:190px;background:#fff;border:1px solid #e0e7f0;border-radius:15px;padding:19px;text-decoration:none;box-shadow:0 5px 18px #10213d09;transition:transform .16s,border-color .16s,box-shadow .16s}
+.card:hover{transform:translateY(-3px);border-color:#a9c0e8;box-shadow:0 10px 24px #10213d12}
+.icon{width:43px;height:43px;border-radius:12px;background:#edf3ff;color:#2457c5;display:grid;place-items:center;font-size:21px;font-weight:800}
+.card h3{font-size:17px;margin:14px 0 6px;color:#1a2d4b}.card p{font-size:13px;line-height:1.55;color:#68778d;margin:0 0 16px}.open{margin-top:auto;color:#2457c5;font-weight:750;font-size:13px}
+.help{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.help article{background:#fff;border:1px solid #e0e7f0;border-radius:13px;padding:16px}
+.help h3{font-size:14px;margin:0 0 6px;color:#213654}.help p{font-size:13px;line-height:1.55;color:#68778d;margin:0}
+footer{text-align:center;color:#8995a7;font-size:12px;padding:28px 16px}
+@media(max-width:600px){main{padding:22px 14px}.hero{border-radius:15px}.help{grid-template-columns:1fr}.card{min-height:170px}header{padding:15px 16px}}
 </style>
 </head>
 <body>
-<header><div><span class="brand">Digital School Centre V6</span><span class="sub">Simple school management · Pre-primary to Senior School</span></div><a href="./account.html" style="color:#fff;font-weight:700;text-decoration:none">Sign in / Create account</a></header>
+<header>
+  <div class="brand">Digital School Centre V6<small>School management made simple</small></div>
+  <a class="signin" href="./account.html">Sign in / Create account</a>
+</header>
 <main>
-<section class="welcome"><h1>Your school, organised in one place.</h1><p>Choose a section to open its own workspace. Information and tools are separated so the dashboard stays clear and easy to use.</p></section>
-<section class="grid" aria-label="Main school sections">
-<a class="card" href="./live.html"><span class="icon" aria-hidden="true">▦</span><h2>School</h2><p>School profile, academic years, terms, grades, streams and learning areas.</p><span class="open">Open School →</span></a>
-<a class="card" href="./live.html#learners"><span class="icon" aria-hidden="true">♙</span><h2>Learners</h2><p>Learner registration, admission details, class placement and learner records.</p><span class="open">Open Learners →</span></a>
-<a class="card" href="./live.html#staff"><span class="icon" aria-hidden="true">♧</span><h2>Teachers & Staff</h2><p>Staff profiles, school invitations, roles and team access.</p><span class="open">Open Teachers →</span></a>
-<a class="card" href="./operations.html"><span class="icon" aria-hidden="true">▤</span><h2>Exams</h2><p>Create assessments, enter marks, manage moderation and prepare report snapshots.</p><span class="open">Open Exams →</span></a>
-<a class="card" href="./exam-analytics.html"><span class="icon" aria-hidden="true">▥</span><h2>Analysis & Reports</h2><p>Review examination performance, compare results and generate analysis reports.</p><span class="open">Open Analysis →</span></a>
-</section>
-<div class="note"><strong>More tools:</strong> Timetable management is available within the academic operations workspace. Learning areas and learner registers are managed through the School workspace. Use the same Digital School Centre account across all sections.</div>
+  <section class="hero">
+    <div class="eyebrow">One platform · Every stage of learning</div>
+    <h1>Run your school with confidence.</h1>
+    <p class="intro">Manage your school in one secure place. Choose a section below to get started. Each section opens separately, keeping your work clear and easy to find.</p>
+    <div class="stages" aria-label="Supported school stages">
+      <span>Pre-primary</span><span>Primary</span><span>Junior School</span><span>Senior School</span>
+    </div>
+  </section>
+  <div class="section-head"><div><h2>What would you like to manage?</h2><p>Select a section to open its workspace.</p></div></div>
+  <section class="grid" aria-label="Main school sections">
+    <a class="card" href="./live.html"><span class="icon" aria-hidden="true">▦</span><h3>School Setup</h3><p>Set up your school, academic years, terms, grades, streams and learning areas.</p><span class="open">Open School Setup →</span></a>
+    <a class="card" href="./live.html#learners"><span class="icon" aria-hidden="true">♙</span><h3>Learners</h3><p>Register learners, assign classes and keep learner information organised.</p><span class="open">Open Learners →</span></a>
+    <a class="card" href="./live.html#staff"><span class="icon" aria-hidden="true">♧</span><h3>Teachers & Staff</h3><p>Add staff members, manage their details and organise school team access.</p><span class="open">Open Staff →</span></a>
+    <a class="card" href="./operations.html"><span class="icon" aria-hidden="true">▤</span><h3>Exams & Reports</h3><p>Create assessments, enter marks and prepare learner report records.</p><span class="open">Open Exams →</span></a>
+    <a class="card" href="./exam-analytics.html"><span class="icon" aria-hidden="true">▥</span><h3>Results Analysis</h3><p>Understand performance, compare results and review examination trends.</p><span class="open">View Analysis →</span></a>
+  </section>
+  <section class="help" aria-label="Other tools and getting started">
+    <article><h3>Timetables</h3><p>Create and manage school timetables from the Academic Operations workspace.</p></article>
+    <article><h3>Getting started</h3><p>Create your school account, set up the school, add staff and learners, then try a test assessment before entering official results.</p></article>
+  </section>
 </main>
 <footer>Digital School Centre V6 · Secure school workspace</footer>
 </body>
