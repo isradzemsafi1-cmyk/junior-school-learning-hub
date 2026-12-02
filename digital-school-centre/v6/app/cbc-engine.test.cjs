@@ -1,0 +1,26 @@
+/* Run: node digital-school-centre/v6/app/cbc-engine.test.cjs */
+const assert=require('node:assert/strict');
+const E=require('./cbc-engine.js');
+assert.equal(E.normalizeScore(20,40),50);
+assert.equal(E.normalizeScore(45,50),90);
+assert.throws(()=>E.normalizeScore(51,50),RangeError);
+assert.equal(E.classify(90).code,'EE1');
+assert.equal(E.classify(89.99).code,'EE2');
+assert.equal(E.classify(0).code,'BE2');
+assert.equal(E.classify(100).code,'EE1');
+assert.throws(()=>E.validateBands([{code:'A',min:0,max:60},{code:'B',min:50,max:100}]),RangeError);
+const components=[{id:'p1',learning_area_id:'math',title:'Paper 1',maximum_score:40,weight:40,scoring_mode:'numeric'},{id:'p2',learning_area_id:'math',title:'Paper 2',maximum_score:60,weight:60,scoring_mode:'numeric'}];
+const marks=[{component_id:'p1',raw_score:30,maximum_score:40},{component_id:'p2',raw_score:45,maximum_score:60}];
+const combined=E.summarizeComponents(components,marks);
+assert.equal(combined.percentage,75);
+assert.equal(combined.complete,true);
+assert.equal(E.summarizeComponents(components,[marks[0]]).percentage,null,'incomplete subject is not silently treated as final');
+assert.equal(E.summarizeComponents(components,[marks[0]],{allowPartial:true}).percentage,75);
+const learners=[{id:'l1',full_name:'A'},{id:'l2',full_name:'B'}];
+const results=E.buildLearnerResults({learners,components,marks:[{...marks[0],learner_id:'l1'},{...marks[1],learner_id:'l1'}],learningAreas:[{id:'math',name:'Mathematics'}]});
+assert.equal(results[0].mean,75);
+assert.equal(results[1].mean,null);
+const tied=E.rankRows([{mean:80,learner:{full_name:'A'}},{mean:80,learner:{full_name:'B'}},{mean:70,learner:{full_name:'C'}}]);
+assert.deepEqual(tied.map(x=>x.position),[1,1,3]);
+assert.deepEqual(E.statistics([10,20,30]),{count:3,mean:20,median:20,min:10,max:30,range:20,standardDeviation:8.16});
+console.log('CBC engine tests passed.');
