@@ -30,7 +30,7 @@
 <section id="workspacePanel" class="panel hidden">
 <div class="schoolhead"><div><h2 id="schoolTitle">School workspace</h2><div class="muted" id="schoolMeta"></div></div><div class="actions"><button class="btn alt" onclick="refreshAll()">Refresh</button><button class="btn alt" onclick="signOut()">Sign out</button></div></div>
 <div class="tabs">
-<button class="active" data-tab="years" onclick="showTab('years')">Academic years</button><button data-tab="grades" onclick="showTab('grades')">Grades</button><button data-tab="streams" onclick="showTab('streams')">Streams</button><button data-tab="staff" onclick="showTab('staff')">Staff</button><button data-tab="learners" onclick="showTab('learners')">Learners</button><button data-tab="areas" onclick="showTab('areas')">Learning areas</button>
+<button class="active" data-tab="years" onclick="showTab('years')">Academic years</button><button data-tab="terms" onclick="showTab('terms')">Terms</button><button data-tab="grades" onclick="showTab('grades')">Grades</button><button data-tab="streams" onclick="showTab('streams')">Streams</button><button data-tab="staff" onclick="showTab('staff')">Staff</button><button data-tab="learners" onclick="showTab('learners')">Learners</button><button data-tab="areas" onclick="showTab('areas')">Learning areas</button>
 </div><div id="tabContent"></div><div id="workspaceStatus" class="status"></div>
 </section>
 </main>
@@ -77,6 +77,7 @@ async function renderTab(){
  if(!school)return;const el=$("tabContent");el.innerHTML="<p class='muted'>Loading…</p>";
  const config={
  years:{table:"academic_years",select:"id,name,starts_on,ends_on,is_current",title:"Academic years",fields:[["name","Year name","text"],["starts_on","Start date","date"],["ends_on","End date","date"]]},
+ terms:{table:"academic_terms",select:"id,name,term_number,starts_on,ends_on,academic_year_id",title:"Academic terms",fields:[["name","Term name","text"],["term_number","Term number","number"],["starts_on","Start date","date"],["ends_on","End date","date"]]},
  grades:{table:"school_grades",select:"id,name,sort_order,stage_id",title:"Grades / classes",fields:[["name","Grade name (e.g. PP1, Grade 7)","text"],["sort_order","Display order","number"]]},
  streams:{table:"school_streams",select:"id,name,grade_id,capacity",title:"Streams",fields:[["name","Stream name","text"],["capacity","Capacity","number"]]},
  staff:{table:"staff_profiles",select:"id,staff_number,full_name,job_title,email,active",title:"Staff register",fields:[["staff_number","Staff number","text"],["full_name","Full name","text"],["job_title","Job title","text"],["email","Email","email"]]},
@@ -87,17 +88,20 @@ async function renderTab(){
  const {data,error}=await query;
  if(error){el.innerHTML=`<div class="notice">Could not load ${esc(config.title)}: ${esc(error.message)}</div>`;return}
  const rows=data||[];
- const extra=activeTab==="grades"?`<div class="field"><label>Education stage</label><select id="f_stage"><option value="PRE_PRIMARY">Pre-primary</option><option value="LOWER_PRIMARY">Lower Primary</option><option value="UPPER_PRIMARY">Upper Primary</option><option value="JUNIOR_SCHOOL">Junior School</option><option value="SENIOR_SCHOOL">Senior School</option><option value="STAGE_BASED">Stage-based / SNE</option><option value="ALTERNATIVE">Alternative curriculum</option></select></div>`:
+ const extra=activeTab==="terms"?'<div class="field"><label>Academic year</label><select id="f_year"></select></div>':
+ activeTab==="grades"?`<div class="field"><label>Education stage</label><select id="f_stage"><option value="PRE_PRIMARY">Pre-primary</option><option value="LOWER_PRIMARY">Lower Primary</option><option value="UPPER_PRIMARY">Upper Primary</option><option value="JUNIOR_SCHOOL">Junior School</option><option value="SENIOR_SCHOOL">Senior School</option><option value="STAGE_BASED">Stage-based / SNE</option><option value="ALTERNATIVE">Alternative curriculum</option></select></div>`:
  activeTab==="streams"?`<div class="field"><label>Grade</label><select id="f_grade">${(await getRows("school_grades","id,name")).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select></div>`:
  activeTab==="learners"?`<div class="field"><label>Grade</label><select id="f_grade">${(await getRows("school_grades","id,name")).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select></div><div class="field"><label>Stream (optional)</label><select id="f_stream"><option value="">Not assigned</option>${(await getRows("school_streams","id,name")).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select></div>`:
  activeTab==="areas"?`<div class="field"><label>Stage</label><select id="f_stage"><option value="PRE_PRIMARY">Pre-primary</option><option value="LOWER_PRIMARY">Lower Primary</option><option value="UPPER_PRIMARY">Upper Primary</option><option value="JUNIOR_SCHOOL">Junior School</option><option value="SENIOR_SCHOOL">Senior School</option><option value="STAGE_BASED">Stage-based / SNE</option><option value="ALTERNATIVE">Alternative curriculum</option></select></div>`:"";
  el.innerHTML=`<h3>${config.title}</h3><form id="recordForm" class="grid">${config.fields.map(f=>`<div class="field"><label>${f[1]}</label><input id="f_${f[0]}" type="${f[2]}" ${f[0]==="name"||f[0]==="full_name"||f[0]==="admission_number"?"required":""}></div>`).join("")}${extra}<div class="actions"><button class="btn" type="submit">Save record</button></div></form><div class="tablewrap"><table><thead><tr>${Object.keys(rows[0]||{}).filter(k=>k!=="id"&&k!=="school_id").map(k=>`<th>${esc(k.replaceAll("_"," "))}</th>`).join("")}<th>Action</th></tr></thead><tbody>${rows.map(row=>`<tr>${Object.keys(row).filter(k=>k!=="id"&&k!=="school_id").map(k=>`<td>${esc(row[k]??"—")}</td>`).join("")}<td><button class="btn danger" onclick="deleteRow('${config.table}','${row.id}')">Delete</button></td></tr>`).join("")||`<tr><td colspan="8" class="muted">No records found.</td></tr>`}</tbody></table></div>`;
+ if(activeTab==="terms"){const ys=await getRows("academic_years","id,name");$("f_year").innerHTML=ys.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join("");}
  $("recordForm").addEventListener("submit",e=>saveRecord(e,activeTab,config));
 }
 async function getRows(table,select){const {data,error}=await sb.from(table).select(select).eq("school_id",school.id).order("name");if(error){console.warn(error);return []}return data||[]}
 async function saveRecord(e,tab,cfg){
  e.preventDefault();const row={school_id:school.id};
  cfg.fields.forEach(f=>{const v=$("f_"+f[0]).value;row[f[0]]=f[2]==="number"?(v===""?null:Number(v)):(v||null)});
+ if(tab==="terms"){row.academic_year_id=$("f_year").value;if(!row.academic_year_id){msg("workspaceStatus","Create an academic year first.");return}}
  if(tab==="grades"){const {data,error}=await sb.from("education_stages").select("id").eq("code",$("f_stage").value).single();if(error){msg("workspaceStatus",error.message);return}row.stage_id=data.id}
  if(tab==="streams"){row.grade_id=$("f_grade").value}
  if(tab==="learners"){row.grade_id=$("f_grade").value;row.stream_id=$("f_stream").value||null}
