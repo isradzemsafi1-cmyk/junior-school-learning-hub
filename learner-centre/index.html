@@ -1593,9 +1593,18 @@ async function buildQuiz(){
   }
  }catch(error){
   console.error('JSLH 2027 quiz bank could not load:',error);
-  activePracticeQuestions=legacyPracticeQuestions();
-  activePracticeSource='existing practice bank';
-  note.textContent='The new question bank could not be loaded for this selection. Existing practice questions are shown instead. '+String(error&&error.message||error);
+  try{
+   activePracticeQuestions=legacyPracticeQuestions();
+   activePracticeSource='existing practice bank';
+   note.textContent='The reviewed question bank could not be loaded. Existing verified practice questions are shown instead. '+String(error&&error.message||error);
+  }catch(fallbackError){
+   activePracticeQuestions=[];
+   activePracticeSource='unavailable';
+   note.textContent=String(fallbackError&&fallbackError.message||fallbackError);
+   content.replaceChildren(makeQuizMessage(note.textContent,'notice'));
+   mark.disabled=true;
+   return;
+  }
  }
  const qs=activePracticeQuestions;
  if(!qs.length){
