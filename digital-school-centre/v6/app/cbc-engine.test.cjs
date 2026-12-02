@@ -13,7 +13,9 @@ const components=[{id:'p1',learning_area_id:'math',title:'Paper 1',maximum_score
 const marks=[{component_id:'p1',raw_score:30,maximum_score:40},{component_id:'p2',raw_score:45,maximum_score:60}];
 const combined=E.summarizeComponents(components,marks);
 assert.equal(combined.percentage,75);
-assert.equal(combined.complete,true);\nconst mixed=E.summarizeComponents([{...components[0],weight:40},{...components[1],weight:null}],[marks[0],marks[1]]);\nassert.equal(mixed.percentage,75,'mixed weight configuration falls back to equal component weighting');
+assert.equal(combined.complete,true);
+const mixed=E.summarizeComponents([{...components[0],weight:40},{...components[1],weight:null}],[marks[0],marks[1]]);
+assert.equal(mixed.percentage,75,'mixed weight configuration falls back to equal component weighting');
 assert.equal(E.summarizeComponents(components,[marks[0]]).percentage,null,'incomplete subject is not silently treated as final');
 assert.equal(E.summarizeComponents(components,[marks[0]],{allowPartial:true}).percentage,75);
 const learners=[{id:'l1',full_name:'A'},{id:'l2',full_name:'B'}];
