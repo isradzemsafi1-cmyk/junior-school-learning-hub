@@ -55,7 +55,7 @@ function summarizeComponents(components,marks,{allowPartial=false}={}){
  const allComplete=required.length>0&&completed.length===required.length;
  let percentage=null,provisional=null;
  if(completed.length){
-  const weighted=completed.some(x=>x.weight!==null);
+  const weighted=required.every(x=>x.weight!==null);
   const wsum=completed.reduce((s,x)=>s+(weighted?(x.weight||0):1),0);
   if(wsum>0)provisional=round(completed.reduce((s,x)=>s+x.percentage*(weighted?(x.weight||0):1),0)/wsum,2);
   if(allComplete||allowPartial)percentage=provisional;
