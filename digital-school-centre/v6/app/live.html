@@ -58,6 +58,7 @@ async function onSession(session){
  const {data:s,error:se}=await sb.from("schools").select("id,legal_name,display_name,county,sub_county,status").eq("id",members[0].school_id).single();
  if(se){show("onboardPanel");msg("onboardStatus","Could not load school profile: "+se.message);return}
  school=s;show("workspacePanel");$("schoolTitle").textContent=s.display_name;$("schoolMeta").textContent=[s.legal_name,s.county,s.sub_county,members[0].role].filter(Boolean).join(" · ");await refreshAll();
+ const requestedTab=location.hash.slice(1);if(["years","terms","grades","streams","staff","learners","areas"].includes(requestedTab))showTab(requestedTab);
 }
 async function signIn(){const email=$("email").value.trim().toLowerCase(),password=$("password").value;if(!email||!password){msg("authStatus","Enter your email and password.");return}msg("authStatus","Signing in…");const {error}=await sb.auth.signInWithPassword({email,password});msg("authStatus",error?(/invalid login credentials/i.test(error.message)?"Email/password not recognised. If this is your first visit, create an account. If you already registered, use Forgot password on the central account page.":error.message):"Signed in.");}
 async function signUp(){const email=$("email").value.trim().toLowerCase(),password=$("password").value;if(!email||password.length<8){msg("authStatus","Enter an email and a password of at least 8 characters.");return}msg("authStatus","Creating account…");const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname.replace("live.html","account.html")}});msg("authStatus",error?(/already registered/i.test(error.message)?"This email already has an account. Sign in or reset the password on the account page.":error.message):(data.session?"Account created and signed in.":"Account created. Check your email to verify the address, then sign in."));}
@@ -71,7 +72,7 @@ async function createWorkspace(){
  if(error){msg("onboardStatus",error.message);return}
  msg("onboardStatus","Workspace created. Loading your school…");await onSession({user});
 }
-function showTab(tab){activeTab=tab;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));renderTab()}
+function showTab(tab){activeTab=tab;history.replaceState(null,"","#"+tab);document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));renderTab()}
 async function refreshAll(){await renderTab();msg("workspaceStatus","Data refreshed from the connected Supabase project.")}
 async function renderTab(){
  if(!school)return;const el=$("tabContent");el.innerHTML="<p class='muted'>Loading…</p>";
