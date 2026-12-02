@@ -727,7 +727,7 @@ details>summary{cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
    </summary>
    <div class="panel learning-library-content">
   <div class="controls">
-   <div><label for="noteGrade">Select grade</label><select id="noteGrade"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></div>
+   <div><label for="noteGrade">Select grade</label><select id="noteGrade"><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select></div>
    <div><label for="noteSubject">Select subject</label><select id="noteSubject"><option>Mathematics</option><option>Integrated Science</option><option>Pre-Technical Studies</option><option>Agriculture</option></select></div>
   </div>
   <div id="notesContent" class="lesson" aria-live="polite"></div>
@@ -822,10 +822,10 @@ details>summary{cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
    <section class="alt" id="quiz">
  <div class="heading"><h2>⚡ AI Quiz Generator &amp; 🏆 Quiz League Arena</h2><p>Choose your grade and learning area to generate fresh AI practice questions—no PDF or curriculum upload needed. Then practise independently or host a live competition.</p><a class="btn blue" href="#qla-auto-generator">Go to AI Quiz Generator ↓</a></div>
  <div class="qla-shell">
-  <div class="qla-hero"><div><span class="qla-kicker">LIVE LEARNING COMPETITION</span><h3>🏆 QUIZ LEAGUE ARENA</h3><p>Grades 1–12 · Curriculum-based challenges · Real-time multiplayer</p></div><div class="qla-hero-actions"><button class="qla-btn qla-btn-light" id="qla-open-host">🎤 Host a game</button><button class="qla-btn qla-btn-gold" id="qla-open-join">🎮 Join a game</button></div></div>
+  <div class="qla-hero"><div><span class="qla-kicker">LIVE LEARNING COMPETITION</span><h3>🏆 QUIZ LEAGUE ARENA</h3><p>Grades 7–9 · CBC/CBE challenges · Real-time multiplayer</p></div><div class="qla-hero-actions"><button class="qla-btn qla-btn-light" id="qla-open-host">🎤 Host a game</button><button class="qla-btn qla-btn-gold" id="qla-open-join">🎮 Join a game</button></div></div>
   <div class="qla-grid">
    <article class="qla-card" id="qla-host-panel"><h3>🎤 Host a live game</h3><p>Create a competition from one of your published quizzes.</p>
-    <label for="qla-host-grade">Grade</label><select id="qla-host-grade"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select>
+    <label for="qla-host-grade">Grade</label><select id="qla-host-grade"><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
     <label for="qla-host-subject">Learning area</label><select id="qla-host-subject"><option>Mathematics</option><option>English</option><option>Kiswahili</option><option>Integrated Science</option><option>Social Studies</option><option>CRE</option><option>Agriculture</option><option>Pre-Technical Studies</option><option>Creative Arts and Sports</option></select>
     <label for="qla-host-quiz">Published quiz</label><select id="qla-host-quiz"><option value="">Select a quiz</option></select>
     <label for="qla-host-timer">Seconds per question</label><select id="qla-host-timer"><option>10</option><option selected>20</option><option>30</option><option>60</option></select>
@@ -842,7 +842,7 @@ details>summary{cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
     <h4>📚 Teacher curriculum importer · official source only</h4>
     <p>Import text copied from the official KICD curriculum design. The extractor preserves source wording and flags uncertain entries. Review the result against the original PDF before saving.</p>
     <div class="qla-grid qla-grid-studio">
-     <div><label for="qla-import-grade">Curriculum grade</label><select id="qla-import-grade"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></div>
+     <div><label for="qla-import-grade">Curriculum grade</label><select id="qla-import-grade"><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select></div>
      <div><label for="qla-import-area">Exact learning area / subject</label><input id="qla-import-area" maxlength="180" placeholder="Copy the official title"></div>
      <div><label for="qla-import-year">Academic year</label><input id="qla-import-year" type="number" min="2024" max="2035" value="2027"></div>
      <div><label for="qla-import-term">Term allocation</label><select id="qla-import-term"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select></div>
@@ -2171,11 +2171,7 @@ buildQuiz();
   const el=$('qla-editor-subject');if(!el)return;
   const previous=el.value;
   const grade=$('qla-editor-grade').value;
-  const areas=grade==='Grade 10'||grade==='Grade 11'||grade==='Grade 12'
-   ?['Mathematics','English','Kiswahili','Biology','Chemistry','Physics','Geography','History','Business Studies','Computer Studies','Agriculture','CRE','Physical Education','Literature','General Science']
-   :grade==='Grade 7'||grade==='Grade 8'||grade==='Grade 9'
-   ?['Mathematics','English','Kiswahili','Integrated Science','Social Studies','CRE','Agriculture','Pre-Technical Studies','Creative Arts and Sports']
-   :['Mathematics','English','Kiswahili','Environmental Activities','Literacy','Numeracy','Science and Technology','Social Studies','CRE','Creative Arts','Physical Education','Agriculture'];
+  const areas=['Mathematics','English','Kiswahili','Integrated Science','Social Studies','CRE','Agriculture','Pre-Technical Studies','Creative Arts and Sports'];
   el.innerHTML='<option value="">Select learning area</option>'+areas.map(x=>'<option value="'+safe(x)+'">'+safe(x)+'</option>').join('');
   if(areas.includes(previous))el.value=previous;
   say('qla-gen-topic-status','AI practice generation is ready for '+grade+'. No imported curriculum or uploaded resource is required.');
