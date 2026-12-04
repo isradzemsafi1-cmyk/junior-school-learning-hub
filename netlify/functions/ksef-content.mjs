@@ -1,6 +1,6 @@
 const BUCKET="ksef-premium";
 const reply=(status,body)=>new Response(JSON.stringify(body),{status,headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
-const URL=()=>Netlify.env.get("SUPABASE_URL"),KEY=()=>Netlify.env.get("SUPABASE_SERVICE_ROLE_KEY");
+const SUPABASE_URL=()=>Netlify.env.get("SUPABASE_URL"),KEY=()=>Netlify.env.get("SUPABASE_SERVICE_ROLE_KEY");
 const PUBLISHABLE=()=>Netlify.env.get("SUPABASE_PUBLISHABLE_KEY")||"sb_publishable_uaOcRVaIwnvRl_wZhMhJ-Q_DhrqZyS_";
 const allowed=new Set([
  "projects/01-smartfarm-360.md",
@@ -68,22 +68,22 @@ competition-dossiers/index.html
 ]);
 async function userIdFrom(request){
  const token=(request.headers.get("authorization")||"").replace(/^Bearer\s+/i,"");if(!token)return null;
- const r=await fetch(URL()+"/auth/v1/user",{headers:{apikey:PUBLISHABLE(),Authorization:"Bearer "+token}});
+ const r=await fetch(SUPABASE_URL()+"/auth/v1/user",{headers:{apikey:PUBLISHABLE(),Authorization:"Bearer "+token}});
  if(!r.ok)return null;const u=await r.json();return u?.id||null;
 }
 async function hasEntitlement(id){
  const q=new URLSearchParams({user_id:"eq."+id,product_id:"eq.ksef_project_centre",active:"eq.true",expires_at:"gt."+new Date().toISOString(),select:"id",limit:"1"});
- const r=await fetch(URL()+"/rest/v1/entitlements?"+q,{headers:{apikey:KEY(),Authorization:"Bearer "+KEY()}});
+ const r=await fetch(SUPABASE_URL()+"/rest/v1/entitlements?"+q,{headers:{apikey:KEY(),Authorization:"Bearer "+KEY()}});
  if(!r.ok)throw new Error("Entitlement lookup failed.");return (await r.json()).length>0;
 }
 async function download(path){
- const r=await fetch(URL()+"/storage/v1/object/"+BUCKET+"/"+path,{headers:{apikey:KEY(),Authorization:"Bearer "+KEY()}});
+ const r=await fetch(SUPABASE_URL()+"/storage/v1/object/"+BUCKET+"/"+path,{headers:{apikey:KEY(),Authorization:"Bearer "+KEY()}});
  if(!r.ok)throw new Error("Private KSEF object missing: "+path);return r;
 }
 function b64(bytes){let binary="";for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary);}
 export default async(request)=>{
  if(request.method!=="GET")return reply(405,{success:false,message:"GET only."});
- if(!URL()||!KEY())return reply(500,{success:false,message:"KSEF private content service is not configured."});
+ if(!SUPABASE_URL()||!KEY())return reply(500,{success:false,message:"KSEF private content service is not configured."});
  try{
   const id=await userIdFrom(request);if(!id)return reply(401,{success:false,message:"Sign in to access KSEF resources."});
   if(!await hasEntitlement(id))return reply(403,{success:false,message:"KSEF access requires the one-time KSh 300 purchase."});
