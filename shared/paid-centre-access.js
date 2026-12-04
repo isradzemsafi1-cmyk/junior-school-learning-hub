@@ -19,6 +19,7 @@
   client=client||window.supabase.createClient(URL,KEY);
   const {data,error}=await client.auth.getSession();if(error)throw error;session=data?.session||null;return session;
  }
+ window.JSLHPaidCentreFetch=async(path,options={})=>{if(!session)await getSession();if(!session?.access_token)throw new Error("Please sign in to your learner account.");const headers=new Headers(options.headers||{});headers.set("Authorization","Bearer "+session.access_token);return fetch(path,{...options,headers,cache:"no-store"});};
  async function checkAccess(manual=false){
   if(busy)return false;busy=true;
   try{
