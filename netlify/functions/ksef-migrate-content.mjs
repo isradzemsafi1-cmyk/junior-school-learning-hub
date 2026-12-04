@@ -119,8 +119,6 @@ export default async(request)=>{
  const user=await auth.json();
  const admins=(Netlify.env.get("JSLH_ADMIN_USER_IDS")||"").split(",").map(x=>x.trim()).filter(Boolean);
  if(!user?.id||!admins.includes(user.id))return reply(403,{success:false,message:"Only an authorized site administrator can migrate KSEF content."});
- const url=Netlify.env.get("SUPABASE_URL"),key=Netlify.env.get("SUPABASE_SERVICE_ROLE_KEY");
- if(!url||!key)return reply(500,{success:false,message:"Supabase server configuration is missing."});
  const headers={apikey:key,Authorization:"Bearer "+key};
  try{
   const create=await fetch(url+"/storage/v1/bucket",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({id:BUCKET,name:BUCKET,public:false,file_size_limit:10485760,allowed_mime_types:["text/markdown","text/html","image/svg+xml"]})});
