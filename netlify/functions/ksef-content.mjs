@@ -100,7 +100,13 @@ export default async(request)=>{
    }
    return new Response(markdown,{status:200,headers:{"Content-Type":"text/markdown; charset=utf-8","Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"}});
   }
+  let body=object.body;
+  if(file==="competition-dossiers/index.html"){
+   let html=await object.text();
+   html=html.replace(new RegExp('href="../projects/(\\d{2})-[^"]+\\.md"','g'),(_,number)=>'href="/ksef-project-centre/?project='+number+'"');
+   body=html;
+  }
   const type=file.endsWith(".svg")?"image/svg+xml": "text/html; charset=utf-8";
-  return new Response(object.body,{status:200,headers:{"Content-Type":type,"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"}});
+  return new Response(body,{status:200,headers:{"Content-Type":type,"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"}});
  }catch(e){console.error("KSEF private content error:",e.message);return reply(500,{success:false,message:"Unable to load the purchased KSEF resource."});}
 };
