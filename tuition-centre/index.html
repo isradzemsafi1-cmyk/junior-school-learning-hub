@@ -103,6 +103,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
     </div>
     <div class="panel"><div class="panelhead"><div><div class="eyebrow">CONTINUE LEARNING</div><h3 style="margin-top:5px">Your learning tools</h3></div></div>
      <div class="toolrow" onclick="showPage('aiTutor')"><div class="toolicon">✦</div><div><b>AI Tutor</b><small>Get step-by-step explanations, worked examples and guided practice for your grade.</small></div><span>→</span></div>
+     <div class="toolrow" onclick="showPage('studyTools')"><div class="toolicon">🧰</div><div><b>Free study tools</b><small>Practise with quizzes, make flashcards, save notes and plan revision without paid AI credits.</small></div><span>→</span></div>
      <div class="toolrow" onclick="showPage('classroom')"><div class="toolicon">🎥</div><div><b>Virtual classrooms</b><small>Join teacher-led lessons using approved meeting links or the integrated classroom option when configured.</small></div><span>→</span></div>
      <div class="toolrow" onclick="showPage('assessments')"><div class="toolicon">📝</div><div><b>Practice assessment</b><small>Try a sample quiz and receive instant feedback.</small></div><span>→</span></div>
      <div class="toolrow" onclick="showPage('teacher')"><div class="toolicon">👩‍🏫</div><div><b>Teacher workspace</b><small>Preview lesson planning and class management tools.</small></div><span>→</span></div>
@@ -341,7 +342,7 @@ const timetable={
 'Saturday':['Social Studies','Integrated Science','Projects & Practicals'],
 'Sunday':['Kiswahili','English','Career Guidance']
 };
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));let names={dashboard:'Dashboard',timetable:'Timetable',assessments:'Practice assessment',assignments:'Assignments',classroom:'Virtual classrooms',aiTutor:'AI Tutor',results:'Results & progress',resources:'Learning areas',profile:'My profile',teacher:'Teacher workspace',admin:'Administration',enrolment:'Enrolment',support:'Help & support'};document.getElementById('crumb').textContent=names[id]||id;window.scrollTo(0,0)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));let names={dashboard:'Dashboard',timetable:'Timetable',assessments:'Practice assessment',assignments:'Assignments',classroom:'Virtual classrooms',aiTutor:'AI Tutor',results:'Results & progress',resources:'Learning areas',studyTools:'Free study tools',profile:'My profile',teacher:'Teacher workspace',admin:'Administration',enrolment:'Enrolment',support:'Help & support'};document.getElementById('crumb').textContent=names[id]||id;window.scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('.grade-choice').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('.grade-choice').forEach(x=>x.classList.toggle('active',x===b));
@@ -1016,7 +1017,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       status.textContent = "Explanation ready. Ask a follow-up or try a practice question.";
     } catch (error) {
       if (pending) pending.querySelector(".ai-message-bubble").textContent = error.message || "Something went wrong. Please try again.";
-      status.textContent = "Your question was not completed.";
+      status.textContent = /usage or billing limit/i.test(error.message || "") ? "AI Tutor is temporarily unavailable. Continue learning with the free Study tools." : "Your question was not completed. Try the free Study tools while we check the AI service.";
     } finally {
       send.disabled = false;
       $("aiTutorQuestion").disabled = false;
