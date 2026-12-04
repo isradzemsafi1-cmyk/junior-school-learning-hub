@@ -5,7 +5,7 @@ const reply=(status,body)=>new Response(JSON.stringify(body),{
 });
 const SUPABASE_URL=()=>Netlify.env.get("SUPABASE_URL");
 const SERVICE_KEY=()=>Netlify.env.get("SUPABASE_SERVICE_ROLE_KEY");
-const PUBLISHABLE_KEY=()=>Netlify.env.get("SUPABASE_PUBLISHABLE_KEY")||"";
+const PUBLISHABLE_KEY=()=>Netlify.env.get("SUPABASE_PUBLISHABLE_KEY")||"sb_publishable_uaOcRVaIwnvRl_wZhMhJ-Q_DhrqZyS_";
 
 async function identify(request){
   const token=(request.headers.get("authorization")||"").replace(/^Bearer\\s+/i,"");
