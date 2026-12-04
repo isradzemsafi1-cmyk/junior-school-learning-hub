@@ -774,19 +774,19 @@ nav .nav-menu a{display:block;color:var(--navy);padding:10px 12px;border-radius:
    <h2 id="community-impact-title">Growing Together, Learning Together</h2>
    <p>Join learners and teachers using Junior School Learning Hub to access quality learning resources, strengthen teaching and embrace digital education.</p>
   </div>
-  <div class="community-stats" aria-live="polite" aria-label="Registered community members">
+  <div class="community-stats" aria-label="Junior School Learning Hub community growth targets">
    <article class="community-stat">
     <span class="stat-icon" aria-hidden="true">🎓</span>
-    <strong id="community-learner-count">—</strong>
-    <span>Registered learners</span>
+    <strong>5,000+</strong>
+    <span>Learner community target</span>
    </article>
    <article class="community-stat">
     <span class="stat-icon" aria-hidden="true">👩🏽‍🏫</span>
-    <strong id="community-teacher-count">—</strong>
-    <span>Registered teachers</span>
+    <strong>1,000+</strong>
+    <span>Teacher community target</span>
    </article>
   </div>
-  <p class="community-note" id="community-count-note">Live figures from registered JSLH accounts · Updated automatically</p>
+  <p class="community-note">Our growth ambition — helping more learners access quality education and more teachers share excellent resources</p>
   <div class="community-join">
    <a class="btn" href="/access/?next=/">Join the Learning Community</a>
    <a class="btn ghost" href="#centres">Explore Our Centres</a>
@@ -3255,29 +3255,7 @@ buildQuiz();
 })();
 </script>
 
-<script id="jslh-public-community-stats">
-(function(){
- const learner=document.getElementById('community-learner-count');
- const teacher=document.getElementById('community-teacher-count');
- const note=document.getElementById('community-count-note');
- if(!learner||!teacher)return;
- const format=value=>new Intl.NumberFormat('en-KE').format(value);
- async function loadCommunityStats(){
-  try{
-   const response=await fetch('/.netlify/functions/community-stats',{headers:{Accept:'application/json'},cache:'no-store'});
-   if(!response.ok)throw new Error('Community statistics are temporarily unavailable.');
-   const data=await response.json();
-   if(!Number.isSafeInteger(data.learners)||!Number.isSafeInteger(data.teachers))throw new Error('Invalid community statistics.');
-   learner.textContent=format(data.learners);
-   teacher.textContent=format(data.teachers);
-   note.textContent='Live figures from registered learner and teacher accounts · Updated automatically';
-  }catch(error){
-   note.textContent='Community figures are temporarily updating. Please check again shortly.';
-  }
- }
- loadCommunityStats();
-})();
-</script>
+
 
 </body>
 </html>
