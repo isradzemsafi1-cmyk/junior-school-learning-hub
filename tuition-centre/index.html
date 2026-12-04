@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Junior School Learning Hub | Online Tuition Centre</title>
+<title>Junior School Learning Hub | AI Virtual Academy</title>
+<meta name="theme-color" content="#102b55"><link rel="manifest" href="./manifest.webmanifest">
 <style>
 :root{--navy:#102b55;--blue:#1769d2;--cyan:#1599b7;--ink:#1b2940;--muted:#718096;--line:#e5ebf3;--bg:#f4f7fb;--white:#fff;--green:#13865b;--amber:#b7791f;--red:#c24141;--shadow:0 10px 30px #18375b0d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}
@@ -22,9 +23,9 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 .empty{padding:25px;text-align:center;color:var(--muted);font-size:11px;border:1px dashed #ccd7e5;border-radius:10px}
 .modalback{display:none;position:fixed;inset:0;background:#10233f88;z-index:20;align-items:center;justify-content:center;padding:20px}.modalback.show{display:flex}.modal{background:#fff;border-radius:15px;padding:22px;max-width:500px;width:100%;max-height:90vh;overflow:auto}.modal h3{margin:0 0 7px;color:var(--navy)}.modal p{font-size:11px;color:var(--muted);line-height:1.5}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
 .notice{background:#eff6ff;border:1px solid #dbeafe;border-radius:10px;padding:12px;font-size:10px;color:#52657f;line-height:1.5;margin-bottom:14px}
-.mobilebrand{display:none}
+.mobilebrand{display:none}.mobile-nav{display:none}
 @media(max-width:1000px){.layout{grid-template-columns:210px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.quick{grid-template-columns:repeat(2,1fr)}.content{padding:22px 18px}}
-@media(max-width:720px){.layout{display:block}.sidebar{display:none}.topbar{padding:0 15px}.mobilebrand{display:block;font-weight:800;color:var(--navy);font-size:12px}.crumb{display:none}.content{padding:18px 13px}.two{grid-template-columns:1fr}.welcome{display:block}.welcome .pill{margin-top:12px}.stats{gap:9px}.stat{padding:12px}.stat strong{font-size:21px}.quick{gap:9px}.panel{padding:13px;overflow-x:auto}}
+@media(max-width:720px){.layout{display:block}.sidebar{display:none}.mobile-nav{display:flex;gap:5px;overflow-x:auto;white-space:nowrap;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:68px;z-index:4;scrollbar-width:thin}.mobile-nav button{flex:none;border:0;background:#f0f4fa;color:#40516a;padding:9px 11px;border-radius:8px;font-size:10px}.mobile-nav button.active{background:#1769d2;color:#fff;font-weight:800}.topbar{padding:0 15px}.mobilebrand{display:block;font-weight:800;color:var(--navy);font-size:12px}.crumb{display:none}.content{padding:18px 13px}.two{grid-template-columns:1fr}.welcome{display:block}.welcome .pill{margin-top:12px}.stats{gap:9px}.stat{padding:12px}.stat strong{font-size:21px}.quick{gap:9px}.panel{padding:13px;overflow-x:auto}}
 
 .hero{min-height:235px;border-radius:18px;padding:30px 34px;position:relative;overflow:hidden;background:linear-gradient(112deg,#102b55 0%,#1558a4 62%,#159bb7 100%);color:white;display:flex;align-items:center;justify-content:space-between;box-shadow:0 14px 32px #153c6d22}
 .hero-copy{position:relative;z-index:1;max-width:570px}.hero h1{font-size:36px;line-height:1.1;margin:9px 0;color:#fff}.hero p{font-size:13px;line-height:1.6;color:#dceaff;margin:0 0 20px}.hero-btn{background:#fff;color:#1557a5;padding:11px 17px}.hero-art{width:220px;height:170px;position:relative;flex:none}.hero-orbit{position:absolute;right:32px;top:17px;width:130px;height:130px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;font-size:68px;background:#ffffff12;box-shadow:0 0 0 17px #ffffff0a}.hero-book{position:absolute;right:150px;bottom:8px;font-size:35px;transform:rotate(-12deg)}.hero-spark{position:absolute;right:13px;top:0;color:#bfefff;font-size:30px}
@@ -34,16 +35,27 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 
 .auth-tabs{display:flex;gap:8px;background:#eef3fa;border-radius:10px;padding:4px;margin:18px 0}.auth-tab{flex:1;border:0;border-radius:8px;padding:11px;background:transparent;color:#53647c;font-weight:800;font-size:12px}.auth-tab.active{background:#fff;color:var(--blue);box-shadow:0 1px 5px #1b35551a}.privacy-note{font-size:10px;line-height:1.5;color:#8a97a9;margin-top:14px}.check{display:flex;gap:9px;align-items:flex-start;font-size:10px;color:var(--muted);line-height:1.5;margin:12px 0 17px}.check input{width:15px;height:15px;flex:none;margin:1px 0}.topright{display:flex;align-items:center;gap:10px}
 
+
+.ai-chat{min-height:230px;max-height:430px;overflow-y:auto;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:13px;display:grid;align-content:start;gap:12px;margin-bottom:14px}
+.ai-message{display:grid;gap:5px;max-width:92%}.ai-message.user{justify-self:end}.ai-message-label{font-size:9px;font-weight:800;letter-spacing:.7px;color:var(--muted)}.ai-message.user .ai-message-label{text-align:right}
+.ai-message-bubble{padding:11px 13px;border-radius:12px;background:#fff;border:1px solid #e4eaf2;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-message.user .ai-message-bubble{background:#eaf3ff;border-color:#cfe2fb;color:#153f75}
+.ai-compose{border-top:1px solid var(--line);padding-top:13px}.ai-compose .controls select{flex:1;min-width:0}.ai-compose-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ai-prompt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:12px;margin:9px 0;color:var(--ink);font-size:11px}.ai-prompt:hover{border-color:#9bbce7;background:#f5f9ff}
+@media(max-width:720px){.ai-compose-footer{align-items:stretch}.ai-compose-footer .btn{width:100%}.ai-chat{min-height:190px}}
+.study-task{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #edf1f6;font-size:11px}.study-task label{flex:1;line-height:1.4}.study-task.done label{text-decoration:line-through;color:var(--muted)}.study-task small{display:block;color:var(--muted);margin-top:3px}.flashcard-face{min-height:105px;display:grid;place-items:center;text-align:center;padding:18px;background:#f4f8ff;border:1px solid #dce9fa;border-radius:10px;font-size:15px;font-weight:700;color:var(--navy);white-space:pre-wrap}.study-task button{border:0;background:#fff;color:var(--red);font-size:17px}.offline-pill{font-size:10px;color:var(--green);font-weight:800}
 </style></head>
 <body>
 <div class="layout">
 <aside class="sidebar">
- <div class="brand"><div class="brandicon">🎓</div><div>Junior School<br>Learning Hub<small>ONLINE TUITION CENTRE</small></div></div>
+ <div class="brand"><div class="brandicon">🎓</div><div>Junior School<br>Learning Hub<small>AI VIRTUAL ACADEMY</small></div></div>
  <div><div class="navlabel">LEARNING SPACE</div><nav class="nav">
   <button class="active" data-page="dashboard"><span class="sym">⌂</span> Dashboard</button>
   <button data-page="timetable"><span class="sym">▦</span> Timetable</button>
   <button data-page="classroom"><span class="sym">▣</span> Virtual classrooms</button>
+  <button data-page="aiTutor"><span class="sym">✦</span> AI Tutor</button>
   <button data-page="resources"><span class="sym">▤</span> Learning areas</button>
+  <button data-page="studyTools"><span class="sym">🧰</span> Free study tools</button>
   <button data-page="assessments"><span class="sym">✎</span> Practice assessment</button>
  </nav></div>
  <div><div class="navlabel">COMMUNITY & SUPPORT</div><nav class="nav">
@@ -59,7 +71,10 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
  <div class="sidebottom">CBC-aligned learning · Grades 7–9<br><b style="color:#fff">Learn today. Lead tomorrow.</b><br><br>Junior School Learning Hub · Preview</div>
 </aside>
 <main class="main">
- <header class="topbar"><div class="mobilebrand">🎓 JSLH · TUITION PORTAL</div><div class="crumb">Portal / <b id="crumb">Dashboard</b></div><div class="topright"><span class="muted" id="portalUserLabel">Guest preview</span><span class="tag gray" id="portalRoleLabel">Not signed in</span><button class="btn secondary small" id="portalSignOut" type="button" hidden>Sign out</button><div class="avatar" id="portalAvatar">J</div></div></header>
+ <header class="topbar"><div class="mobilebrand">🎓 JSLH · AI VIRTUAL ACADEMY</div><div class="crumb">Portal / <b id="crumb">Dashboard</b></div><div class="topright"><span class="muted" id="portalUserLabel">Guest preview</span><span class="tag gray" id="portalRoleLabel">Not signed in</span><button class="btn secondary small" id="portalSignIn" type="button">Sign in</button><button class="btn small" id="portalRegister" type="button">Create account</button><button class="btn secondary small" id="portalSignOut" type="button" hidden>Sign out</button><div class="avatar" id="portalAvatar">J</div></div></header>
+ <nav class="mobile-nav" aria-label="Academy navigation">
+  <button data-page="dashboard" class="active">⌂ Home</button><button data-page="timetable">▦ Timetable</button><button data-page="classroom">🎥 Classes</button><button data-page="studyTools">🧰 Study tools</button><button data-page="aiTutor">✦ AI Tutor</button><button data-page="assessments">✎ Practice</button><button data-page="assignments">▧ Assignments</button><button data-page="results">▥ Progress</button><button data-page="profile">♙ Profile</button>
+ </nav>
  <div class="content">
   <section class="page active" id="dashboard">
    <div class="hero">
@@ -80,22 +95,60 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
    </div>
    <div class="panel grade-panel"><div class="panelhead"><div><div class="eyebrow">CBC JUNIOR SCHOOL</div><h3 style="margin-top:5px">Choose your grade</h3></div><span class="muted">Select your learning level</span></div>
     <div class="grade-choices"><button class="grade-choice active" data-grade="Grade 7"><span>GRADE</span><b>7</b><small>Build strong foundations</small></button><button class="grade-choice" data-grade="Grade 8"><span>GRADE</span><b>8</b><small>Develop your skills</small></button><button class="grade-choice" data-grade="Grade 9"><span>GRADE</span><b>9</b><small>Prepare for senior school</small></button></div>
-    <p class="grade-description" id="gradeDescription">Consolidate junior school learning and prepare confidently for senior school.</p>
+    <p class="grade-description" id="gradeDescription">Build strong foundations through engaging CBC lessons, guided practice and weekly learning activities.</p>
     <button class="btn secondary" onclick="showPage('timetable')">View weekly timetable →</button>
    </div>
    <div class="grid two">
-    <div class="panel"><div class="panelhead"><div><div class="eyebrow">PROGRAMME</div><h3 style="margin-top:5px">Today's learning</h3></div><a onclick="showPage('timetable')">Full timetable →</a></div>
-     <div class="lesson"><div class="time">5:00–6:00 PM</div><div style="flex:1"><b>Mathematics</b><small>Period 1 · Monday</small></div><span class="tag green">Today</span></div>
-     <div class="lesson"><div class="time">6:10–7:10 PM</div><div style="flex:1"><b>English</b><small>Period 2 · Monday</small></div><span class="tag">Next</span></div>
-     <div class="lesson"><div class="time">7:20–8:20 PM</div><div style="flex:1"><b>Integrated Science</b><small>Period 3 · Monday</small></div><span class="tag gray">Upcoming</span></div>
+    <div class="panel"><div class="panelhead"><div><div class="eyebrow">PROGRAMME</div><h3 style="margin-top:5px">Weekly programme preview</h3></div><a onclick="showPage('timetable')">Full timetable →</a></div>
+     <div class="lesson"><div class="time">5:00–6:00 PM</div><div style="flex:1"><b>Mathematics</b><small>Sample timetable · Monday</small></div><span class="tag green">Period 1</span></div>
+     <div class="lesson"><div class="time">6:10–7:10 PM</div><div style="flex:1"><b>English</b><small>Sample timetable · Monday</small></div><span class="tag">Period 2</span></div>
+     <div class="lesson"><div class="time">7:20–8:20 PM</div><div style="flex:1"><b>Integrated Science</b><small>Sample timetable · Monday</small></div><span class="tag gray">Period 3</span></div>
     </div>
     <div class="panel"><div class="panelhead"><div><div class="eyebrow">CONTINUE LEARNING</div><h3 style="margin-top:5px">Your learning tools</h3></div></div>
+     <div class="toolrow" onclick="showPage('aiTutor')"><div class="toolicon">✦</div><div><b>AI Tutor</b><small>Get step-by-step explanations, worked examples and guided practice for your grade.</small></div><span>→</span></div>
+     <div class="toolrow" onclick="showPage('studyTools')"><div class="toolicon">🧰</div><div><b>Free study tools</b><small>Practise with quizzes, make flashcards, save notes and plan revision without paid AI credits.</small></div><span>→</span></div>
      <div class="toolrow" onclick="showPage('classroom')"><div class="toolicon">🎥</div><div><b>Virtual classrooms</b><small>Join teacher-led lessons using approved meeting links or the integrated classroom option when configured.</small></div><span>→</span></div>
      <div class="toolrow" onclick="showPage('assessments')"><div class="toolicon">📝</div><div><b>Practice assessment</b><small>Try a sample quiz and receive instant feedback.</small></div><span>→</span></div>
      <div class="toolrow" onclick="showPage('teacher')"><div class="toolicon">👩‍🏫</div><div><b>Teacher workspace</b><small>Preview lesson planning and class management tools.</small></div><span>→</span></div>
     </div>
    </div>
-   <div class="footnote">© 2026 Junior School Learning Hub · Online Tuition Centre · Prototype for review</div>
+   <div class="footnote">© 2026 Junior School Learning Hub · AI Virtual Academy · Development preview</div>
+  </section>
+
+  <section class="page" id="aiTutor">
+   <div class="welcome">
+    <div><div class="eyebrow">PERSONALISED CBC LEARNING</div><h1>AI Learning Assistant</h1><p>Ask questions, explore concepts and practise step by step with your Grade 7–9 learning companion.</p></div>
+    <span class="pill">✦ AI-powered study support</span>
+   </div>
+   <div class="grid two">
+    <div class="panel">
+     <div class="panelhead"><div><div class="eyebrow">YOUR STUDY COMPANION</div><h3 style="margin-top:5px">Chat with your AI Tutor</h3></div><span class="tag green">AI study support</span></div>
+     <div id="aiTutorGuestActions" class="notice" style="margin-bottom:14px"><b>Sign in to start learning with your AI Tutor.</b><br>Create a free learner account if you are new to the academy.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" id="aiTutorSignIn" type="button">Sign in</button><button class="btn secondary" id="aiTutorRegister" type="button">Create free learner account</button></div></div>
+     <div id="aiTutorMessages" class="ai-chat" aria-live="polite">
+      <div class="ai-message assistant"><span class="ai-message-label">JSLH AI TUTOR</span><div class="ai-message-bubble">Hello! I can help you understand your lessons. Choose your learning area and ask me a question. I will explain it in simple steps and give you a chance to practise.</div></div>
+     </div>
+     <form id="aiTutorForm" class="ai-compose">
+      <div class="controls">
+       <select id="aiTutorGrade" aria-label="Learning grade"><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
+       <select id="aiTutorSubject" aria-label="Learning area">
+        <option>Mathematics</option><option>English</option><option>Kiswahili</option><option>Integrated Science</option><option>Social Studies</option><option>CRE</option><option>Agriculture</option><option>Pre-Technical Studies</option><option>Creative Arts and Sports</option>
+       </select>
+      </div>
+      <label class="field"><span>What would you like help with?</span><textarea id="aiTutorQuestion" maxlength="1200" rows="3" required placeholder="For example: Explain how fractions are added, step by step."></textarea></label>
+      <div class="ai-compose-footer"><small class="muted">Do not share passwords, phone numbers or private information.</small><button class="btn" id="aiTutorSend" type="submit">Ask AI Tutor →</button></div>
+      <p id="aiTutorStatus" class="muted" role="status" aria-live="polite"></p>
+     </form>
+    </div>
+    <div class="panel">
+     <div class="panelhead"><div><div class="eyebrow">LEARNING TOOLS</div><h3 style="margin-top:5px">Try a study prompt</h3></div></div>
+     <button class="ai-prompt" type="button" data-ai-prompt="Explain this topic in simple language and give me one worked example.">📘 Explain a difficult topic</button>
+     <button class="ai-prompt" type="button" data-ai-prompt="Give me five practice questions on this learning area, starting easy and becoming more challenging. Do not show the answers until I try.">✍️ Give me practice questions</button>
+     <button class="ai-prompt" type="button" data-ai-prompt="Help me revise this learning area. Make a short revision plan and test my understanding one question at a time.">🧠 Help me revise</button>
+     <button class="ai-prompt" type="button" data-ai-prompt="Show me a practical activity or simple experiment that helps me understand this topic safely.">🔬 Show me a practical activity</button>
+     <div class="notice" style="margin-top:16px"><b>How the AI Tutor helps</b><br>It explains concepts, provides examples and supports independent practice. Your teacher remains responsible for instruction, assessment and final academic decisions.</div>
+     <div class="muted">AI responses may occasionally be incorrect. Check important learning information with your teacher and approved learning materials.</div>
+    </div>
+   </div>
   </section>
 
   <section class="page" id="timetable">
@@ -140,6 +193,48 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
   <section class="page" id="resources">
    <div class="welcome"><div><div class="eyebrow">CBC LEARNING LIBRARY</div><h1>Learning Areas</h1><p>Explore learning materials and practice activities for your grade.</p></div></div>
    <div class="grid quick" id="resourceTiles"></div>
+  </section>
+
+  <section class="page" id="studyTools">
+   <div class="welcome"><div><div class="eyebrow">FREE LEARNING TOOLKIT</div><h1>Study tools</h1><p>Practise, organise your learning and revise even when the AI Tutor is unavailable.</p></div><span class="pill">No AI credits required</span></div>
+   <div class="notice"><b>Works on this device.</b> Your notes, flashcards and study tasks are saved in this browser, not to your online learner account. Use the same browser and device to find them again.</div>
+   <div class="grid two">
+    <div class="panel">
+     <div class="panelhead"><div><div class="eyebrow">QUICK PRACTICE</div><h3>Free revision quiz</h3></div><span class="tag green">Browser-based</span></div>
+     <div class="controls"><select id="freeQuizSubject" aria-label="Quiz learning area"><option>Mathematics</option><option>English</option><option>Kiswahili</option><option>Integrated Science</option><option>Social Studies</option><option>CRE</option><option>Agriculture</option><option>Pre-Technical Studies</option><option>Creative Arts and Sports</option></select><button class="btn" id="startFreeQuiz" type="button">Start quiz</button></div>
+     <div id="freeQuizArea"><div class="empty">Choose a learning area and start a short practice quiz. Answers and explanations appear after submission.</div></div>
+    </div>
+    <div class="panel">
+     <div class="panelhead"><div><div class="eyebrow">ACTIVE REVISION</div><h3>Focus timer</h3></div><span class="tag">Study session</span></div>
+     <div style="text-align:center;padding:15px 0"><div id="focusClock" style="font-size:48px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums">25:00</div><p id="focusStatus" class="muted">25-minute study session</p><div class="controls" style="justify-content:center"><select id="focusDuration" aria-label="Focus duration"><option value="25">25 minutes</option><option value="15">15 minutes</option><option value="10">10 minutes</option><option value="5">5 minutes</option></select><button class="btn" id="focusStart" type="button">Start</button><button class="btn ghost" id="focusReset" type="button">Reset</button></div></div>
+     <p class="muted">Study without distractions, then take a short break. Keep your device volume comfortable.</p>
+    </div>
+   </div>
+   <div class="grid two">
+    <div class="panel">
+     <div class="panelhead"><div><div class="eyebrow">REMEMBER MORE</div><h3>My flashcards</h3></div></div>
+     <div class="field"><label for="flashSubject">Learning area</label><select id="flashSubject"><option>Mathematics</option><option>English</option><option>Kiswahili</option><option>Integrated Science</option><option>Social Studies</option><option>CRE</option><option>Agriculture</option><option>Pre-Technical Studies</option><option>Creative Arts and Sports</option></select></div>
+     <div class="field"><label for="flashFront">Question / term</label><input id="flashFront" maxlength="180" placeholder="e.g. What is a fraction?"></div>
+     <div class="field"><label for="flashBack">Answer / meaning</label><textarea id="flashBack" rows="2" maxlength="500" placeholder="Write a short explanation..."></textarea></div>
+     <button class="btn" id="saveFlashcard" type="button">Save flashcard</button>
+     <div id="flashcardViewer" class="question" style="margin-top:14px"><p class="muted">Your saved flashcards will appear here.</p></div>
+     <div class="controls"><button class="btn secondary small" id="flipFlashcard" type="button">Show answer</button><button class="btn ghost small" id="nextFlashcard" type="button">Next card</button><button class="btn ghost small" id="deleteFlashcard" type="button">Delete card</button></div>
+     <p id="flashcardCount" class="muted" role="status"></p>
+    </div>
+    <div class="panel">
+     <div class="panelhead"><div><div class="eyebrow">YOUR OWN REVISION</div><h3>Personal study notes</h3></div><span class="tag green">Auto-saved</span></div>
+     <div class="field"><label for="studyNoteSubject">Learning area</label><select id="studyNoteSubject"><option>Mathematics</option><option>English</option><option>Kiswahili</option><option>Integrated Science</option><option>Social Studies</option><option>CRE</option><option>Agriculture</option><option>Pre-Technical Studies</option><option>Creative Arts and Sports</option></select></div>
+     <div class="field"><label for="studyNotes">Write your notes</label><textarea id="studyNotes" rows="8" maxlength="12000" placeholder="Write definitions, worked examples, key points and questions to ask your teacher..."></textarea></div>
+     <div class="controls"><button class="btn secondary" id="downloadNotes" type="button">Download notes</button><button class="btn ghost" id="readNotes" type="button">🔊 Read aloud</button><button class="btn ghost" id="stopReading" type="button">Stop</button></div>
+     <p id="notesStatus" class="muted" role="status">Notes are saved automatically on this device.</p>
+    </div>
+   </div>
+   <div class="panel">
+    <div class="panelhead"><div><div class="eyebrow">PLAN YOUR WEEK</div><h3>Personal study planner</h3></div><span class="tag">Saved on this device</span></div>
+    <form id="studyPlanForm" class="controls"><input id="studyTask" required maxlength="140" placeholder="What will you study?"><select id="studyTaskSubject" aria-label="Task learning area"><option>Mathematics</option><option>English</option><option>Kiswahili</option><option>Integrated Science</option><option>Social Studies</option><option>CRE</option><option>Agriculture</option><option>Pre-Technical Studies</option><option>Creative Arts and Sports</option></select><input id="studyTaskDate" type="date" aria-label="Study date"><button class="btn" type="submit">Add task</button></form>
+    <div id="studyPlanList"><div class="empty">Add a study task to begin planning your week.</div></div>
+   </div>
+   <div class="notice"><b>Read-aloud support:</b> uses voices available on your phone or computer. Voice availability and language quality depend on the device and browser. <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API" target="_blank" rel="noopener">Learn about browser speech support</a>.</div>
   </section>
 
   <section class="page" id="profile">
@@ -207,7 +302,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
      <h3>Welcome back</h3><p class="muted">Sign in using your existing Junior School Learning Hub learner account.</p>
      <div class="field"><label>Email address</label><input id="tuitionLoginEmail" type="email" autocomplete="email" placeholder="Enter your registered email"></div>
      <div class="field"><label>Password</label><input id="tuitionLoginPassword" type="password" autocomplete="current-password" placeholder="Enter your password"></div>
-     <button class="btn" id="tuitionLoginButton" type="button">Sign in to tuition portal</button>
+     <button class="btn" id="tuitionLoginButton" type="button">Sign in to AI Virtual Academy</button>
     </div>
     <div id="tuitionSignupPane" hidden>
      <h3>Create your learner account</h3><p class="muted">Registration is free. Use a valid email address that you can access.</p>
@@ -229,8 +324,8 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
    </div>
   </section>
   <section class="page" id="support">
-   <div class="welcome"><div><div class="eyebrow">WE ARE HERE TO HELP</div><h1>Help & support</h1><p>Find guidance for using the tuition portal.</p></div></div>
-   <div class="grid two"><div class="panel"><h3>Frequently asked questions</h3><p><b>Is registration free?</b><br><span class="muted">Yes. Creating an online tuition learner account is free.</span></p><p><b>How do I submit assignments?</b><br><span class="muted">Open Assignments, choose the task and upload a Word file, PDF or clear scan.</span></p><p><b>Who can see my contact details?</b><br><span class="muted">Only authorised teachers and administrators who need them for learning support.</span></p></div>
+   <div class="welcome"><div><div class="eyebrow">WE ARE HERE TO HELP</div><h1>Help & support</h1><p>Find guidance for using the AI Virtual Academy.</p></div></div>
+   <div class="grid two"><div class="panel"><h3>Frequently asked questions</h3><p><b>Is registration free?</b><br><span class="muted">Yes. Creating an AI Virtual Academy learner account is free.</span></p><p><b>How do I submit assignments?</b><br><span class="muted">Open Assignments, choose the task and upload a Word file, PDF or clear scan.</span></p><p><b>Who can see my contact details?</b><br><span class="muted">Only authorised teachers and administrators who need them for learning support.</span></p></div>
     <div class="panel"><h3>Contact support</h3><p class="muted">For help with registration, lessons, assignments or access, contact the Junior School Learning Hub support team.</p><div class="field"><label>Your name</label><input placeholder="Enter your name"></div><div class="field"><label>How can we help?</label><textarea placeholder="Describe the issue..."></textarea></div><button class="btn" onclick="alert('Support form preview only. It is not connected to a support inbox yet.')">Send support request</button></div></div>
   </section>
  </div>
@@ -250,8 +345,8 @@ const timetable={
 'Saturday':['Social Studies','Integrated Science','Projects & Practicals'],
 'Sunday':['Kiswahili','English','Career Guidance']
 };
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));let names={dashboard:'Dashboard',timetable:'Timetable',assessments:'Practice assessment',assignments:'Assignments',classroom:'Virtual classrooms',results:'Results & progress',resources:'Learning areas',profile:'My profile',teacher:'Teacher workspace',admin:'Administration',enrolment:'Enrolment',support:'Help & support'};document.getElementById('crumb').textContent=names[id]||id;window.scrollTo(0,0)}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));let names={dashboard:'Dashboard',timetable:'Timetable',assessments:'Practice assessment',assignments:'Assignments',classroom:'Virtual classrooms',aiTutor:'AI Tutor',results:'Results & progress',resources:'Learning areas',studyTools:'Free study tools',profile:'My profile',teacher:'Teacher workspace',admin:'Administration',enrolment:'Enrolment',support:'Help & support'};document.getElementById('crumb').textContent=names[id]||id;window.scrollTo(0,0)}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('.grade-choice').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('.grade-choice').forEach(x=>x.classList.toggle('active',x===b));
  const g=b.dataset.grade;
@@ -386,6 +481,84 @@ function markQuiz(){
   notice.appendChild(explanation);
   scoreArea.replaceChildren(notice);
 }
+
+// Free study tools: all personal data stays in this browser and no paid API is used.
+const studyStoreKey = "jslh_virtual_academy_study_v1";
+function readStudyStore(){try{return JSON.parse(localStorage.getItem(studyStoreKey)||'{"tasks":[],"cards":[],"notes":{}}')}catch{return {tasks:[],cards:[],notes:{}}}}
+function writeStudyStore(data){try{localStorage.setItem(studyStoreKey,JSON.stringify(data));return true}catch{return false}}
+let studyData=readStudyStore(), activeFlashcard=0, flashShowingAnswer=false, freeQuizQuestions=[], focusRemaining=1500, focusTicker=null;
+function renderStudyTasks(){
+ const host=document.getElementById("studyPlanList");if(!host)return;host.replaceChildren();
+ if(!studyData.tasks.length){host.innerHTML='<div class="empty">No study tasks yet. Add one above.</div>';return;}
+ [...studyData.tasks].sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")).forEach(task=>{
+  const row=document.createElement("div");row.className="study-task"+(task.done?" done":"");
+  const check=document.createElement("input");check.type="checkbox";check.checked=!!task.done;check.setAttribute("aria-label","Mark task complete");
+  check.addEventListener("change",()=>{const item=studyData.tasks.find(x=>x.id===task.id);if(item)item.done=check.checked;writeStudyStore(studyData);renderStudyTasks()});
+  const label=document.createElement("label");label.textContent=task.title;const meta=document.createElement("small");meta.textContent=task.subject+(task.date?" · "+task.date:"");label.append(meta);
+  const del=document.createElement("button");del.type="button";del.textContent="×";del.setAttribute("aria-label","Delete task");del.addEventListener("click",()=>{studyData.tasks=studyData.tasks.filter(x=>x.id!==task.id);writeStudyStore(studyData);renderStudyTasks()});
+  row.append(check,label,del);host.append(row);
+ });
+}
+document.getElementById("studyPlanForm")?.addEventListener("submit",event=>{
+ event.preventDefault();const title=document.getElementById("studyTask").value.trim();if(!title)return;
+ studyData.tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,subject:document.getElementById("studyTaskSubject").value,date:document.getElementById("studyTaskDate").value,done:false});
+ writeStudyStore(studyData);event.target.reset();renderStudyTasks();
+});
+function renderFlashcard(){
+ const host=document.getElementById("flashcardViewer");if(!host)return;host.replaceChildren();
+ const subject=document.getElementById("flashSubject").value;const cards=studyData.cards.filter(c=>c.subject===subject);
+ if(!cards.length){host.innerHTML='<p class="muted">No cards for this learning area yet. Create one above.</p>';document.getElementById("flashcardCount").textContent="0 cards";return;}
+ activeFlashcard=Math.min(activeFlashcard,cards.length-1);const card=cards[activeFlashcard];
+ const face=document.createElement("div");face.className="flashcard-face";face.textContent=flashShowingAnswer?card.back:card.front;host.append(face);
+ document.getElementById("flipFlashcard").textContent=flashShowingAnswer?"Show question":"Show answer";
+ document.getElementById("flashcardCount").textContent="Card "+(activeFlashcard+1)+" of "+cards.length+" · "+subject;
+}
+document.getElementById("saveFlashcard")?.addEventListener("click",()=>{
+ const front=document.getElementById("flashFront").value.trim(),back=document.getElementById("flashBack").value.trim();if(!front||!back){alert("Enter both a question and an answer.");return;}
+ studyData.cards.push({id:Date.now().toString(36),subject:document.getElementById("flashSubject").value,front,back});writeStudyStore(studyData);document.getElementById("flashFront").value="";document.getElementById("flashBack").value="";activeFlashcard=studyData.cards.filter(c=>c.subject===document.getElementById("flashSubject").value).length-1;flashShowingAnswer=false;renderFlashcard();
+});
+document.getElementById("flashSubject")?.addEventListener("change",()=>{activeFlashcard=0;flashShowingAnswer=false;renderFlashcard()});
+document.getElementById("flipFlashcard")?.addEventListener("click",()=>{flashShowingAnswer=!flashShowingAnswer;renderFlashcard()});
+document.getElementById("nextFlashcard")?.addEventListener("click",()=>{const n=studyData.cards.filter(c=>c.subject===document.getElementById("flashSubject").value).length;if(n){activeFlashcard=(activeFlashcard+1)%n;flashShowingAnswer=false;renderFlashcard()}});
+document.getElementById("deleteFlashcard")?.addEventListener("click",()=>{const subject=document.getElementById("flashSubject").value,cards=studyData.cards.filter(c=>c.subject===subject);if(!cards.length)return;const id=cards[activeFlashcard]?.id;studyData.cards=studyData.cards.filter(c=>c.id!==id);activeFlashcard=0;writeStudyStore(studyData);renderFlashcard()});
+function loadStudyNote(){const subject=document.getElementById("studyNoteSubject").value;document.getElementById("studyNotes").value=studyData.notes[subject]||""}
+document.getElementById("studyNoteSubject")?.addEventListener("change",loadStudyNote);
+document.getElementById("studyNotes")?.addEventListener("input",()=>{studyData.notes[document.getElementById("studyNoteSubject").value]=document.getElementById("studyNotes").value;const ok=writeStudyStore(studyData);document.getElementById("notesStatus").textContent=ok?"Saved on this device.":"Could not save: browser storage may be full."});
+document.getElementById("downloadNotes")?.addEventListener("click",()=>{
+ const subject=document.getElementById("studyNoteSubject").value,content=document.getElementById("studyNotes").value;if(!content.trim()){alert("Write some notes first.");return;}
+ const blob=new Blob(["JSLH AI Virtual Academy · "+subject+"\n\n"+content],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="JSLH-"+subject.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-notes.txt";a.click();URL.revokeObjectURL(url);
+});
+document.getElementById("readNotes")?.addEventListener("click",()=>{
+ const content=document.getElementById("studyNotes").value.trim();if(!content){alert("Write or select notes to read aloud.");return;}
+ if(!("speechSynthesis" in window)){alert("Read-aloud is not supported by this browser.");return;}
+ window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(content);const lang={"Kiswahili":"sw-KE","English":"en-KE"}[document.getElementById("studyNoteSubject").value]||"en-KE";utterance.lang=lang;window.speechSynthesis.speak(utterance);
+});
+document.getElementById("stopReading")?.addEventListener("click",()=>{if("speechSynthesis" in window)window.speechSynthesis.cancel()});
+function renderFocusClock(){const m=Math.floor(focusRemaining/60),s=focusRemaining%60;document.getElementById("focusClock").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function resetFocus(){clearInterval(focusTicker);focusTicker=null;focusRemaining=Number(document.getElementById("focusDuration").value)*60;renderFocusClock();document.getElementById("focusStart").textContent="Start";document.getElementById("focusStatus").textContent=focusRemaining/60+"-minute study session"}
+document.getElementById("focusDuration")?.addEventListener("change",resetFocus);
+document.getElementById("focusStart")?.addEventListener("click",()=>{
+ const btn=document.getElementById("focusStart");if(focusTicker){clearInterval(focusTicker);focusTicker=null;btn.textContent="Resume";document.getElementById("focusStatus").textContent="Paused";return;}
+ btn.textContent="Pause";document.getElementById("focusStatus").textContent="Stay focused — you are doing well!";
+ focusTicker=setInterval(()=>{focusRemaining=Math.max(0,focusRemaining-1);renderFocusClock();if(!focusRemaining){clearInterval(focusTicker);focusTicker=null;btn.textContent="Start";document.getElementById("focusStatus").textContent="Session complete. Take a short break!";}},1000);
+});
+document.getElementById("focusReset")?.addEventListener("click",resetFocus);
+function startFreeQuiz(){
+ const subject=document.getElementById("freeQuizSubject").value;freeQuizQuestions=(bank[subject]||[]).slice();const area=document.getElementById("freeQuizArea");area.replaceChildren();
+ if(!freeQuizQuestions.length){area.textContent="No sample questions are available for this learning area yet.";return;}
+ freeQuizQuestions.forEach((q,i)=>{
+  const card=document.createElement("div");card.className="question";const title=document.createElement("h4");title.textContent=(i+1)+". "+q[0];card.append(title);
+  q[1].forEach((option,j)=>{const label=document.createElement("label");label.className="option";const radio=document.createElement("input");radio.type="radio";radio.name="freeq"+i;radio.value=String(j);const text=document.createElement("span");text.textContent=String.fromCharCode(65+j)+". "+option;label.append(radio,text);card.append(label)});
+  const feedback=document.createElement("div");feedback.className="feedback";feedback.id="freeFeedback"+i;card.append(feedback);area.append(card);
+ });
+ const submit=document.createElement("button");submit.className="btn";submit.type="button";submit.textContent="Check my answers";submit.addEventListener("click",()=>{
+  let score=0;freeQuizQuestions.forEach((q,i)=>{const selected=document.querySelector('input[name="freeq'+i+'"]:checked'),correct=!!selected&&Number(selected.value)===q[2];if(correct)score++;const feedback=document.getElementById("freeFeedback"+i);feedback.className="feedback "+(correct?"good":"bad");feedback.textContent=(correct?"Correct. ":"Review this one. ")+q[3]});
+  const result=document.createElement("div");result.className="notice";result.textContent="Your score: "+score+"/"+freeQuizQuestions.length+" ("+Math.round(score/freeQuizQuestions.length*100)+"%). Review the explanations and try again.";area.append(result);
+ });area.append(submit);
+}
+document.getElementById("startFreeQuiz")?.addEventListener("click",startFreeQuiz);
+renderStudyTasks();renderFlashcard();loadStudyNote();renderFocusClock();
+if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
 function openSubmit(title){document.getElementById('submitTitle').textContent=title;document.getElementById('submitModal').classList.add('show')}
 function openMark(){document.getElementById('markModal').classList.add('show')}
 function closeModal(id){document.getElementById(id).classList.remove('show')}
@@ -416,6 +589,11 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   }
   $("tuitionLoginTab").addEventListener("click", () => setAuthTab("login"));
   $("tuitionSignupTab").addEventListener("click", () => setAuthTab("signup"));
+  function openTuitionAuth(which) { showPage("enrolment"); setAuthTab(which); }
+  $("portalSignIn").addEventListener("click", () => openTuitionAuth("login"));
+  $("portalRegister").addEventListener("click", () => openTuitionAuth("signup"));
+  $("aiTutorSignIn").addEventListener("click", () => openTuitionAuth("login"));
+  $("aiTutorRegister").addEventListener("click", () => openTuitionAuth("signup"));
 
   async function loadProfile(user) {
     const meta = user.user_metadata || {};
@@ -772,6 +950,84 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     if(error){msg.textContent="Save failed: "+error.message;return;}
     msg.textContent="Assessment saved.";e.target.reset();await loadTeacherAssessments();
   });
+  function syncAiTutorGrade() {
+    const gradeSelect = $("aiTutorGrade");
+    if (!gradeSelect) return;
+    const grade = currentProfile?.grade;
+    if (["Grade 7","Grade 8","Grade 9"].includes(grade)) {
+      gradeSelect.value = grade;
+      gradeSelect.disabled = currentProfile?.role === "learner";
+    } else {
+      gradeSelect.disabled = false;
+    }
+  }
+
+  function addAiTutorMessage(role, message) {
+    const area = $("aiTutorMessages");
+    if (!area) return;
+    const item = document.createElement("div");
+    item.className = "ai-message " + role;
+    const label = document.createElement("span");
+    label.className = "ai-message-label";
+    label.textContent = role === "user" ? "YOU" : "JSLH AI TUTOR";
+    const bubble = document.createElement("div");
+    bubble.className = "ai-message-bubble";
+    bubble.textContent = message;
+    item.append(label, bubble);
+    area.append(item);
+    area.scrollTop = area.scrollHeight;
+    return item;
+  }
+
+  document.querySelectorAll("[data-ai-prompt]").forEach(button => {
+    button.addEventListener("click", () => {
+      const input = $("aiTutorQuestion");
+      if (input) { input.value = button.dataset.aiPrompt || ""; input.focus(); }
+    });
+  });
+
+  $("aiTutorForm")?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const question = $("aiTutorQuestion").value.trim();
+    const grade = $("aiTutorGrade").value;
+    const subject = $("aiTutorSubject").value;
+    const status = $("aiTutorStatus");
+    const send = $("aiTutorSend");
+    if (!question) return;
+    if (!currentUser) { status.textContent = "Please sign in to use your AI Tutor."; return; }
+    if (currentProfile?.role === "learner" && currentProfile?.grade !== grade) {
+      status.textContent = "Your selected grade does not match your learner profile. Contact the tuition administrator.";
+      return;
+    }
+    const { data: sessionData } = await client.auth.getSession();
+    const token = sessionData?.session?.access_token;
+    if (!token) { status.textContent = "Your session has expired. Please sign in again."; return; }
+    addAiTutorMessage("user", question);
+    $("aiTutorQuestion").value = "";
+    send.disabled = true;
+    $("aiTutorQuestion").disabled = true;
+    status.textContent = "Your AI Tutor is preparing an explanation…";
+    const pending = addAiTutorMessage("assistant", "Thinking through your question…");
+    try {
+      const response = await fetch("/.netlify/functions/tuition-ai-tutor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+        body: JSON.stringify({ question, grade, subject })
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "The AI Tutor could not answer just now.");
+      if (pending) pending.querySelector(".ai-message-bubble").textContent = result.answer;
+      status.textContent = "Explanation ready. Ask a follow-up or try a practice question.";
+    } catch (error) {
+      if (pending) pending.querySelector(".ai-message-bubble").textContent = error.message || "Something went wrong. Please try again.";
+      status.textContent = /usage or billing limit/i.test(error.message || "") ? "AI Tutor is temporarily unavailable. Continue learning with the free Study tools." : "Your question was not completed. Try the free Study tools while we check the AI service.";
+    } finally {
+      send.disabled = false;
+      $("aiTutorQuestion").disabled = false;
+      $("aiTutorQuestion").focus();
+    }
+  });
+
   async function handleSession(session) {
     currentUser = session?.user || null;
     if (!currentUser) {
@@ -780,11 +1036,18 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       $("portalRoleLabel").textContent = "Not signed in";
       $("portalAvatar").textContent = "J";
       $("portalSignOut").hidden = true;
+      $("portalSignIn").hidden = false;
+      $("portalRegister").hidden = false;
+      $("aiTutorGuestActions").hidden = false;
       setRoleNavigation("learner");
       return;
     }
     const profile = await loadProfile(currentUser);
     fillProfile(currentUser, profile);
+    $("portalSignIn").hidden = true;
+    $("portalRegister").hidden = true;
+    $("aiTutorGuestActions").hidden = true;
+    syncAiTutorGrade();
     await loadAssignments();
     if (document.getElementById("classroom")?.classList.contains("active")) await loadClassSessions();
     const role = profile.role || "learner";
