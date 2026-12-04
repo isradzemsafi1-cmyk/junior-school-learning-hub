@@ -1,0 +1,11 @@
+{
+  "name": "JSLH AI Virtual Academy",
+  "short_name": "JSLH Academy",
+  "description": "Free CBC learning and revision tools for Grades 7 to 9.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#102b55",
+  "orientation": "portrait"
+}
