@@ -1,4 +1,4 @@
-/* One-time KSEF content migration. Keep disabled until KSEF_MIGRATION_SECRET is configured. */
+/* One-time KSEF content migration. Requires a verified site-admin Supabase account. */
 const PROJECT="isradzemsafi1-cmyk/junior-school-learning-hub";
 const SOURCE_COMMIT="0ba0a8ad81e73af1c819a617d9cc29d99158ce87";
 const BUCKET="ksef-premium";
@@ -109,9 +109,16 @@ const ASSETS=[
 const reply=(status,body)=>new Response(JSON.stringify(body),{status,headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
 export default async(request)=>{
  if(request.method!=="POST")return reply(405,{success:false,message:"POST only."});
- const expected=Netlify.env.get("KSEF_MIGRATION_SECRET");
- const supplied=(request.headers.get("authorization")||"").replace(/^Bearer\\s+/i,"");
- if(!expected||!supplied||supplied!==expected)return reply(401,{success:false,message:"Migration authorization failed."});
+ const token=(request.headers.get("authorization")||"").replace(/^Bearer\\s+/i,"");
+ if(!token)return reply(401,{success:false,message:"Sign in as a site administrator."});
+ const url=Netlify.env.get("SUPABASE_URL"),key=Netlify.env.get("SUPABASE_SERVICE_ROLE_KEY");
+ const publishable=Netlify.env.get("SUPABASE_PUBLISHABLE_KEY")||"sb_publishable_uaOcRVaIwnvRl_wZhMhJ-Q_DhrqZyS_";
+ if(!url||!key)return reply(500,{success:false,message:"Supabase server configuration is missing."});
+ const auth=await fetch(url+"/auth/v1/user",{headers:{apikey:publishable,Authorization:"Bearer "+token}});
+ if(!auth.ok)return reply(401,{success:false,message:"Your session expired. Sign in again."});
+ const user=await auth.json();
+ const admins=(Netlify.env.get("JSLH_ADMIN_USER_IDS")||"").split(",").map(x=>x.trim()).filter(Boolean);
+ if(!user?.id||!admins.includes(user.id))return reply(403,{success:false,message:"Only an authorized site administrator can migrate KSEF content."});
  const url=Netlify.env.get("SUPABASE_URL"),key=Netlify.env.get("SUPABASE_SERVICE_ROLE_KEY");
  if(!url||!key)return reply(500,{success:false,message:"Supabase server configuration is missing."});
  const headers={apikey:key,Authorization:"Bearer "+key};
@@ -122,15 +129,19 @@ export default async(request)=>{
   if(!check.ok)throw new Error("Could not verify private bucket.");
   const bucket=await check.json();if(bucket.public!==false)throw new Error("Existing ksef-premium bucket is public. Migration stopped.");
   const results=[];let failed=0;
-  for(const path of ASSETS){
-   try{
-    const source=await fetch("https://raw.githubusercontent.com/"+PROJECT+"/"+SOURCE_COMMIT+"/ksef-project-centre/"+path);
-    if(!source.ok)throw new Error("GitHub source returned "+source.status);
-    const mime=path.endsWith(".svg")?"image/svg+xml":path.endsWith(".html")?"text/html; charset=utf-8":"text/markdown; charset=utf-8";
-    const upload=await fetch(url+"/storage/v1/object/"+BUCKET+"/"+path,{method:"POST",headers:{...headers,"Content-Type":mime,"x-upsert":"true","Cache-Control":"private, no-store"},body:await source.arrayBuffer()});
-    if(!upload.ok)throw new Error("Storage upload returned "+upload.status+": "+(await upload.text()).slice(0,200));
-    results.push(path);
-   }catch(e){failed++;results.push({path,error:e.message});}
+  for(let i=0;i<ASSETS.length;i+=8){
+   const batch=ASSETS.slice(i,i+8);
+   const settled=await Promise.all(batch.map(async path=>{
+    try{
+     const source=await fetch("https://raw.githubusercontent.com/"+PROJECT+"/"+SOURCE_COMMIT+"/ksef-project-centre/"+path);
+     if(!source.ok)throw new Error("GitHub source returned "+source.status);
+     const mime=path.endsWith(".svg")?"image/svg+xml":path.endsWith(".html")?"text/html; charset=utf-8":"text/markdown; charset=utf-8";
+     const upload=await fetch(url+"/storage/v1/object/"+BUCKET+"/"+path,{method:"POST",headers:{...headers,"Content-Type":mime,"x-upsert":"true","Cache-Control":"private, no-store"},body:await source.arrayBuffer()});
+     if(!upload.ok)throw new Error("Storage upload returned "+upload.status+": "+(await upload.text()).slice(0,200));
+     return path;
+    }catch(e){return {path,error:e.message};}
+   }));
+   for(const item of settled){results.push(item);if(typeof item!=="string")failed++;}
   }
   return reply(failed?207:200,{success:failed===0,bucket:BUCKET,private:true,uploaded:results.filter(x=>typeof x==="string").length,failed,results});
  }catch(e){console.error("KSEF migration failed:",e.message);return reply(500,{success:false,message:e.message});}
