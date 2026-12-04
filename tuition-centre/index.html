@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Junior School Learning Hub | AI Virtual Academy</title>
+<meta name="theme-color" content="#102b55"><link rel="manifest" href="./manifest.webmanifest">
 <style>
 :root{--navy:#102b55;--blue:#1769d2;--cyan:#1599b7;--ink:#1b2940;--muted:#718096;--line:#e5ebf3;--bg:#f4f7fb;--white:#fff;--green:#13865b;--amber:#b7791f;--red:#c24141;--shadow:0 10px 30px #18375b0d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}
@@ -42,6 +43,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 .ai-compose{border-top:1px solid var(--line);padding-top:13px}.ai-compose .controls select{flex:1;min-width:0}.ai-compose-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .ai-prompt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:12px;margin:9px 0;color:var(--ink);font-size:11px}.ai-prompt:hover{border-color:#9bbce7;background:#f5f9ff}
 @media(max-width:720px){.ai-compose-footer{align-items:stretch}.ai-compose-footer .btn{width:100%}.ai-chat{min-height:190px}}
+.study-task{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #edf1f6;font-size:11px}.study-task label{flex:1;line-height:1.4}.study-task.done label{text-decoration:line-through;color:var(--muted)}.study-task small{display:block;color:var(--muted);margin-top:3px}.flashcard-face{min-height:105px;display:grid;place-items:center;text-align:center;padding:18px;background:#f4f8ff;border:1px solid #dce9fa;border-radius:10px;font-size:15px;font-weight:700;color:var(--navy);white-space:pre-wrap}.study-task button{border:0;background:#fff;color:var(--red);font-size:17px}.offline-pill{font-size:10px;color:var(--green);font-weight:800}
 </style></head>
 <body>
 <div class="layout">
@@ -53,6 +55,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
   <button data-page="classroom"><span class="sym">▣</span> Virtual classrooms</button>
   <button data-page="aiTutor"><span class="sym">✦</span> AI Tutor</button>
   <button data-page="resources"><span class="sym">▤</span> Learning areas</button>
+  <button data-page="studyTools"><span class="sym">🧰</span> Free study tools</button>
   <button data-page="assessments"><span class="sym">✎</span> Practice assessment</button>
  </nav></div>
  <div><div class="navlabel">COMMUNITY & SUPPORT</div><nav class="nav">
@@ -186,6 +189,48 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
   <section class="page" id="resources">
    <div class="welcome"><div><div class="eyebrow">CBC LEARNING LIBRARY</div><h1>Learning Areas</h1><p>Explore learning materials and practice activities for your grade.</p></div></div>
    <div class="grid quick" id="resourceTiles"></div>
+  </section>
+
+  <section class="page" id="studyTools">
+   <div class="welcome"><div><div class="eyebrow">FREE LEARNING TOOLKIT</div><h1>Study tools</h1><p>Practise, organise your learning and revise even when the AI Tutor is unavailable.</p></div><span class="pill">No AI credits required</span></div>
+   <div class="notice"><b>Works on this device.</b> Your notes, flashcards and study tasks are saved in this browser, not to your online learner account. Use the same browser and device to find them again.</div>
+   <div class="grid two">
+    <div class="panel">
+     <div class="panelhead"><div><div class="eyebrow">QUICK PRACTICE</div><h3>Free revision quiz</h3></div><span class="tag green">Browser-based</span></div>
+     <div class="controls"><select id="freeQuizSubject" aria-label="Quiz learning area"><option>Mathematics</option><option>English</option><option>Kiswahili</option><option>Integrated Science</option><option>Social Studies</option><option>CRE</option><option>Agriculture</option><option>Pre-Technical Studies</option><option>Creative Arts and Sports</option></select><button class="btn" id="startFreeQuiz" type="button">Start quiz</button></div>
+     <div id="freeQuizArea"><div class="empty">Choose a learning area and start a short practice quiz. Answers and explanations appear after submission.</div></div>
+    </div>
+    <div class="panel">
+     <div class="panelhead"><div><div class="eyebrow">ACTIVE REVISION</div><h3>Focus timer</h3></div><span class="tag">Study session</span></div>
+     <div style="text-align:center;padding:15px 0"><div id="focusClock" style="font-size:48px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums">25:00</div><p id="focusStatus" class="muted">25-minute study session</p><div class="controls" style="justify-content:center"><select id="focusDuration" aria-label="Focus duration"><option value="25">25 minutes</option><option value="15">15 minutes</option><option value="10">10 minutes</option><option value="5">5 minutes</option></select><button class="btn" id="focusStart" type="button">Start</button><button class="btn ghost" id="focusReset" type="button">Reset</button></div></div>
+     <p class="muted">Study without distractions, then take a short break. Keep your device volume comfortable.</p>
+    </div>
+   </div>
+   <div class="grid two">
+    <div class="panel">
+     <div class="panelhead"><div><div class="eyebrow">REMEMBER MORE</div><h3>My flashcards</h3></div></div>
+     <div class="field"><label for="flashSubject">Learning area</label><select id="flashSubject"><option>Mathematics</option><option>English</option><option>Kiswahili</option><option>Integrated Science</option><option>Social Studies</option><option>CRE</option><option>Agriculture</option><option>Pre-Technical Studies</option><option>Creative Arts and Sports</option></select></div>
+     <div class="field"><label for="flashFront">Question / term</label><input id="flashFront" maxlength="180" placeholder="e.g. What is a fraction?"></div>
+     <div class="field"><label for="flashBack">Answer / meaning</label><textarea id="flashBack" rows="2" maxlength="500" placeholder="Write a short explanation..."></textarea></div>
+     <button class="btn" id="saveFlashcard" type="button">Save flashcard</button>
+     <div id="flashcardViewer" class="question" style="margin-top:14px"><p class="muted">Your saved flashcards will appear here.</p></div>
+     <div class="controls"><button class="btn secondary small" id="flipFlashcard" type="button">Show answer</button><button class="btn ghost small" id="nextFlashcard" type="button">Next card</button><button class="btn ghost small" id="deleteFlashcard" type="button">Delete card</button></div>
+     <p id="flashcardCount" class="muted" role="status"></p>
+    </div>
+    <div class="panel">
+     <div class="panelhead"><div><div class="eyebrow">YOUR OWN REVISION</div><h3>Personal study notes</h3></div><span class="tag green">Auto-saved</span></div>
+     <div class="field"><label for="studyNoteSubject">Learning area</label><select id="studyNoteSubject"><option>Mathematics</option><option>English</option><option>Kiswahili</option><option>Integrated Science</option><option>Social Studies</option><option>CRE</option><option>Agriculture</option><option>Pre-Technical Studies</option><option>Creative Arts and Sports</option></select></div>
+     <div class="field"><label for="studyNotes">Write your notes</label><textarea id="studyNotes" rows="8" maxlength="12000" placeholder="Write definitions, worked examples, key points and questions to ask your teacher..."></textarea></div>
+     <div class="controls"><button class="btn secondary" id="downloadNotes" type="button">Download notes</button><button class="btn ghost" id="readNotes" type="button">🔊 Read aloud</button><button class="btn ghost" id="stopReading" type="button">Stop</button></div>
+     <p id="notesStatus" class="muted" role="status">Notes are saved automatically on this device.</p>
+    </div>
+   </div>
+   <div class="panel">
+    <div class="panelhead"><div><div class="eyebrow">PLAN YOUR WEEK</div><h3>Personal study planner</h3></div><span class="tag">Saved on this device</span></div>
+    <form id="studyPlanForm" class="controls"><input id="studyTask" required maxlength="140" placeholder="What will you study?"><select id="studyTaskSubject" aria-label="Task learning area"><option>Mathematics</option><option>English</option><option>Kiswahili</option><option>Integrated Science</option><option>Social Studies</option><option>CRE</option><option>Agriculture</option><option>Pre-Technical Studies</option><option>Creative Arts and Sports</option></select><input id="studyTaskDate" type="date" aria-label="Study date"><button class="btn" type="submit">Add task</button></form>
+    <div id="studyPlanList"><div class="empty">Add a study task to begin planning your week.</div></div>
+   </div>
+   <div class="notice"><b>Read-aloud support:</b> uses voices available on your phone or computer. Voice availability and language quality depend on the device and browser. <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API" target="_blank" rel="noopener">Learn about browser speech support</a>.</div>
   </section>
 
   <section class="page" id="profile">
@@ -432,6 +477,84 @@ function markQuiz(){
   notice.appendChild(explanation);
   scoreArea.replaceChildren(notice);
 }
+
+// Free study tools: all personal data stays in this browser and no paid API is used.
+const studyStoreKey = "jslh_virtual_academy_study_v1";
+function readStudyStore(){try{return JSON.parse(localStorage.getItem(studyStoreKey)||'{"tasks":[],"cards":[],"notes":{}}')}catch{return {tasks:[],cards:[],notes:{}}}}
+function writeStudyStore(data){try{localStorage.setItem(studyStoreKey,JSON.stringify(data));return true}catch{return false}}
+let studyData=readStudyStore(), activeFlashcard=0, flashShowingAnswer=false, freeQuizQuestions=[], focusRemaining=1500, focusTicker=null;
+function renderStudyTasks(){
+ const host=document.getElementById("studyPlanList");if(!host)return;host.replaceChildren();
+ if(!studyData.tasks.length){host.innerHTML='<div class="empty">No study tasks yet. Add one above.</div>';return;}
+ [...studyData.tasks].sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")).forEach(task=>{
+  const row=document.createElement("div");row.className="study-task"+(task.done?" done":"");
+  const check=document.createElement("input");check.type="checkbox";check.checked=!!task.done;check.setAttribute("aria-label","Mark task complete");
+  check.addEventListener("change",()=>{const item=studyData.tasks.find(x=>x.id===task.id);if(item)item.done=check.checked;writeStudyStore(studyData);renderStudyTasks()});
+  const label=document.createElement("label");label.textContent=task.title;const meta=document.createElement("small");meta.textContent=task.subject+(task.date?" · "+task.date:"");label.append(meta);
+  const del=document.createElement("button");del.type="button";del.textContent="×";del.setAttribute("aria-label","Delete task");del.addEventListener("click",()=>{studyData.tasks=studyData.tasks.filter(x=>x.id!==task.id);writeStudyStore(studyData);renderStudyTasks()});
+  row.append(check,label,del);host.append(row);
+ });
+}
+document.getElementById("studyPlanForm")?.addEventListener("submit",event=>{
+ event.preventDefault();const title=document.getElementById("studyTask").value.trim();if(!title)return;
+ studyData.tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,subject:document.getElementById("studyTaskSubject").value,date:document.getElementById("studyTaskDate").value,done:false});
+ writeStudyStore(studyData);event.target.reset();renderStudyTasks();
+});
+function renderFlashcard(){
+ const host=document.getElementById("flashcardViewer");if(!host)return;host.replaceChildren();
+ const subject=document.getElementById("flashSubject").value;const cards=studyData.cards.filter(c=>c.subject===subject);
+ if(!cards.length){host.innerHTML='<p class="muted">No cards for this learning area yet. Create one above.</p>';document.getElementById("flashcardCount").textContent="0 cards";return;}
+ activeFlashcard=Math.min(activeFlashcard,cards.length-1);const card=cards[activeFlashcard];
+ const face=document.createElement("div");face.className="flashcard-face";face.textContent=flashShowingAnswer?card.back:card.front;host.append(face);
+ document.getElementById("flipFlashcard").textContent=flashShowingAnswer?"Show question":"Show answer";
+ document.getElementById("flashcardCount").textContent="Card "+(activeFlashcard+1)+" of "+cards.length+" · "+subject;
+}
+document.getElementById("saveFlashcard")?.addEventListener("click",()=>{
+ const front=document.getElementById("flashFront").value.trim(),back=document.getElementById("flashBack").value.trim();if(!front||!back){alert("Enter both a question and an answer.");return;}
+ studyData.cards.push({id:Date.now().toString(36),subject:document.getElementById("flashSubject").value,front,back});writeStudyStore(studyData);document.getElementById("flashFront").value="";document.getElementById("flashBack").value="";activeFlashcard=studyData.cards.filter(c=>c.subject===document.getElementById("flashSubject").value).length-1;flashShowingAnswer=false;renderFlashcard();
+});
+document.getElementById("flashSubject")?.addEventListener("change",()=>{activeFlashcard=0;flashShowingAnswer=false;renderFlashcard()});
+document.getElementById("flipFlashcard")?.addEventListener("click",()=>{flashShowingAnswer=!flashShowingAnswer;renderFlashcard()});
+document.getElementById("nextFlashcard")?.addEventListener("click",()=>{const n=studyData.cards.filter(c=>c.subject===document.getElementById("flashSubject").value).length;if(n){activeFlashcard=(activeFlashcard+1)%n;flashShowingAnswer=false;renderFlashcard()}});
+document.getElementById("deleteFlashcard")?.addEventListener("click",()=>{const subject=document.getElementById("flashSubject").value,cards=studyData.cards.filter(c=>c.subject===subject);if(!cards.length)return;const id=cards[activeFlashcard]?.id;studyData.cards=studyData.cards.filter(c=>c.id!==id);activeFlashcard=0;writeStudyStore(studyData);renderFlashcard()});
+function loadStudyNote(){const subject=document.getElementById("studyNoteSubject").value;document.getElementById("studyNotes").value=studyData.notes[subject]||""}
+document.getElementById("studyNoteSubject")?.addEventListener("change",loadStudyNote);
+document.getElementById("studyNotes")?.addEventListener("input",()=>{studyData.notes[document.getElementById("studyNoteSubject").value]=document.getElementById("studyNotes").value;const ok=writeStudyStore(studyData);document.getElementById("notesStatus").textContent=ok?"Saved on this device.":"Could not save: browser storage may be full."});
+document.getElementById("downloadNotes")?.addEventListener("click",()=>{
+ const subject=document.getElementById("studyNoteSubject").value,content=document.getElementById("studyNotes").value;if(!content.trim()){alert("Write some notes first.");return;}
+ const blob=new Blob(["JSLH AI Virtual Academy · "+subject+"\n\n"+content],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="JSLH-"+subject.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-notes.txt";a.click();URL.revokeObjectURL(url);
+});
+document.getElementById("readNotes")?.addEventListener("click",()=>{
+ const content=document.getElementById("studyNotes").value.trim();if(!content){alert("Write or select notes to read aloud.");return;}
+ if(!("speechSynthesis" in window)){alert("Read-aloud is not supported by this browser.");return;}
+ window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(content);const lang={"Kiswahili":"sw-KE","English":"en-KE"}[document.getElementById("studyNoteSubject").value]||"en-KE";utterance.lang=lang;window.speechSynthesis.speak(utterance);
+});
+document.getElementById("stopReading")?.addEventListener("click",()=>{if("speechSynthesis" in window)window.speechSynthesis.cancel()});
+function renderFocusClock(){const m=Math.floor(focusRemaining/60),s=focusRemaining%60;document.getElementById("focusClock").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function resetFocus(){clearInterval(focusTicker);focusTicker=null;focusRemaining=Number(document.getElementById("focusDuration").value)*60;renderFocusClock();document.getElementById("focusStart").textContent="Start";document.getElementById("focusStatus").textContent=focusRemaining/60+"-minute study session"}
+document.getElementById("focusDuration")?.addEventListener("change",resetFocus);
+document.getElementById("focusStart")?.addEventListener("click",()=>{
+ const btn=document.getElementById("focusStart");if(focusTicker){clearInterval(focusTicker);focusTicker=null;btn.textContent="Resume";document.getElementById("focusStatus").textContent="Paused";return;}
+ btn.textContent="Pause";document.getElementById("focusStatus").textContent="Stay focused — you are doing well!";
+ focusTicker=setInterval(()=>{focusRemaining=Math.max(0,focusRemaining-1);renderFocusClock();if(!focusRemaining){clearInterval(focusTicker);focusTicker=null;btn.textContent="Start";document.getElementById("focusStatus").textContent="Session complete. Take a short break!";}},1000);
+});
+document.getElementById("focusReset")?.addEventListener("click",resetFocus);
+function startFreeQuiz(){
+ const subject=document.getElementById("freeQuizSubject").value;freeQuizQuestions=(bank[subject]||[]).slice();const area=document.getElementById("freeQuizArea");area.replaceChildren();
+ if(!freeQuizQuestions.length){area.textContent="No sample questions are available for this learning area yet.";return;}
+ freeQuizQuestions.forEach((q,i)=>{
+  const card=document.createElement("div");card.className="question";const title=document.createElement("h4");title.textContent=(i+1)+". "+q[0];card.append(title);
+  q[1].forEach((option,j)=>{const label=document.createElement("label");label.className="option";const radio=document.createElement("input");radio.type="radio";radio.name="freeq"+i;radio.value=String(j);const text=document.createElement("span");text.textContent=String.fromCharCode(65+j)+". "+option;label.append(radio,text);card.append(label)});
+  const feedback=document.createElement("div");feedback.className="feedback";feedback.id="freeFeedback"+i;card.append(feedback);area.append(card);
+ });
+ const submit=document.createElement("button");submit.className="btn";submit.type="button";submit.textContent="Check my answers";submit.addEventListener("click",()=>{
+  let score=0;freeQuizQuestions.forEach((q,i)=>{const selected=document.querySelector('input[name="freeq'+i+'"]:checked'),correct=!!selected&&Number(selected.value)===q[2];if(correct)score++;const feedback=document.getElementById("freeFeedback"+i);feedback.className="feedback "+(correct?"good":"bad");feedback.textContent=(correct?"Correct. ":"Review this one. ")+q[3]});
+  const result=document.createElement("div");result.className="notice";result.textContent="Your score: "+score+"/"+freeQuizQuestions.length+" ("+Math.round(score/freeQuizQuestions.length*100)+"%). Review the explanations and try again.";area.append(result);
+ });area.append(submit);
+}
+document.getElementById("startFreeQuiz")?.addEventListener("click",startFreeQuiz);
+renderStudyTasks();renderFlashcard();loadStudyNote();renderFocusClock();
+if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
 function openSubmit(title){document.getElementById('submitTitle').textContent=title;document.getElementById('submitModal').classList.add('show')}
 function openMark(){document.getElementById('markModal').classList.add('show')}
 function closeModal(id){document.getElementById(id).classList.remove('show')}
