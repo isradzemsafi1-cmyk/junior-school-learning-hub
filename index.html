@@ -563,6 +563,18 @@ body.homepage-clean #learner-account.account-modal.is-open #source-topical-quiz-
   #career-resources{padding-left:12px;padding-right:12px}
   #career-resources .workspace-accordion>summary{padding:12px}
 }
+
+/* Homepage navigation and content hierarchy refresh */
+header{padding:10px clamp(16px,3.2vw,48px);gap:18px}.logo{font-size:18px;flex-shrink:0}nav{align-items:center;gap:5px}
+nav>a,nav .nav-group>summary{color:#e9eeff;text-decoration:none;font-size:13px;font-weight:800;padding:9px 11px;white-space:nowrap;border-radius:999px;cursor:pointer;list-style:none;transition:background .2s,color .2s}
+nav>a:hover,nav .nav-group>summary:hover,nav .nav-group[open]>summary{background:#ffffff1c;color:#fff}nav .nav-group{position:relative}nav .nav-group>summary::-webkit-details-marker{display:none}nav .nav-group>summary span{font-size:10px;margin-left:3px;color:#ffd977}
+nav .nav-menu{position:absolute;top:calc(100% + 9px);left:0;min-width:225px;display:grid;gap:3px;padding:9px;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 18px 40px #06164230;z-index:80}
+nav .nav-menu a{display:block;color:var(--navy);padding:10px 12px;border-radius:9px;font-size:13px;white-space:normal}nav .nav-menu a:hover{background:#eef2ff;color:var(--royal)}nav>a.nav-cta{background:linear-gradient(90deg,var(--gold),var(--orange));color:var(--navy);padding:9px 16px}
+#centres .heading{margin-bottom:28px}#centres .access-centre{height:100%;padding:24px;gap:11px}#centres .access-centre h3{margin:0}#centres .access-centre p{line-height:1.65}#games-centre{padding-bottom:18px}#mathquest-feature,#edugames-feature{padding-top:22px!important;padding-bottom:22px!important}#founder{scroll-margin-top:90px}
+@media(max-width:1100px){header{padding:10px 18px}nav{gap:2px}nav>a,nav .nav-group>summary{font-size:12px;padding:8px 7px}}
+@media(max-width:850px){header{flex-wrap:wrap}.nav-toggle{display:block;margin-left:auto}nav#site-nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;justify-content:flex-start;background:var(--navy);padding:12px 18px 18px;gap:4px;border-bottom:1px solid #ffffff22;max-height:calc(100vh - 70px);overflow:auto}nav#site-nav.open{display:flex}nav#site-nav>a,nav#site-nav .nav-group>summary{display:block;width:100%;padding:11px 13px;font-size:14px;border-radius:10px}nav#site-nav .nav-group{width:100%}nav#site-nav .nav-menu{position:static;min-width:0;margin:4px 0 8px 10px;padding:6px;background:#ffffff12;border:1px solid #ffffff20;box-shadow:none;border-radius:12px}nav#site-nav .nav-menu a{color:#fff;padding:10px 12px}nav#site-nav .nav-menu a:hover{background:#ffffff20;color:#fff}nav#site-nav>a.nav-cta{text-align:center;margin-top:5px}}
+@media(max-width:520px){.hero{padding-top:42px}.hero-ctas .btn{width:100%;justify-content:center}.ribbon-inner{grid-template-columns:1fr}.motto{padding:14px}.founder{gap:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style id="login-first-portal">
 #entry-portal{position:fixed;inset:0;z-index:999;overflow:auto;background:radial-gradient(circle at 0 0,#7b3fe4 0,transparent 24%),radial-gradient(circle at 100% 100%,#13c2c2 0,transparent 23%),linear-gradient(135deg,#071544,#102b91 55%,#20106c);padding:18px 3.5vw 24px;color:#fff}
@@ -652,19 +664,21 @@ body.homepage-clean #learner-account.account-modal.is-open #source-topical-quiz-
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">☰ Menu</button>
 
 <nav id="site-nav" aria-label="Main navigation">
-  <a class="nav-cta" href="/access/?next=/" aria-label="Sign in to access the centres">Sign In</a>
   <a href="#home">Home</a>
-  <a href="#learner-centre">Learner Centre</a>
-  <a href="#games-centre">🎮 Learning Games</a>
-  <a href="#teacher-centre">Teacher Centre</a>
-  <a href="/teacher-centre/">Free Teacher Downloads</a>
-  <a href="#school-centre">Digital School Centre</a>
-  <a href="#career-centre">Career &amp; Excellence</a>
-  <a href="#tuition-centre">Online Tuition</a>
-  <a href="/futuretech-academy/">🚀 FutureTech Academy</a>
-  <a href="/ksef-project-centre/">🏆 KSEF Projects</a>
-  <a href="#register">Parents &amp; Support</a>
-  <a href="#follow-community">Community</a>
+  <details class="nav-group"><summary>Learners <span aria-hidden="true">▾</span></summary><div class="nav-menu">
+    <a href="#learner-centre">📚 Learner Centre</a><a href="#games-centre">🎮 Learning Games</a><a href="#grades">Grade Libraries</a><a href="#learning">Learning Notes</a><a href="#revision">Revision &amp; Assessments</a><a href="#quiz">Quizzes &amp; Quiz League</a>
+  </div></details>
+  <details class="nav-group"><summary>Teachers <span aria-hidden="true">▾</span></summary><div class="nav-menu">
+    <a href="#teacher-centre">Teacher Centre</a><a href="/teacher-centre/">Free Teacher Downloads</a><a href="/grade7-teacher-resources/">Grade 7 PDFs</a><a href="/grade8-teacher-resources/">Grade 8 PDFs</a><a href="/grade9-teacher-resources/">Grade 9 PDFs</a><a href="/teacher-document-studio/">AI Teacher Document Studio</a>
+  </div></details>
+  <details class="nav-group"><summary>Schools <span aria-hidden="true">▾</span></summary><div class="nav-menu">
+    <a href="#school-centre">🏫 Digital School Centre</a><a href="/digital-school-centre/">Centre Overview</a>
+  </div></details>
+  <details class="nav-group"><summary>Development <span aria-hidden="true">▾</span></summary><div class="nav-menu">
+    <a href="#career-centre">🎯 Career &amp; Excellence</a><a href="/futuretech-academy/">🚀 FutureTech Academy</a><a href="/ksef-project-centre/">🏆 KSEF Projects</a>
+  </div></details>
+  <a href="#tuition-centre">🎓 Tuition</a><a href="#register">Parents &amp; Support</a><a href="#follow-community">Community</a>
+  <a class="nav-cta" href="/access/?next=/" aria-label="Sign in to access the centres">Sign In</a>
 </nav>
 </header>
 
@@ -735,41 +749,9 @@ body.homepage-clean #learner-account.account-modal.is-open #source-topical-quiz-
 </div>
 
 
-<section id="games-centre" class="alt" aria-label="Games and interactive learning">
- <div class="heading"><span class="eyebrow">Games &amp; interactive learning</span><h2>Learn Through Play</h2><p>Build skills, explore learning worlds, complete missions and celebrate progress through our two dedicated educational game experiences.</p></div>
-</section>
-
-<section id="mathquest-feature" class="alt" style="padding-top:42px;padding-bottom:42px">
- <div class="notice reveal" style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;text-align:left;padding:clamp(22px,4vw,38px)">
-  <div><span class="pill" style="background:#fff3d1;color:#765000">NEW · GRADES 1–12</span><h2 style="font-size:clamp(25px,4vw,38px);margin:10px 0">🎮 MATHQUEST+ — Make Mathematics Your Adventure!</h2><p>From first numbers to advanced mathematics, learners can choose their grade, take fun missions, unlock XP and stars, practise with hints and worked explanations, and challenge a friend in pass-and-play mode. Play online or continue practising offline after the game has loaded.</p><div class="kjsea-feature-meta"><span>📚 Grades 1–12</span><span>⭐ XP &amp; achievements</span><span>🧠 Hints &amp; explanations</span><span>📴 Offline practice</span></div></div>
-  <div style="min-width:220px;text-align:center"><a class="btn" href="/mathquest-plus/" style="font-size:17px;padding:15px 24px">Start Playing Now 🚀</a><p class="small" style="color:#eef1ff;margin-top:8px">Sign in to your Learning Hub account first.</p></div>
- </div>
-</section>
-
-
-<section id="edugames-feature" class="alt" style="padding:42px 16px">
- <div class="reveal" style="max-width:1240px;margin:0 auto;position:relative;overflow:hidden;border-radius:28px;min-height:330px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);align-items:center;gap:22px;padding:clamp(24px,5vw,54px);color:#fff;background:linear-gradient(90deg,#0b1749f5 0%,#132b76e8 53%,#132b7655 100%),url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1800&q=88') center/cover;box-shadow:0 22px 50px #10245f33">
-  <div style="position:relative;z-index:1">
-   <span style="display:inline-block;background:#ffd45b;color:#18245a;border-radius:30px;padding:6px 12px;font-size:11px;font-weight:950;letter-spacing:.1em">A NEW ADVENTURE · GRADES 1–12</span>
-   <h2 style="color:#fff;font-size:clamp(30px,5vw,52px);line-height:1.02;margin:15px 0">🌍 EDUGAMES <span style="color:#ffd45b">WORLD</span></h2>
-   <p style="color:#e6edff;max-width:620px;font-size:16px;line-height:1.7">Explore illustrated learning worlds, play subject missions, watch video lessons and earn XP, stars and badges. A complete adventure destination, separate from MATHQUEST+.</p>
-   <div style="display:flex;gap:9px;flex-wrap:wrap;margin:18px 0"><span style="background:#ffffff20;border:1px solid #ffffff45;padding:7px 11px;border-radius:30px;font-size:12px;font-weight:850">🗺️ 12 Learning Worlds</span><span style="background:#ffffff20;border:1px solid #ffffff45;padding:7px 11px;border-radius:30px;font-size:12px;font-weight:850">🎬 Video Theatre</span><span style="background:#ffffff20;border:1px solid #ffffff45;padding:7px 11px;border-radius:30px;font-size:12px;font-weight:850">🏆 XP & Rewards</span></div>
-  </div>
-  <div style="position:relative;z-index:1;display:flex;justify-content:center">
-   <div style="width:min(100%,360px);padding:17px;border:1px solid #ffffff55;border-radius:23px;background:#ffffff18;backdrop-filter:blur(8px);box-shadow:0 20px 50px #0005;text-align:center">
-    <div style="font-size:64px;line-height:1.3">🪐 🧪 🌍</div>
-    <div style="font-size:19px;font-weight:950;margin:6px 0">YOUR ADVENTURE STARTS HERE!</div>
-    <p style="color:#e6edff;font-size:13px;margin:0 0 14px">Learn. Play. Explore. Become a Champion.</p>
-    <a href="/edugames-world/" style="display:block;background:linear-gradient(90deg,#ffd45b,#ff9b43);color:#2b2451;padding:14px 18px;border-radius:13px;text-decoration:none;font-weight:950">ENTER EDUGAMES WORLD 🚀</a>
-    <small style="display:block;color:#e5eaff;margin-top:9px">Sign in to your Learning Hub account first.</small>
-   </div>
-  </div>
- </div>
-</section>
-
 <section id="centres" class="access-centres-section">
  <div class="heading reveal">
-  <span class="eyebrow">One hub · Six dedicated service centres</span>
+  <span class="eyebrow">One hub · Connected learning and service centres</span>
   <h2>Choose Your Centre</h2>
   <p>Choose the service area that matches your needs. Learners, teachers, schools and families can find their learning, teaching, management and development tools here.</p>
  </div>
@@ -839,8 +821,48 @@ body.homepage-clean #learner-account.account-modal.is-open #source-topical-quiz-
     <a class="btn outline" href="/futuretech-academy/#studio">Build a Website or App</a>
    </div>
   </article>
+   <article class="access-centre reveal" id="ksef-centre" style="border-top:5px solid var(--gold-d);background:linear-gradient(155deg,#fff 0%,#fff9e9 100%)">
+    <div class="access-centre-icon">🏆</div><span class="pill">PROJECT-BASED LEARNING</span>
+    <h3>KSEF Projects Centre</h3>
+    <p>Explore practical science and innovation project ideas, research guidance, project dossiers, labelled diagrams and printable worksheets to support learner creativity and competition preparation.</p>
+    <div class="access-actions"><a class="btn blue" href="/ksef-project-centre/">Explore KSEF Projects</a></div>
+   </article>
  </div>
 </section>
+
+<section id="games-centre" class="alt" aria-label="Games and interactive learning">
+ <div class="heading"><span class="eyebrow">Games &amp; interactive learning</span><h2>Learn Through Play</h2><p>Build skills, explore learning worlds, complete missions and celebrate progress through our two dedicated educational game experiences.</p></div>
+</section>
+
+<section id="mathquest-feature" class="alt" style="padding-top:42px;padding-bottom:42px">
+ <div class="notice reveal" style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;text-align:left;padding:clamp(22px,4vw,38px)">
+  <div><span class="pill" style="background:#fff3d1;color:#765000">NEW · GRADES 1–12</span><h2 style="font-size:clamp(25px,4vw,38px);margin:10px 0">🎮 MATHQUEST+ — Make Mathematics Your Adventure!</h2><p>From first numbers to advanced mathematics, learners can choose their grade, take fun missions, unlock XP and stars, practise with hints and worked explanations, and challenge a friend in pass-and-play mode. Play online or continue practising offline after the game has loaded.</p><div class="kjsea-feature-meta"><span>📚 Grades 1–12</span><span>⭐ XP &amp; achievements</span><span>🧠 Hints &amp; explanations</span><span>📴 Offline practice</span></div></div>
+  <div style="min-width:220px;text-align:center"><a class="btn" href="/mathquest-plus/" style="font-size:17px;padding:15px 24px">Start Playing Now 🚀</a><p class="small" style="color:#eef1ff;margin-top:8px">Sign in to your Learning Hub account first.</p></div>
+ </div>
+</section>
+
+
+<section id="edugames-feature" class="alt" style="padding:42px 16px">
+ <div class="reveal" style="max-width:1240px;margin:0 auto;position:relative;overflow:hidden;border-radius:28px;min-height:330px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);align-items:center;gap:22px;padding:clamp(24px,5vw,54px);color:#fff;background:linear-gradient(90deg,#0b1749f5 0%,#132b76e8 53%,#132b7655 100%),url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1800&q=88') center/cover;box-shadow:0 22px 50px #10245f33">
+  <div style="position:relative;z-index:1">
+   <span style="display:inline-block;background:#ffd45b;color:#18245a;border-radius:30px;padding:6px 12px;font-size:11px;font-weight:950;letter-spacing:.1em">A NEW ADVENTURE · GRADES 1–12</span>
+   <h2 style="color:#fff;font-size:clamp(30px,5vw,52px);line-height:1.02;margin:15px 0">🌍 EDUGAMES <span style="color:#ffd45b">WORLD</span></h2>
+   <p style="color:#e6edff;max-width:620px;font-size:16px;line-height:1.7">Explore illustrated learning worlds, play subject missions, watch video lessons and earn XP, stars and badges. A complete adventure destination, separate from MATHQUEST+.</p>
+   <div style="display:flex;gap:9px;flex-wrap:wrap;margin:18px 0"><span style="background:#ffffff20;border:1px solid #ffffff45;padding:7px 11px;border-radius:30px;font-size:12px;font-weight:850">🗺️ 12 Learning Worlds</span><span style="background:#ffffff20;border:1px solid #ffffff45;padding:7px 11px;border-radius:30px;font-size:12px;font-weight:850">🎬 Video Theatre</span><span style="background:#ffffff20;border:1px solid #ffffff45;padding:7px 11px;border-radius:30px;font-size:12px;font-weight:850">🏆 XP & Rewards</span></div>
+  </div>
+  <div style="position:relative;z-index:1;display:flex;justify-content:center">
+   <div style="width:min(100%,360px);padding:17px;border:1px solid #ffffff55;border-radius:23px;background:#ffffff18;backdrop-filter:blur(8px);box-shadow:0 20px 50px #0005;text-align:center">
+    <div style="font-size:64px;line-height:1.3">🪐 🧪 🌍</div>
+    <div style="font-size:19px;font-weight:950;margin:6px 0">YOUR ADVENTURE STARTS HERE!</div>
+    <p style="color:#e6edff;font-size:13px;margin:0 0 14px">Learn. Play. Explore. Become a Champion.</p>
+    <a href="/edugames-world/" style="display:block;background:linear-gradient(90deg,#ffd45b,#ff9b43);color:#2b2451;padding:14px 18px;border-radius:13px;text-decoration:none;font-weight:950">ENTER EDUGAMES WORLD 🚀</a>
+    <small style="display:block;color:#e5eaff;margin-top:9px">Sign in to your Learning Hub account first.</small>
+   </div>
+  </div>
+ </div>
+</section>
+
+
 
 
 <section class="centre-workspace alt" id="learner-resources">
