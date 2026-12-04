@@ -68,7 +68,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
  <div class="sidebottom">CBC-aligned learning · Grades 7–9<br><b style="color:#fff">Learn today. Lead tomorrow.</b><br><br>Junior School Learning Hub · Preview</div>
 </aside>
 <main class="main">
- <header class="topbar"><div class="mobilebrand">🎓 JSLH · AI VIRTUAL ACADEMY</div><div class="crumb">Portal / <b id="crumb">Dashboard</b></div><div class="topright"><span class="muted" id="portalUserLabel">Guest preview</span><span class="tag gray" id="portalRoleLabel">Not signed in</span><button class="btn secondary small" id="portalSignOut" type="button" hidden>Sign out</button><div class="avatar" id="portalAvatar">J</div></div></header>
+ <header class="topbar"><div class="mobilebrand">🎓 JSLH · AI VIRTUAL ACADEMY</div><div class="crumb">Portal / <b id="crumb">Dashboard</b></div><div class="topright"><span class="muted" id="portalUserLabel">Guest preview</span><span class="tag gray" id="portalRoleLabel">Not signed in</span><button class="btn secondary small" id="portalSignIn" type="button">Sign in</button><button class="btn small" id="portalRegister" type="button">Create account</button><button class="btn secondary small" id="portalSignOut" type="button" hidden>Sign out</button><div class="avatar" id="portalAvatar">J</div></div></header>
  <div class="content">
   <section class="page active" id="dashboard">
    <div class="hero">
@@ -115,7 +115,8 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
    </div>
    <div class="grid two">
     <div class="panel">
-     <div class="panelhead"><div><div class="eyebrow">YOUR STUDY COMPANION</div><h3 style="margin-top:5px">Chat with your AI Tutor</h3></div><span class="tag green">Online</span></div>
+     <div class="panelhead"><div><div class="eyebrow">YOUR STUDY COMPANION</div><h3 style="margin-top:5px">Chat with your AI Tutor</h3></div><span class="tag green">AI study support</span></div>
+     <div id="aiTutorGuestActions" class="notice" style="margin-bottom:14px"><b>Sign in to start learning with your AI Tutor.</b><br>Create a free learner account if you are new to the academy.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" id="aiTutorSignIn" type="button">Sign in</button><button class="btn secondary" id="aiTutorRegister" type="button">Create free learner account</button></div></div>
      <div id="aiTutorMessages" class="ai-chat" aria-live="polite">
       <div class="ai-message assistant"><span class="ai-message-label">JSLH AI TUTOR</span><div class="ai-message-bubble">Hello! I can help you understand your lessons. Choose your learning area and ask me a question. I will explain it in simple steps and give you a chance to practise.</div></div>
      </div>
@@ -461,6 +462,11 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   }
   $("tuitionLoginTab").addEventListener("click", () => setAuthTab("login"));
   $("tuitionSignupTab").addEventListener("click", () => setAuthTab("signup"));
+  function openTuitionAuth(which) { showPage("enrolment"); setAuthTab(which); }
+  $("portalSignIn").addEventListener("click", () => openTuitionAuth("login"));
+  $("portalRegister").addEventListener("click", () => openTuitionAuth("signup"));
+  $("aiTutorSignIn").addEventListener("click", () => openTuitionAuth("login"));
+  $("aiTutorRegister").addEventListener("click", () => openTuitionAuth("signup"));
 
   async function loadProfile(user) {
     const meta = user.user_metadata || {};
@@ -903,11 +909,17 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       $("portalRoleLabel").textContent = "Not signed in";
       $("portalAvatar").textContent = "J";
       $("portalSignOut").hidden = true;
+      $("portalSignIn").hidden = false;
+      $("portalRegister").hidden = false;
+      $("aiTutorGuestActions").hidden = false;
       setRoleNavigation("learner");
       return;
     }
     const profile = await loadProfile(currentUser);
     fillProfile(currentUser, profile);
+    $("portalSignIn").hidden = true;
+    $("portalRegister").hidden = true;
+    $("aiTutorGuestActions").hidden = true;
     syncAiTutorGrade();
     await loadAssignments();
     if (document.getElementById("classroom")?.classList.contains("active")) await loadClassSessions();
