@@ -1,4 +1,4 @@
-import { teacherCatalog } from "../lib/teacher-catalog.mjs";
+import { productCatalog } from "../lib/platform-catalog.mjs";
 
 
 export default async (request) => {
@@ -70,20 +70,7 @@ export default async (request) => {
     });
   }
 
-  const catalog = {
-    games_12h_pass: 10,
-    online_tuition: 100,
-    premium_quizzes: 20,
-    grade7_notes: 10,
-    grade8_notes: 10,
-    grade9_notes: 30,
-    career_guidance_full_package: 30,
-    grade10_selection_form: 30,
-    ksef_project_centre: 300,
-    ...Object.fromEntries(
-      Object.values(teacherCatalog).flat().map(item => [item.product_id, item.price_kes])
-    )
-  };
+  const catalog = productCatalog;
 
 
   const missing = [
