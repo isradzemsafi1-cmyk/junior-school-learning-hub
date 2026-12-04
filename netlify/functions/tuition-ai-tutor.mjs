@@ -93,8 +93,23 @@ export default async (request) => {
     });
     const payload = await aiResponse.json();
     if (!aiResponse.ok) {
-      console.error("Tuition AI Tutor provider error:", aiResponse.status, payload?.error?.type || "provider_error");
-      return json(502, { error: "The AI Tutor is temporarily unavailable. Please try again shortly." });
+      const providerError = payload?.error || {};
+      // Log diagnostic codes only; never log prompts, credentials or provider response bodies.
+      console.error("Tuition AI Tutor provider error:", JSON.stringify({
+        status: aiResponse.status,
+        type: providerError.type || "provider_error",
+        code: providerError.code || "unknown_code"
+      }));
+      if (aiResponse.status === 401 || aiResponse.status === 403) {
+        return json(502, { error: "The AI service credentials need administrator attention. Please try again later." });
+      }
+      if (aiResponse.status === 429) {
+        return json(503, { error: "The AI Tutor has reached its current usage or billing limit. Please try again later." });
+      }
+      if (aiResponse.status === 404) {
+        return json(503, { error: "The configured AI model is unavailable. Please contact the academy administrator." });
+      }
+      return json(502, { error: "The AI service is temporarily unavailable. Please try again shortly." });
     }
 
     const answer = payload.output_text || (payload.output || [])
