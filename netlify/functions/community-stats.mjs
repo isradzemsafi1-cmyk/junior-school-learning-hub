@@ -28,7 +28,7 @@ const exactCount=async(url,key,role)=>{
  return Number(match[1]);
 };
 export default async request=>{
- if(request.method!=="GET"&&request.method!=="HEAD")return json(405,{error:"Method not allowed."});
+ if(request.method!=="GET")return json(405,{error:"Method not allowed."});
  const url=Netlify.env.get("SUPABASE_URL");
  const serviceKey=Netlify.env.get("SUPABASE_SERVICE_ROLE_KEY");
  if(!url||!serviceKey)return json(503,{error:"Community statistics are not configured."});
