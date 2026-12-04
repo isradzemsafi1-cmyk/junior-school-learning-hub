@@ -109,6 +109,23 @@ form input,form select,form textarea{width:100%;margin:7px 0 16px}
 #payments .card .icon{margin:0 auto 12px}
 #payments .card h3+p+h3{font-size:30px;color:var(--c);margin:10px 0}
 
+
+/* Public community counters */
+.community-impact{padding:58px 6%;background:linear-gradient(135deg,#0c1a4b,#1730a8 58%,#5a32d6);color:#fff}
+.community-impact-inner{max-width:1180px;margin:0 auto}
+.community-impact .heading h2{color:#fff}
+.community-impact .heading p{color:#e4eaff}
+.community-impact .eyebrow{background:#ffffff20;color:#ffe08a}
+.community-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:760px;margin:0 auto}
+.community-stat{padding:24px 18px;text-align:center;border:1px solid #ffffff35;border-radius:22px;background:#ffffff12;box-shadow:0 18px 36px -24px #0009}
+.community-stat .stat-icon{font-size:30px;display:block;margin-bottom:7px}
+.community-stat strong{display:block;font-family:var(--head);font-size:clamp(34px,5vw,52px);line-height:1.05;color:#ffd977;font-weight:800}
+.community-stat span{display:block;margin-top:7px;font-size:15px;font-weight:800;color:#fff}
+.community-note{text-align:center;color:#dbe5ff;font-size:12px;margin:16px auto 0}
+.community-join{text-align:center;margin-top:22px}
+.community-join .btn{margin:4px}
+@media(max-width:560px){.community-impact{padding:44px 5%}.community-stats{gap:10px}.community-stat{padding:19px 10px}.community-stat span{font-size:13px}}
+
 /* HERO */
 .hero{position:relative;overflow:hidden;color:#fff;padding:64px 6% 96px;background:
  radial-gradient(circle at 8% 18%,#13c2c255 0,transparent 32%),
@@ -748,6 +765,34 @@ nav .nav-menu a{display:block;color:var(--navy);padding:10px 12px;border-radius:
  </div>
 </div>
 
+
+
+<section class="community-impact" id="community-impact" aria-labelledby="community-impact-title">
+ <div class="community-impact-inner">
+  <div class="heading reveal">
+   <span class="eyebrow">Our growing learning community</span>
+   <h2 id="community-impact-title">Growing Together, Learning Together</h2>
+   <p>Join learners and teachers using Junior School Learning Hub to access quality learning resources, strengthen teaching and embrace digital education.</p>
+  </div>
+  <div class="community-stats" aria-live="polite" aria-label="Registered community members">
+   <article class="community-stat">
+    <span class="stat-icon" aria-hidden="true">🎓</span>
+    <strong id="community-learner-count">—</strong>
+    <span>Registered learners</span>
+   </article>
+   <article class="community-stat">
+    <span class="stat-icon" aria-hidden="true">👩🏽‍🏫</span>
+    <strong id="community-teacher-count">—</strong>
+    <span>Registered teachers</span>
+   </article>
+  </div>
+  <p class="community-note" id="community-count-note">Live figures from registered JSLH accounts · Updated automatically</p>
+  <div class="community-join">
+   <a class="btn" href="/access/?next=/">Join the Learning Community</a>
+   <a class="btn ghost" href="#centres">Explore Our Centres</a>
+  </div>
+ </div>
+</section>
 
 <section id="centres" class="access-centres-section">
  <div class="heading reveal">
@@ -3209,5 +3254,30 @@ buildQuiz();
  document.querySelectorAll('#entry-portal .entry-games a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();msg.textContent='Sign in or create a learner account to open Learning Games.';}));
 })();
 </script>
+
+<script id="jslh-public-community-stats">
+(function(){
+ const learner=document.getElementById('community-learner-count');
+ const teacher=document.getElementById('community-teacher-count');
+ const note=document.getElementById('community-count-note');
+ if(!learner||!teacher)return;
+ const format=value=>new Intl.NumberFormat('en-KE').format(value);
+ async function loadCommunityStats(){
+  try{
+   const response=await fetch('/.netlify/functions/community-stats',{headers:{Accept:'application/json'},cache:'no-store'});
+   if(!response.ok)throw new Error('Community statistics are temporarily unavailable.');
+   const data=await response.json();
+   if(!Number.isSafeInteger(data.learners)||!Number.isSafeInteger(data.teachers))throw new Error('Invalid community statistics.');
+   learner.textContent=format(data.learners);
+   teacher.textContent=format(data.teachers);
+   note.textContent='Live figures from registered learner and teacher accounts · Updated automatically';
+  }catch(error){
+   note.textContent='Community figures are temporarily updating. Please check again shortly.';
+  }
+ }
+ loadCommunityStats();
+})();
+</script>
+
 </body>
 </html>
