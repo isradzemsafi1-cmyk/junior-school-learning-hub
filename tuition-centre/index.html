@@ -25,7 +25,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 .notice{background:#eff6ff;border:1px solid #dbeafe;border-radius:10px;padding:12px;font-size:10px;color:#52657f;line-height:1.5;margin-bottom:14px}
 .mobilebrand{display:none}
 @media(max-width:1000px){.layout{grid-template-columns:210px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.quick{grid-template-columns:repeat(2,1fr)}.content{padding:22px 18px}}
-@media(max-width:720px){.layout{display:block}.sidebar{display:none}.topbar{padding:0 15px}.mobilebrand{display:block;font-weight:800;color:var(--navy);font-size:12px}.crumb{display:none}.content{padding:18px 13px}.two{grid-template-columns:1fr}.welcome{display:block}.welcome .pill{margin-top:12px}.stats{gap:9px}.stat{padding:12px}.stat strong{font-size:21px}.quick{gap:9px}.panel{padding:13px;overflow-x:auto}}
+@media(max-width:720px){.layout{display:block}.sidebar{display:none}.mobile-nav{display:flex;gap:5px;overflow-x:auto;white-space:nowrap;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:68px;z-index:4;scrollbar-width:thin}.mobile-nav button{flex:none;border:0;background:#f0f4fa;color:#40516a;padding:9px 11px;border-radius:8px;font-size:10px}.mobile-nav button.active{background:#1769d2;color:#fff;font-weight:800}.topbar{padding:0 15px}.mobilebrand{display:block;font-weight:800;color:var(--navy);font-size:12px}.crumb{display:none}.content{padding:18px 13px}.two{grid-template-columns:1fr}.welcome{display:block}.welcome .pill{margin-top:12px}.stats{gap:9px}.stat{padding:12px}.stat strong{font-size:21px}.quick{gap:9px}.panel{padding:13px;overflow-x:auto}}
 
 .hero{min-height:235px;border-radius:18px;padding:30px 34px;position:relative;overflow:hidden;background:linear-gradient(112deg,#102b55 0%,#1558a4 62%,#159bb7 100%);color:white;display:flex;align-items:center;justify-content:space-between;box-shadow:0 14px 32px #153c6d22}
 .hero-copy{position:relative;z-index:1;max-width:570px}.hero h1{font-size:36px;line-height:1.1;margin:9px 0;color:#fff}.hero p{font-size:13px;line-height:1.6;color:#dceaff;margin:0 0 20px}.hero-btn{background:#fff;color:#1557a5;padding:11px 17px}.hero-art{width:220px;height:170px;position:relative;flex:none}.hero-orbit{position:absolute;right:32px;top:17px;width:130px;height:130px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;font-size:68px;background:#ffffff12;box-shadow:0 0 0 17px #ffffff0a}.hero-book{position:absolute;right:150px;bottom:8px;font-size:35px;transform:rotate(-12deg)}.hero-spark{position:absolute;right:13px;top:0;color:#bfefff;font-size:30px}
@@ -72,6 +72,9 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 </aside>
 <main class="main">
  <header class="topbar"><div class="mobilebrand">🎓 JSLH · AI VIRTUAL ACADEMY</div><div class="crumb">Portal / <b id="crumb">Dashboard</b></div><div class="topright"><span class="muted" id="portalUserLabel">Guest preview</span><span class="tag gray" id="portalRoleLabel">Not signed in</span><button class="btn secondary small" id="portalSignIn" type="button">Sign in</button><button class="btn small" id="portalRegister" type="button">Create account</button><button class="btn secondary small" id="portalSignOut" type="button" hidden>Sign out</button><div class="avatar" id="portalAvatar">J</div></div></header>
+ <nav class="mobile-nav" aria-label="Academy navigation">
+  <button data-page="dashboard" class="active">⌂ Home</button><button data-page="timetable">▦ Timetable</button><button data-page="classroom">🎥 Classes</button><button data-page="studyTools">🧰 Study tools</button><button data-page="aiTutor">✦ AI Tutor</button><button data-page="assessments">✎ Practice</button><button data-page="assignments">▧ Assignments</button><button data-page="results">▥ Progress</button><button data-page="profile">♙ Profile</button>
+ </nav>
  <div class="content">
   <section class="page active" id="dashboard">
    <div class="hero">
@@ -342,8 +345,8 @@ const timetable={
 'Saturday':['Social Studies','Integrated Science','Projects & Practicals'],
 'Sunday':['Kiswahili','English','Career Guidance']
 };
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));let names={dashboard:'Dashboard',timetable:'Timetable',assessments:'Practice assessment',assignments:'Assignments',classroom:'Virtual classrooms',aiTutor:'AI Tutor',results:'Results & progress',resources:'Learning areas',studyTools:'Free study tools',profile:'My profile',teacher:'Teacher workspace',admin:'Administration',enrolment:'Enrolment',support:'Help & support'};document.getElementById('crumb').textContent=names[id]||id;window.scrollTo(0,0)}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));let names={dashboard:'Dashboard',timetable:'Timetable',assessments:'Practice assessment',assignments:'Assignments',classroom:'Virtual classrooms',aiTutor:'AI Tutor',results:'Results & progress',resources:'Learning areas',studyTools:'Free study tools',profile:'My profile',teacher:'Teacher workspace',admin:'Administration',enrolment:'Enrolment',support:'Help & support'};document.getElementById('crumb').textContent=names[id]||id;window.scrollTo(0,0)}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('.grade-choice').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('.grade-choice').forEach(x=>x.classList.toggle('active',x===b));
  const g=b.dataset.grade;
