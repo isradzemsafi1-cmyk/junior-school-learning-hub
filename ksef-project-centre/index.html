@@ -76,6 +76,8 @@ try{const response=await window.JSLHPaidCentreFetch('/.netlify/functions/ksef-co
 catch(e){content.innerHTML='<p>The project guide could not be loaded. Please check your internet connection and try again.</p>';}
 });
 });
+const requestedProject=new URLSearchParams(location.search).get('project');
+if(requestedProject){window.addEventListener('jslh-paid-centre-unlocked',()=>{const card=[...document.querySelectorAll('.card')].find(c=>c.querySelector('.num')?.textContent.match(/\\d+/)?.[0]===requestedProject);card?.querySelector('.open-project')?.click();},{once:true});}
 function close(){modal.classList.remove('open');document.body.style.overflow='';}
 document.getElementById('closeProject').addEventListener('click',close);
 modal.addEventListener('click',e=>{if(e.target===modal)close();});
