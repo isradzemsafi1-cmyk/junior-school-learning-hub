@@ -1,4 +1,4 @@
-import { teacherCatalog } from "../lib/teacher-catalog.mjs";
+import { productCatalog, entitlementHours, lifetimeProductIds } from "../lib/platform-catalog.mjs";
 
 
 export default async (request) => {
@@ -53,35 +53,8 @@ const mpesaBaseUrl = isProduction
     return respond(500, { success: false });
   }
 
-  const catalog = {
-    games_12h_pass: 10,
-    online_tuition: 100,
-    premium_quizzes: 20,
-    grade7_notes: 10,
-    grade8_notes: 10,
-    grade9_notes: 30,
-    career_guidance_full_package: 30,
-    grade10_selection_form: 30,
-    ksef_project_centre: 300,
-    ...Object.fromEntries(
-      Object.values(teacherCatalog).flat().map(item => [item.product_id, item.price_kes])
-    )
-  };
-
-  const durations = {
-    games_12h_pass: 12,
-    grade7_notes: 12,
-    grade8_notes: 12,
-    grade9_notes: 24,
-    online_tuition: 24,
-    premium_quizzes: 24,
-    career_guidance_full_package: 720,
-    grade10_selection_form: 720,
-    ksef_project_centre: 876000,
-    ...Object.fromEntries(
-      Object.values(teacherCatalog).flat().map(item => [item.product_id, 168])
-    )
-  };
+  const catalog = productCatalog;
+  const durations = entitlementHours;
 
   const dbHeaders = {
     apikey: serviceKey,
@@ -296,15 +269,12 @@ const mpesaBaseUrl = isProduction
     }
 
     const hours = durations[payment.product_id];
-    const isLifetimeKsef = payment.product_id === "ksef_project_centre";
-    if (!isRevisionResource && !isLifetimeKsef && (!Number.isFinite(hours) || hours <= 0)) {
+    const isLifetimeProduct = lifetimeProductIds.has(payment.product_id);
+    if (!isRevisionResource && !isLifetimeProduct && (!Number.isFinite(hours) || hours <= 0)) {
       throw new Error("Unknown entitlement duration.");
     }
     // A paid KJSEA PDF is a one-time purchase with permanent repeat access.
-    const isLifetimeGrade10Selection =
-      payment.product_id === "grade10_selection_form" ||
-      payment.product_id === "ksef_project_centre";
-    const expiry = (isRevisionResource || isLifetimeGrade10Selection)
+    const expiry = (isRevisionResource || isLifetimeProduct)
       ? new Date("9999-12-31T23:59:59.999Z")
       : new Date(Date.now() + hours * 60 * 60 * 1000);
 
