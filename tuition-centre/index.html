@@ -283,6 +283,9 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
   <label class="check"><input type="checkbox" id="tamPublish"> Publish immediately to learners in the selected grade</label>
   <button class="btn" type="submit" id="tamSave">Save assignment</button><p id="tamMessage" role="status" aria-live="polite"></p>
  </form>
+ <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+ <div class="panelhead"><h3>Created assignments & publication</h3></div>
+ <div style="overflow-x:auto"><table><thead><tr><th>Assignment</th><th>Grade</th><th>Learning area</th><th>Marks</th><th>Status</th><th>Action</th></tr></thead><tbody id="tamAssignmentRows"><tr><td colspan="6">Your assignments will appear here.</td></tr></tbody></table></div>
 </div>
 <div class="panel" id="teacherSubmissionManager">
  <div class="panelhead"><h3>Learner submissions & marking</h3><button class="btn secondary small" type="button" id="tamRefresh">Refresh</button></div>
@@ -769,6 +772,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
 
   let teacherAssignmentsCache=[];
   let teacherSubmissionsCache=[];
+  let teacherProfileNames=new Map();
   let markingSubmissionId=null;
   async function loadTeacherAssignmentManager(){
     if(!currentUser||!["teacher","admin"].includes(currentProfile?.role))return;
@@ -777,6 +781,8 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const a=await client.from("tuition_assignments").select("id,title,grade,subject,max_score,published,due_at").order("created_at",{ascending:false});
     if(a.error){rows.innerHTML=`<tr><td colspan="6">${escapeHtml(a.error.message)}</td></tr>`;return;}
     teacherAssignmentsCache=a.data||[];
+    const assignmentRows=$("tamAssignmentRows");
+    assignmentRows.innerHTML=teacherAssignmentsCache.map(x=>'<tr><td>'+escapeHtml(x.title)+'</td><td>'+escapeHtml(x.grade)+'</td><td>'+escapeHtml(x.subject)+'</td><td>'+x.max_score+'</td><td>'+(x.published?'<span class="tag green">Published</span>':'<span class="tag amber">Draft</span>')+'</td><td><button class="btn secondary small" type="button" onclick="toggleTuitionAssignmentPublished(\''+x.id+'\','+(!x.published)+')">'+(x.published?'Unpublish':'Publish')+'</button></td></tr>').join("")||'<tr><td colspan="6">No assignments created yet.</td></tr>';
     const filter=$("tamAssignmentFilter"),rankSelect=$("tamRankAssignment");
     const oldFilter=filter.value,oldRank=rankSelect.value;
     filter.innerHTML='<option value="">All assignments</option>'+teacherAssignmentsCache.map(x=>`<option value="${x.id}">${escapeHtml(x.title)} · Grade ${escapeHtml(x.grade)}</option>`).join("");
@@ -795,6 +801,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       if(!p.error)profiles=p.data||[];
     }
     const names=new Map(profiles.map(p=>[p.id,p.full_name]));
+    teacherProfileNames=names;
     renderTeacherSubmissionRows(names);
     if(rankSelect.value)renderTeacherAssignmentRanking(rankSelect.value,names);
   }
@@ -890,7 +897,13 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   $("tamRefresh")?.addEventListener("click",loadTeacherAssignmentManager);
   $("tamAssignmentFilter")?.addEventListener("change",()=>renderTeacherSubmissionRows());
   $("tamStatusFilter")?.addEventListener("change",()=>renderTeacherSubmissionRows());
-  $("tamRankAssignment")?.addEventListener("change",e=>renderTeacherAssignmentRanking(e.target.value));
+  $("tamRankAssignment")?.addEventListener("change",e=>renderTeacherAssignmentRanking(e.target.value,teacherProfileNames));
+  window.toggleTuitionAssignmentPublished=async(id,published)=>{
+    if(!currentUser||!["teacher","admin"].includes(currentProfile?.role))return;
+    const {error}=await client.from("tuition_assignments").update({published}).eq("id",id);
+    if(error){alert("Could not update assignment: "+error.message);return;}
+    await loadTeacherAssignmentManager();await loadAssignments();
+  };
   $("tuitionSignupButton").addEventListener("click", async function () {
     const fullName = $("tuitionFullName").value.trim();
     const grade = $("tuitionGrade").value;
@@ -1069,8 +1082,13 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const rows=$("taRows"),results=$("taResults");
     const a=await client.from("tuition_assessments").select("id,title,grade,subject,questions,published").order("created_at",{ascending:false});
     rows.innerHTML=a.error?`<tr><td colspan="6">${escapeHtml(a.error.message)}</td></tr>`:(a.data||[]).map(x=>`<tr><td>${escapeHtml(x.title)}</td><td>${x.grade}</td><td>${escapeHtml(x.subject)}</td><td>${(x.questions||[]).length}</td><td>${x.published?"Published":"Draft"}</td><td>${x.published?"—":`<button class="btn small" type="button" onclick="publishTuitionAssessment('${x.id}')">Publish</button>`}</td></tr>`).join("")||'<tr><td colspan="6">No assessments created yet.</td></tr>';
-    const r=await client.from("tuition_assessment_attempts").select("score,total_questions,submitted_at,assessment_id,learner_id,tuition_assessments(title),tuition_profiles(full_name)").order("submitted_at",{ascending:false}).limit(100);
-    results.innerHTML=r.error?`<tr><td colspan="4">${escapeHtml(r.error.message)}</td></tr>`:(r.data||[]).map(x=>`<tr><td>${escapeHtml(x.tuition_profiles?.full_name||"Learner")}</td><td>${escapeHtml(x.tuition_assessments?.title||"Assessment")}</td><td>${x.score}/${x.total_questions}</td><td>${new Date(x.submitted_at).toLocaleString()}</td></tr>`).join("")||'<tr><td colspan="4">No learner results yet.</td></tr>';
+    const r=await client.from("tuition_assessment_attempts").select("score,total_questions,submitted_at,assessment_id,learner_id,tuition_assessments(title)").order("submitted_at",{ascending:false}).limit(100);
+    if(r.error){results.innerHTML='<tr><td colspan="4">'+escapeHtml(r.error.message)+'</td></tr>';return;}
+    const learnerIds=[...new Set((r.data||[]).map(x=>x.learner_id))];
+    let profileRows=[];
+    if(learnerIds.length){const p=await client.from("tuition_profiles").select("id,full_name").in("id",learnerIds);if(!p.error)profileRows=p.data||[];}
+    const profileNames=new Map(profileRows.map(p=>[p.id,p.full_name]));
+    results.innerHTML=(r.data||[]).map(x=>'<tr><td>'+escapeHtml(profileNames.get(x.learner_id)||"Learner")+'</td><td>'+escapeHtml(x.tuition_assessments?.title||"Assessment")+'</td><td>'+x.score+'/'+x.total_questions+'</td><td>'+new Date(x.submitted_at).toLocaleString()+'</td></tr>').join("")||'<tr><td colspan="4">No learner results yet.</td></tr>';
   }
   window.publishTuitionAssessment=async function(id){
     if(!currentUser||!["teacher","admin"].includes(currentProfile?.role)){alert("Teacher access required.");return;}
