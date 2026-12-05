@@ -165,6 +165,13 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
     <div class="notice">Published assessments are loaded from the Tuition Centre database. Sign in to attempt assessments and save your results.</div>
     <div id="quizArea"><div class="empty">Sign in, choose your grade and learning area, then select “Load assessment”.</div></div>
    </div>
+
+   <div class="panel" style="margin-top:16px">
+    <div class="panelhead"><div><div class="eyebrow">ALL PUBLISHED COURSEWORK</div><h3 style="margin-top:5px">Assignments, quizzes & structured assessments</h3></div><button class="btn secondary small" type="button" onclick="loadUnifiedPractice()">Refresh</button></div>
+    <p class="muted">Your grade-specific learning tasks in one place. Open a quiz to answer online, or open a structured assignment to read the paper and submit your work.</p>
+    <div class="controls"><select id="practiceTypeFilter" aria-label="Filter assessment type"><option value="all">All types</option><option value="quiz">Online quizzes</option><option value="assignment">Assignments & structured papers</option></select><select id="practiceSubjectFilter" aria-label="Filter learning area"><option value="all">All learning areas</option></select></div>
+    <div id="unifiedPracticeList"><div class="empty">Sign in to load assignments, quizzes and structured assessments for your grade.</div></div>
+   </div>
   </section>
 
   <section class="page" id="assignments">
@@ -673,6 +680,53 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     setRoleNavigation(profile.role || "learner");
   }
 
+  async function loadUnifiedPractice() {
+    const host=$("unifiedPracticeList");
+    if(!host)return;
+    if(!currentUser){host.innerHTML='<div class="empty">Please sign in to view published work for your grade.</div>';return;}
+    const grade=Number(String(currentProfile?.grade||"").replace(/\\D/g,""));
+    if(!grade){host.innerHTML='<div class="empty">Your learner profile has no grade. Update your profile or contact the administrator.</div>';return;}
+    host.innerHTML='<div class="empty">Loading your published learning tasks…</div>';
+    const [assignments,quizzes]=await Promise.all([
+      client.from("tuition_assignments").select("id,grade,subject,title,instructions,questions,attachment_path,attachment_name,due_at,max_score").eq("grade","Grade "+grade).eq("published",true).order("due_at",{ascending:true}),
+      client.from("tuition_assessments").select("id,title,grade,subject,instructions,duration_minutes,questions,created_at").eq("grade",grade).eq("published",true).order("created_at",{ascending:false})
+    ]);
+    if(assignments.error||quizzes.error){
+      host.innerHTML='<div class="empty">Could not load all published work: '+escapeHtml(assignments.error?.message||quizzes.error?.message||"Please try again.")+'</div>';return;
+    }
+    const filter=$("practiceTypeFilter")?.value||"all",subjectFilter=$("practiceSubjectFilter")?.value||"all";
+    const items=[
+      ...(assignments.data||[]).map(x=>({...x,kind:"assignment",gradeLabel:"Grade "+grade})),
+      ...(quizzes.data||[]).map(x=>({...x,kind:"quiz",gradeLabel:"Grade "+grade}))
+    ].filter(x=>(filter==="all"||x.kind===filter)&&(subjectFilter==="all"||x.subject===subjectFilter));
+    const subjects=[...new Set([...(assignments.data||[]),...(quizzes.data||[])].map(x=>x.subject).filter(Boolean))].sort();
+    const select=$("practiceSubjectFilter");
+    if(select){
+      const previous=subjectFilter;
+      select.innerHTML='<option value="all">All learning areas</option>'+subjects.map(s=>'<option value="'+escapeHtml(s)+'">'+escapeHtml(s)+'</option>').join("");
+      select.value=subjects.includes(previous)?previous:"all";
+    }
+    if(!items.length){host.innerHTML='<div class="empty">No published '+(filter==="all"?"assignments or quizzes":filter==="quiz"?"quizzes":"assignments")+' found for Grade '+grade+(subjectFilter==="all"?"":" in "+escapeHtml(subjectFilter))+' yet.</div>';return;}
+    host.replaceChildren();
+    items.sort((a,b)=>new Date(b.created_at||b.due_at||0)-new Date(a.created_at||a.due_at||0));
+    items.forEach(item=>{
+      const card=document.createElement("div");card.className="panel";card.style.marginBottom="10px";
+      const top=document.createElement("div");top.style.display="flex";top.style.justifyContent="space-between";top.style.gap="10px";top.style.flexWrap="wrap";
+      const title=document.createElement("h4");title.textContent=item.title;title.style.margin="0";
+      const badge=document.createElement("span");badge.className="tag "+(item.kind==="quiz"?"green":"");badge.textContent=item.kind==="quiz"?"ONLINE QUIZ":"ASSIGNMENT / STRUCTURED";
+      top.append(title,badge);
+      const meta=document.createElement("p");meta.className="muted";
+      meta.textContent=item.subject+" · Grade "+grade+" · "+(item.kind==="quiz"?(item.questions||[]).length+" questions · "+(item.duration_minutes||"—")+" min":(item.max_score||"—")+" marks"+(item.due_at?" · Due "+new Date(item.due_at).toLocaleString():" · No deadline"));
+      const detail=document.createElement("p");detail.className="muted";detail.textContent=item.instructions||"Open to view the teacher's instructions and complete the work.";
+      const action=document.createElement("button");action.className="btn";action.type="button";
+      if(item.kind==="quiz"){action.textContent="Start online quiz";action.addEventListener("click",()=>{showPage("assessments");renderPublishedAssessment(item);});}
+      else{action.textContent="Open assignment / structured paper";action.addEventListener("click",()=>{showPage("assignments");openTuitionSubmission(item.id,item.title);});}
+      card.append(top,meta,detail,action);host.append(card);
+    });
+  }
+  $("practiceTypeFilter")?.addEventListener("change",loadUnifiedPractice);
+  $("practiceSubjectFilter")?.addEventListener("change",loadUnifiedPractice);
+
   async function loadAssignments() {
     const body = $("tuitionAssignmentRows");
     if (!body) return;
@@ -768,6 +822,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     if ($("submissionAnswer")) $("submissionAnswer").value = "";
     if ($("submissionFile")) $("submissionFile").value = "";
     await loadAssignments();
+    await loadUnifiedPractice();
   };
 
   let teacherAssignmentsCache=[];
@@ -1259,6 +1314,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const shown = originalShowPage(id);
     if (id === "teacher") { loadTeacherAssessments(); loadTeacherClassSessions(); loadTeacherAssignmentManager(); }
     if (id === "classroom") loadClassSessions();
+    if (id === "assessments") loadUnifiedPractice();
     return shown;
   };
 })();
