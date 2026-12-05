@@ -266,6 +266,35 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 </form></div>
 <div class="panel"><div class="panelhead"><h3>Question bank</h3></div><p>Import the prepared 540-question bank as unpublished drafts. Review each grade and learning area before publishing it to learners.</p><button class="btn secondary" type="button" id="importQuestionBankBtn">Import 27 grade/learning-area banks</button><p id="bankImportMessage" role="status"></p></div>
 <div class="panel"><div class="panelhead"><h3>Your assessments and drafts</h3></div><table><thead><tr><th>Title</th><th>Grade</th><th>Learning area</th><th>Questions</th><th>Status</th><th>Action</th></tr></thead><tbody id="taRows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
+
+<div class="panel" id="teacherAssignmentManager">
+ <div class="panelhead"><div><h3>Assignment & Examination Management</h3><p class="muted">Create coursework, collect submissions, award marks and review class performance.</p></div><span class="tag green">Grades 7–9</span></div>
+ <form id="teacherAssignmentForm">
+  <div class="controls">
+   <input id="tamTitle" required maxlength="160" placeholder="Assignment title">
+   <select id="tamGrade" required><option value="Grade 7">Grade 7</option><option value="Grade 8">Grade 8</option><option value="Grade 9" selected>Grade 9</option></select>
+   <select id="tamSubject" required><option>Mathematics</option><option>English</option><option>Kiswahili</option><option selected>Integrated Science</option><option>Social Studies</option><option>CRE</option><option>Agriculture</option><option>Pre-Technical Studies</option><option>Creative Arts and Sports</option></select>
+   <input id="tamMaxScore" type="number" min="1" max="1000" value="30" required aria-label="Total marks">
+   <input id="tamDueAt" type="datetime-local" aria-label="Submission deadline">
+  </div>
+  <div class="field"><label>Instructions for learners *</label><textarea id="tamInstructions" required placeholder="Explain what learners should do, how to answer and how to submit."></textarea></div>
+  <div class="field"><label>Structured questions (optional)</label><textarea id="tamQuestions" rows="6" placeholder="1. Explain three functions of the human skeleton. (6 marks)&#10;2. Describe how the lungs are adapted for gas exchange. (8 marks)"></textarea></div>
+  <div class="field"><label>Attach question paper (optional PDF or Word)</label><input id="tamAttachment" type="file" accept=".pdf,.doc,.docx"></div>
+  <label class="check"><input type="checkbox" id="tamPublish"> Publish immediately to learners in the selected grade</label>
+  <button class="btn" type="submit" id="tamSave">Save assignment</button><p id="tamMessage" role="status" aria-live="polite"></p>
+ </form>
+</div>
+<div class="panel" id="teacherSubmissionManager">
+ <div class="panelhead"><h3>Learner submissions & marking</h3><button class="btn secondary small" type="button" id="tamRefresh">Refresh</button></div>
+ <div class="controls"><select id="tamAssignmentFilter"><option value="">All assignments</option></select><select id="tamStatusFilter"><option value="">All statuses</option><option value="submitted">Awaiting marking</option><option value="marked">Marked</option></select></div>
+ <div style="overflow-x:auto"><table><thead><tr><th>Learner</th><th>Assignment</th><th>Submitted</th><th>Status</th><th>Mark</th><th>Action</th></tr></thead><tbody id="tamSubmissionRows"><tr><td colspan="6">Loading submissions…</td></tr></tbody></table></div>
+</div>
+<div class="panel" id="teacherAssignmentRanking">
+ <div class="panelhead"><h3>Assignment performance & class ranking</h3><span class="muted">Marked submissions only</span></div>
+ <div class="controls"><select id="tamRankAssignment"><option value="">Select an assignment</option></select></div>
+ <div id="tamRankSummary" class="notice">Choose an assignment to view class average, highest score and ranking.</div>
+ <div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>Learner</th><th>Score</th><th>Percentage</th><th>Performance</th></tr></thead><tbody id="tamRankRows"><tr><td colspan="5">No ranking selected.</td></tr></tbody></table></div>
+</div>
 <div class="panel"><div class="panelhead"><h3>Learner assessment results</h3></div><table><thead><tr><th>Learner</th><th>Assessment</th><th>Score</th><th>Submitted</th></tr></thead><tbody id="taResults"><tr><td colspan="4">Results appear here when learners submit assessments.</td></tr></tbody></table></div>
 <div class="panel" id="teacherClassManager">
  <div class="panelhead"><h3>Manage virtual classes</h3><span class="tag green">Google Meet / Zoom</span></div>
@@ -331,8 +360,8 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
  </div>
 </main></div>
 
-<div class="modalback" id="submitModal"><div class="modal"><h3>Submit assignment</h3><p id="submitTitle">Assignment title</p><div class="field"><label>Write your answer (optional)</label><textarea id="submissionAnswer" placeholder="Type your structured answers here..."></textarea></div><div class="field"><label>Attach Word, PDF or scanned work</label><input id="submissionFile" type="file" accept=".doc,.docx,.pdf,.jpg,.jpeg,.png"></div><div class="notice">Files are uploaded to a private Supabase bucket after the database and storage setup has been applied. Word, PDF and scanned JPG/PNG files up to 15 MB are accepted.</div><div class="modalfoot"><button class="btn ghost" onclick="closeModal('submitModal')">Cancel</button><button class="btn" onclick="demoSubmit()">Submit assignment</button></div></div></div>
-<div class="modalback" id="markModal"><div class="modal"><h3>Mark learner submission</h3><p>Sample teacher marking panel.</p><div class="field"><label>Score (out of 20)</label><input type="number" min="0" max="20" placeholder="Enter mark"></div><div class="field"><label>Teacher feedback</label><textarea placeholder="Write feedback and improvement guidance..."></textarea></div><div class="field"><label>Return corrected file (optional)</label><input type="file" accept=".doc,.docx,.pdf,.jpg,.png"></div><div class="modalfoot"><button class="btn ghost" onclick="closeModal('markModal')">Cancel</button><button class="btn" onclick="alert('Demo only: marks and feedback are not saved.');closeModal('markModal')">Return marked work</button></div></div></div>
+<div class="modalback" id="submitModal"><div class="modal"><h3>Submit assignment</h3><p id="submitTitle">Assignment title</p><div class="field"><label>Write your answer (optional)</label><textarea id="submissionAnswer" placeholder="Type your structured answers here..."></textarea></div><div class="notice" id="submitAssignmentPrompt">Assignment instructions and question paper will appear here.</div><div class="field"><label>Attach Word, PDF or scanned work</label><input id="submissionFile" type="file" accept=".doc,.docx,.pdf,.jpg,.jpeg,.png"></div><div class="notice">Files are uploaded to a private Supabase bucket after the database and storage setup has been applied. Word, PDF and scanned JPG/PNG files up to 15 MB are accepted.</div><div class="modalfoot"><button class="btn ghost" onclick="closeModal('submitModal')">Cancel</button><button class="btn" onclick="demoSubmit()">Submit assignment</button></div></div></div>
+<div class="modalback" id="markModal"><div class="modal"><h3>Mark learner submission</h3><p id="markLearnerLabel">Review the submitted work, award marks and provide useful feedback.</p><div class="notice" id="markSubmissionLink">Open learner's submitted document before marking.</div><div class="field"><label>Score *</label><input id="markScore" type="number" min="0" max="1000" step="0.5" placeholder="Enter mark"></div><div class="field"><label>Teacher comment / feedback</label><textarea id="markFeedback" placeholder="Highlight strengths, corrections and what the learner should improve..."></textarea></div><div class="field"><label>Return corrected file (optional)</label><input id="markReturnedFile" type="file" accept=".doc,.docx,.pdf,.jpg,.jpeg,.png"></div><div class="modalfoot"><button class="btn ghost" onclick="closeModal('markModal')">Cancel</button><button class="btn" id="saveMarkButton" type="button">Save marks & return work</button></div></div></div>
 <script>
 const subjects=['Mathematics','English','Kiswahili','Integrated Science','Social Studies','CRE','Agriculture','Pre-Technical Studies','Creative Arts and Sports'];
 const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
@@ -650,51 +679,61 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     }
     body.innerHTML = '<tr><td colspan="5">Loading your assignments…</td></tr>';
     const { data, error } = await client.from("tuition_assignments")
-      .select("id,grade,subject,title,due_at,max_score")
+      .select("id,grade,subject,title,instructions,questions,attachment_path,attachment_name,due_at,max_score")
       .eq("grade", currentProfile.grade).eq("published", true)
       .order("due_at", { ascending: true });
-    if (error) {
-      body.innerHTML = '<tr><td colspan="5">Assignments are not connected yet. The administrator must apply the tuition-centre database setup in Supabase.</td></tr>';
-      return;
-    }
-    if (!data?.length) {
-      body.innerHTML = '<tr><td colspan="5">No assignments have been published for your grade yet.</td></tr>';
-      return;
-    }
+    if (error) { body.innerHTML = '<tr><td colspan="5">Could not load assignments: ' + escapeHtml(error.message) + '</td></tr>'; return; }
+    if (!data?.length) { body.innerHTML = '<tr><td colspan="5">No assignments have been published for your grade yet.</td></tr>'; return; }
     const submissions = await client.from("tuition_submissions")
       .select("id,assignment_id,status,score,feedback,returned_file_path")
       .eq("learner_id", currentUser.id);
-    const byAssignment = new Map((submissions.data || []).map(s => [s.assignment_id, s]));
+    if (submissions.error) { body.innerHTML = '<tr><td colspan="5">Could not load your submission status: '+escapeHtml(submissions.error.message)+'</td></tr>'; return; }
+    const byAssignment = new Map((submissions.data || []).map(x => [x.assignment_id, x]));
     body.innerHTML = data.map(a => {
       const sub = byAssignment.get(a.id);
-      const status = sub?.status === "marked" ? `<span class="tag green">Marked · ${sub.score}/${a.max_score}</span>` :
+      const status = sub?.status === "marked" ? `<span class="tag green">Marked · ${sub.score}/${sub.max_score || a.max_score}</span>` :
         sub ? '<span class="tag amber">Submitted</span>' : '<span class="tag amber">Pending</span>';
       const action = sub?.status === "marked"
-        ? `<button class="btn secondary small" onclick="viewTuitionFeedback('${sub.id}')">View feedback</button>`
-        : sub
-          ? '<span class="tag amber">Submitted · awaiting marking</span>'
-          : `<button class="btn small" onclick="openTuitionSubmission('${a.id}','${escapeHtml(a.title)}')">Submit work</button>`;
-      return `<tr><td>${escapeHtml(a.title)}</td><td>${escapeHtml(a.subject)}</td><td>${a.due_at ? new Date(a.due_at).toLocaleDateString() : "—"}</td><td>${status}</td><td>${action}</td></tr>`;
+        ? `<button class="btn secondary small" onclick="viewTuitionFeedback('${sub.id}')">View feedback & rank</button>`
+        : sub ? '<span class="tag amber">Awaiting marking</span>'
+        : `<button class="btn small" onclick="openTuitionSubmission('${a.id}','${escapeHtml(a.title)}')">Open & submit</button>`;
+      return `<tr><td>${escapeHtml(a.title)}</td><td>${escapeHtml(a.subject)}</td><td>${a.due_at ? new Date(a.due_at).toLocaleString() : "—"}</td><td>${status}</td><td>${action}</td></tr>`;
     }).join("");
   }
   function escapeHtml(value) {
     return String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   }
-  window.openTuitionSubmission = (id, title) => {
+  window.openTuitionSubmission = async (id, title) => {
     $("submitTitle").textContent = title;
+    $("submitAssignmentPrompt").textContent = "Loading assignment instructions…";
     $("submitModal").dataset.assignmentId = id;
     $("submitModal").classList.add("show");
+    const {data,error}=await client.from("tuition_assignments").select("instructions,questions,attachment_path,attachment_name,due_at,max_score").eq("id",id).single();
+    if(error||!data){$("submitAssignmentPrompt").textContent="Could not load assignment details.";return;}
+    let prompt=(data.instructions||"Complete the assignment and submit your work.")+"\n\n"+(data.questions||"");
+    prompt+="\n\nTotal marks: "+data.max_score;
+    if(data.due_at)prompt+="\nDeadline: "+new Date(data.due_at).toLocaleString();
+    if(data.attachment_path){
+      const {data:file}=await client.storage.from("tuition-assignment-files").createSignedUrl(data.attachment_path,300);
+      if(file?.signedUrl){
+        const link=document.createElement("a");link.href=file.signedUrl;link.target="_blank";link.rel="noopener";link.textContent="Open question paper: "+(data.attachment_name||"Download file");
+        $("submitAssignmentPrompt").replaceChildren(document.createTextNode(prompt+"\n\n"),link);
+        return;
+      }
+    }
+    $("submitAssignmentPrompt").textContent=prompt;
   };
   window.viewTuitionFeedback = async id => {
     const { data, error } = await client.from("tuition_submissions")
-      .select("score,max_score,feedback,returned_file_path")
+      .select("id,assignment_id,score,max_score,feedback,returned_file_path")
       .eq("id", id).single();
     if (error || !data) { alert("Feedback could not be loaded."); return; }
     let message = `Score: ${data.score}/${data.max_score}\n\nTeacher feedback:\n${data.feedback || "No written feedback."}`;
+    const rank=await client.rpc("get_tuition_assignment_rank",{p_submission_id:id});
+    if(!rank.error&&rank.data?.length)message+=`\n\nClass rank: ${rank.data[0].rank} of ${rank.data[0].class_size}`;
     if (data.returned_file_path) {
       const { data: file } = await client.storage.from("tuition-returned").createSignedUrl(data.returned_file_path, 300);
-      if (file?.signedUrl) message += "\n\nA returned marked document is available in the secure portal.";
-      if (file?.signedUrl) window.open(file.signedUrl, "_blank", "noopener");
+      if (file?.signedUrl) { message += "\n\nOpening your returned marked document."; window.open(file.signedUrl, "_blank", "noopener"); }
     }
     alert(message);
   };
@@ -705,6 +744,8 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const file = $("submissionFile")?.files?.[0];
     if (!assignmentId) { alert("Select an assignment first."); return; }
     if (!answer.trim() && !file) { alert("Type an answer or attach a file before submitting."); return; }
+    const due=await client.from("tuition_assignments").select("due_at").eq("id",assignmentId).single();
+    if(due.data?.due_at&&new Date(due.data.due_at)<new Date()){alert("The submission deadline has passed.");return;}
     let filePath = null;
     if (file) {
       const allowed = /\.(doc|docx|pdf|jpg|jpeg|png)$/i.test(file.name);
@@ -712,20 +753,144 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
       filePath = `${currentUser.id}/${assignmentId}/${Date.now()}-${safeName}`;
       const uploaded = await client.storage.from("tuition-submissions").upload(filePath, file, { upsert: false });
-      if (uploaded.error) { alert("File upload failed. Apply the tuition storage setup in Supabase and try again."); return; }
+      if (uploaded.error) { alert("File upload failed: "+uploaded.error.message); return; }
     }
     const { error } = await client.from("tuition_submissions").insert({
       assignment_id: assignmentId, learner_id: currentUser.id,
       answer_text: answer, file_path: filePath, file_name: file?.name || null, status: "submitted"
     });
-    if (error) { alert("Your file was uploaded but the submission record could not be saved: " + error.message); return; }
-    alert("Assignment submitted successfully.");
+    if (error) { if(filePath)await client.storage.from("tuition-submissions").remove([filePath]); alert("Your submission could not be saved: " + error.message); return; }
+    alert("Assignment submitted successfully. Your teacher will mark it and return feedback.");
     closeModal("submitModal");
     if ($("submissionAnswer")) $("submissionAnswer").value = "";
     if ($("submissionFile")) $("submissionFile").value = "";
     await loadAssignments();
   };
 
+  let teacherAssignmentsCache=[];
+  let teacherSubmissionsCache=[];
+  let markingSubmissionId=null;
+  async function loadTeacherAssignmentManager(){
+    if(!currentUser||!["teacher","admin"].includes(currentProfile?.role))return;
+    const rows=$("tamSubmissionRows");
+    rows.innerHTML='<tr><td colspan="6">Loading learner submissions…</td></tr>';
+    const a=await client.from("tuition_assignments").select("id,title,grade,subject,max_score,published,due_at").order("created_at",{ascending:false});
+    if(a.error){rows.innerHTML=`<tr><td colspan="6">${escapeHtml(a.error.message)}</td></tr>`;return;}
+    teacherAssignmentsCache=a.data||[];
+    const filter=$("tamAssignmentFilter"),rankSelect=$("tamRankAssignment");
+    const oldFilter=filter.value,oldRank=rankSelect.value;
+    filter.innerHTML='<option value="">All assignments</option>'+teacherAssignmentsCache.map(x=>`<option value="${x.id}">${escapeHtml(x.title)} · Grade ${escapeHtml(x.grade)}</option>`).join("");
+    rankSelect.innerHTML='<option value="">Select an assignment</option>'+teacherAssignmentsCache.map(x=>`<option value="${x.id}">${escapeHtml(x.title)} · Grade ${escapeHtml(x.grade)}</option>`).join("");
+    if(teacherAssignmentsCache.some(x=>x.id===oldFilter))filter.value=oldFilter;
+    if(teacherAssignmentsCache.some(x=>x.id===oldRank))rankSelect.value=oldRank;
+    if(!teacherAssignmentsCache.length){rows.innerHTML='<tr><td colspan="6">No assignments have been created yet.</td></tr>';return;}
+    const ids=teacherAssignmentsCache.map(x=>x.id);
+    const sub=await client.from("tuition_submissions").select("id,assignment_id,learner_id,answer_text,file_path,file_name,status,score,max_score,feedback,returned_file_path,submitted_at,marked_at").in("assignment_id",ids).order("submitted_at",{ascending:false});
+    if(sub.error){rows.innerHTML=`<tr><td colspan="6">${escapeHtml(sub.error.message)}</td></tr>`;return;}
+    teacherSubmissionsCache=sub.data||[];
+    const learnerIds=[...new Set(teacherSubmissionsCache.map(x=>x.learner_id))];
+    let profiles=[];
+    if(learnerIds.length){
+      const p=await client.from("tuition_profiles").select("id,full_name,grade").in("id",learnerIds);
+      if(!p.error)profiles=p.data||[];
+    }
+    const names=new Map(profiles.map(p=>[p.id,p.full_name]));
+    renderTeacherSubmissionRows(names);
+    if(rankSelect.value)renderTeacherAssignmentRanking(rankSelect.value,names);
+  }
+  function renderTeacherSubmissionRows(names=new Map()){
+    const rows=$("tamSubmissionRows"),assignmentId=$("tamAssignmentFilter").value,status=$("tamStatusFilter").value;
+    const filtered=teacherSubmissionsCache.filter(s=>(!assignmentId||s.assignment_id===assignmentId)&&(!status||s.status===status));
+    rows.innerHTML=filtered.map(s=>{
+      const a=teacherAssignmentsCache.find(x=>x.id===s.assignment_id)||{};
+      const name=names.get(s.learner_id)||"Learner";
+      const state=s.status==="marked"?'<span class="tag green">Marked</span>':'<span class="tag amber">Awaiting marking</span>';
+      return `<tr><td>${escapeHtml(name)}</td><td>${escapeHtml(a.title||"Assignment")}<br><small>${escapeHtml(a.grade||"")} · ${escapeHtml(a.subject||"")}</small></td><td>${s.submitted_at?new Date(s.submitted_at).toLocaleString():"—"}</td><td>${state}</td><td>${s.status==="marked"?escapeHtml(s.score+"/"+(s.max_score||a.max_score)):"—"}</td><td><button class="btn secondary small" onclick="openTeacherSubmission('${s.id}')">Review</button> <button class="btn small" onclick="openMarkingModal('${s.id}')">${s.status==="marked"?"Edit mark":"Mark"}</button></td></tr>`;
+    }).join("")||'<tr><td colspan="6">No submissions match this filter yet.</td></tr>';
+  }
+  window.openTeacherSubmission=async id=>{
+    const s=teacherSubmissionsCache.find(x=>x.id===id);if(!s)return;
+    if(!s.file_path){alert(s.answer_text||"The learner submitted no attachment.");return;}
+    const {data,error}=await client.storage.from("tuition-submissions").createSignedUrl(s.file_path,300);
+    if(error||!data?.signedUrl){alert("Could not open submission file: "+(error?.message||"No signed link"));return;}
+    window.open(data.signedUrl,"_blank","noopener");
+    if(s.answer_text)alert("Learner's typed response:\n\n"+s.answer_text);
+  };
+  window.openMarkingModal=id=>{
+    const s=teacherSubmissionsCache.find(x=>x.id===id);if(!s)return;
+    markingSubmissionId=id;
+    const a=teacherAssignmentsCache.find(x=>x.id===s.assignment_id)||{};
+    $("markLearnerLabel").textContent=`Learner submission · ${a.title||"Assignment"} · Maximum ${a.max_score||s.max_score} marks`;
+    $("markScore").max=String(a.max_score||s.max_score||100);
+    $("markScore").value=s.score??"";
+    $("markFeedback").value=s.feedback||"";
+    $("markReturnedFile").value="";
+    $("markSubmissionLink").textContent=s.file_name?"Submitted file: "+s.file_name:"No file attached; review the learner's typed response using the Review button.";
+    $("markModal").classList.add("show");
+  };
+  $("saveMarkButton")?.addEventListener("click",async()=>{
+    if(!markingSubmissionId||!currentUser||!["teacher","admin"].includes(currentProfile?.role))return;
+    const s=teacherSubmissionsCache.find(x=>x.id===markingSubmissionId);
+    const a=teacherAssignmentsCache.find(x=>x.id===s?.assignment_id)||{};
+    const max=Number(a.max_score||s?.max_score||0),score=Number($("markScore").value);
+    if(!Number.isFinite(score)||score<0||score>max){alert("Enter a valid mark between 0 and "+max+".");return;}
+    const btn=$("saveMarkButton");btn.disabled=true;btn.textContent="Saving…";
+    let returnedPath=s.returned_file_path||null;const file=$("markReturnedFile").files?.[0];
+    if(file){
+      if(!/\.(doc|docx|pdf|jpg|jpeg|png)$/i.test(file.name)||file.size>15*1024*1024){alert("Use a Word, PDF, JPG or PNG file up to 15 MB.");btn.disabled=false;btn.textContent="Save marks & return work";return;}
+      const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+      returnedPath=`${currentUser.id}/${markingSubmissionId}/${Date.now()}-${safeName}`;
+      const up=await client.storage.from("tuition-returned").upload(returnedPath,file,{upsert:false});
+      if(up.error){alert("Could not upload returned work: "+up.error.message);btn.disabled=false;btn.textContent="Save marks & return work";return;}
+    }
+    const {error}=await client.from("tuition_submissions").update({score,max_score:max,feedback:$("markFeedback").value.trim(),returned_file_path:returnedPath,marked_by:currentUser.id,marked_at:new Date().toISOString(),status:"marked"}).eq("id",markingSubmissionId);
+    btn.disabled=false;btn.textContent="Save marks & return work";
+    if(error){alert("Could not save marking: "+error.message);if(file&&returnedPath)await client.storage.from("tuition-returned").remove([returnedPath]);return;}
+    closeModal("markModal");markingSubmissionId=null;await loadTeacherAssignmentManager();alert("Marks and feedback saved. The learner can now view the result.");
+  });
+  function renderTeacherAssignmentRanking(assignmentId,names=new Map()){
+    const a=teacherAssignmentsCache.find(x=>x.id===assignmentId);
+    const marked=teacherSubmissionsCache.filter(s=>s.assignment_id===assignmentId&&s.status==="marked"&&s.score!==null);
+    const rows=$("tamRankRows"),summary=$("tamRankSummary");
+    if(!marked.length){summary.textContent="No marked submissions yet. Mark learner work to generate the class ranking.";rows.innerHTML='<tr><td colspan="5">No marked submissions.</td></tr>';return;}
+    const max=Number(a?.max_score||marked[0].max_score||1);
+    const sorted=marked.map(s=>({...s,pct:Number(s.score)/Number(s.max_score||max)*100})).sort((x,y)=>y.pct-x.pct);
+    let previous=null,rank=0;
+    sorted.forEach((s,i)=>{if(previous===null||s.pct!==previous)rank=i+1;s.rank=rank;previous=s.pct;});
+    const avg=sorted.reduce((sum,s)=>sum+s.pct,0)/sorted.length;
+    summary.textContent=`Class average: ${avg.toFixed(1)}% · Highest: ${Math.max(...sorted.map(s=>s.pct)).toFixed(1)}% · Marked: ${sorted.length} learner(s) · Ranking uses percentage and gives equal ranks for tied scores.`;
+    rows.innerHTML=sorted.map(s=>{
+      const pct=s.pct.toFixed(1);
+      const band=s.pct>=80?"Excellent":s.pct>=60?"Good":s.pct>=40?"Developing":"Needs support";
+      return `<tr><td><b>${s.rank}</b></td><td>${escapeHtml(names.get(s.learner_id)||"Learner")}</td><td>${escapeHtml(s.score+"/"+(s.max_score||max))}</td><td>${pct}%</td><td>${band}</td></tr>`;
+    }).join("");
+  }
+  $("teacherAssignmentForm")?.addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!currentUser||!["teacher","admin"].includes(currentProfile?.role)){alert("Teacher access required.");return;}
+    const msg=$("tamMessage"),btn=$("tamSave"),file=$("tamAttachment").files?.[0];
+    const max=Number($("tamMaxScore").value),grade=$("tamGrade").value,subject=$("tamSubject").value;
+    if(!max||max<1){msg.textContent="Enter a valid total mark.";return;}
+    if(file&&(!/\.(pdf|doc|docx)$/i.test(file.name)||file.size>15*1024*1024)){msg.textContent="Question paper must be PDF or Word and no larger than 15 MB.";return;}
+    let dueAt=null;if($("tamDueAt").value){const d=new Date($("tamDueAt").value);if(Number.isNaN(d.getTime())){msg.textContent="Enter a valid deadline.";return;}dueAt=d.toISOString();}
+    const id=crypto.randomUUID();let attachmentPath=null;
+    btn.disabled=true;msg.textContent="Saving assignment…";
+    if(file){
+      attachmentPath=`${currentUser.id}/${id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
+      const up=await client.storage.from("tuition-assignment-files").upload(attachmentPath,file,{upsert:false});
+      if(up.error){btn.disabled=false;msg.textContent="Question paper upload failed: "+up.error.message;return;}
+    }
+    const payload={id,title:$("tamTitle").value.trim(),grade,subject,instructions:$("tamInstructions").value.trim(),questions:$("tamQuestions").value.trim(),attachment_path:attachmentPath,attachment_name:file?.name||null,due_at:dueAt,max_score:max,published:$("tamPublish").checked,created_by:currentUser.id};
+    const saved=await client.from("tuition_assignments").insert(payload);
+    if(saved.error){if(attachmentPath)await client.storage.from("tuition-assignment-files").remove([attachmentPath]);btn.disabled=false;msg.textContent="Could not save assignment: "+saved.error.message;return;}
+    btn.disabled=false;msg.textContent=payload.published?"Assignment published to the selected grade.":"Assignment saved as a draft.";
+    e.target.reset();$("tamGrade").value="Grade 9";$("tamSubject").value="Integrated Science";$("tamMaxScore").value="30";
+    await loadTeacherAssignmentManager();
+  });
+  $("tamRefresh")?.addEventListener("click",loadTeacherAssignmentManager);
+  $("tamAssignmentFilter")?.addEventListener("change",()=>renderTeacherSubmissionRows());
+  $("tamStatusFilter")?.addEventListener("change",()=>renderTeacherSubmissionRows());
+  $("tamRankAssignment")?.addEventListener("change",e=>renderTeacherAssignmentRanking(e.target.value));
   $("tuitionSignupButton").addEventListener("click", async function () {
     const fullName = $("tuitionFullName").value.trim();
     const grade = $("tuitionGrade").value;
@@ -1051,7 +1216,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     await loadAssignments();
     if (document.getElementById("classroom")?.classList.contains("active")) await loadClassSessions();
     const role = profile.role || "learner";
-    if (role === "teacher" || role === "admin") {
+    if (role === "teacher" || role === "admin") { loadTeacherAssignmentManager();
       // Teacher/admin workspaces are exposed only when the role is assigned in the database.
       setRoleNavigation(role);
     }
@@ -1074,7 +1239,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       id = currentUser ? "dashboard" : "enrolment";
     }
     const shown = originalShowPage(id);
-    if (id === "teacher") { loadTeacherAssessments(); loadTeacherClassSessions(); }
+    if (id === "teacher") { loadTeacherAssessments(); loadTeacherClassSessions(); loadTeacherAssignmentManager(); }
     if (id === "classroom") loadClassSessions();
     return shown;
   };
