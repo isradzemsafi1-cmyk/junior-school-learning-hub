@@ -88,4 +88,5 @@ async function saveBulkGrid(){let exam=data.assessments.find(x=>x.id===$('gridEx
 $('gridExam').addEventListener('change',()=>{let id=$('gridExam').value;options('gridComponent',data.components.filter(x=>x.assessment_id===id),x=>x.title+' · '+x.scoring_mode,'Select component')});
 function renderAll(){renderExams();overview();analysis();ranking();renderBands()}
 boot();
-</script></body></html>
+</script><script src="./exam-analytics-enhancements.js"></script>
+</body></html>
