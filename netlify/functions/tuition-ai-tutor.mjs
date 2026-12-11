@@ -3,11 +3,21 @@ const json = (status, body) => new Response(JSON.stringify(body), {
   headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
 });
 
-const allowedGrades = new Set(["Grade 7", "Grade 8", "Grade 9"]);
-const allowedSubjects = new Set([
-  "Mathematics", "English", "Kiswahili", "Integrated Science", "Social Studies",
-  "CRE", "Agriculture", "Pre-Technical Studies", "Creative Arts and Sports"
-]);
+const curriculumByGrade = {
+  "Grade 1": ["English Language Activities","Kiswahili Language Activities","Indigenous Language Activities","Mathematical Activities","Environmental Activities","Creative Activities","Religious Education (CRE / IRE / HRE)"],
+  "Grade 2": ["English Language Activities","Kiswahili Language Activities","Indigenous Language Activities","Mathematical Activities","Environmental Activities","Creative Activities","Christian Religious Education","Islamic Religious Education","Hindu Religious Education"],
+  "Grade 3": ["English Language Activities","Kiswahili Language Activities","Indigenous Language Activities","Mathematical Activities","Environmental Activities","Creative Activities","Christian Religious Education","Islamic Religious Education","Hindu Religious Education"],
+  "Grade 4": ["English","Kiswahili","Mathematics","Science and Technology","Agriculture and Nutrition","Social Studies","Creative Arts","Religious Education (CRE / IRE / HRE)","Indigenous Languages","Arabic","French","German","Mandarin Chinese"],
+  "Grade 5": ["English","Kiswahili","Mathematics","Science and Technology","Agriculture and Nutrition","Social Studies","Creative Arts","Christian Religious Education","Islamic Religious Education","Hindu Religious Education","Indigenous Languages","Arabic","French","German","Mandarin Chinese"],
+  "Grade 6": ["English","Kiswahili","Mathematics","Science and Technology","Agriculture and Nutrition","Social Studies","Creative Arts","Christian Religious Education","Islamic Religious Education","Hindu Religious Education","Indigenous Languages","Arabic","French","German","Mandarin Chinese"],
+  "Grade 7": ["English","Kiswahili","Mathematics","Integrated Science","Social Studies","Agriculture","Pre-Technical Studies","Creative Arts and Sports","Religious Education (CRE / IRE / HRE)","Kenyan Sign Language","Indigenous Languages","Arabic","French","German","Mandarin Chinese"],
+  "Grade 8": ["English","Kiswahili","Mathematics","Integrated Science","Social Studies","Agriculture","Pre-Technical Studies","Creative Arts and Sports","Christian Religious Education","Islamic Religious Education","Hindu Religious Education","Kenyan Sign Language","Indigenous Languages","Arabic","French","German","Mandarin Chinese"],
+  "Grade 9": ["English","Kiswahili","Mathematics","Integrated Science","Social Studies","Agriculture","Pre-Technical Studies","Creative Arts and Sports","Christian Religious Education","Islamic Religious Education","Hindu Religious Education","Kenyan Sign Language","Indigenous Languages","Arabic","French","German","Mandarin Chinese"],
+  "Grade 10": ["English","Kiswahili","Core Mathematics / Essential Mathematics","Community Service Learning","Agriculture","Computer Studies","Home Science","Information Communication Technology","Biology","Chemistry","Physics","General Science","Business Studies","Geography","History and Citizenship","Christian Religious Education","Islamic Religious Education","Hindu Religious Education","Arabic","French","German","Mandarin Chinese","Literature in English","Fasihi ya Kiswahili","Indigenous Languages","Aviation","Building Construction","Electricity","Marine and Fisheries Technology","Media Technology","Metalwork","Power Mechanics","Woodwork","Fine Arts","Music and Dance","Physical Education","Sports and Recreation","Theatre and Film"],
+  "Grade 11": ["English","Kiswahili","Core Mathematics / Essential Mathematics","Community Service Learning","Agriculture","Computer Studies","Home Science","Information Communication Technology","Biology","Chemistry","Physics","General Science","Business Studies","Geography","History and Citizenship","Christian Religious Education","Islamic Religious Education","Hindu Religious Education","Arabic","French","German","Mandarin Chinese","Literature in English","Fasihi ya Kiswahili","Indigenous Languages","Aviation","Building Construction","Electricity","Marine and Fisheries Technology","Media Technology","Metalwork","Power Mechanics","Woodwork","Fine Arts","Music and Dance","Physical Education","Sports and Recreation","Theatre and Film"],
+  "Grade 12": ["English","Kiswahili","Core Mathematics / Essential Mathematics","Community Service Learning","Agriculture","Computer Studies","Home Science","Information Communication Technology","Biology","Chemistry","Physics","General Science","Business Studies","Geography","History and Citizenship","Christian Religious Education","Islamic Religious Education","Hindu Religious Education","Arabic","French","German","Mandarin Chinese","Literature in English","Fasihi ya Kiswahili","Indigenous Languages","Aviation","Building Construction","Electricity","Marine and Fisheries Technology","Media Technology","Metalwork","Power Mechanics","Woodwork","Fine Arts","Music and Dance","Physical Education","Sports and Recreation","Theatre and Film"]
+};
+const allowedGrades = new Set(Object.keys(curriculumByGrade));
 
 export default async (request) => {
   if (request.method !== "POST") return json(405, { error: "Only POST requests are allowed." });
@@ -34,7 +44,7 @@ export default async (request) => {
   if (question.length < 4 || question.length > 1200) {
     return json(400, { error: "Enter a question between 4 and 1,200 characters." });
   }
-  if (!allowedGrades.has(requestedGrade) || !allowedSubjects.has(subject)) {
+  if (!allowedGrades.has(requestedGrade) || !curriculumByGrade[requestedGrade].includes(subject)) {
     return json(400, { error: "Choose a supported grade and learning area." });
   }
 
@@ -67,7 +77,9 @@ export default async (request) => {
     }
 
     const instructions = [
-      "You are the Junior School Learning Hub AI Tutor for Kenyan learners in Grades 7, 8 and 9.",
+      "You are the Junior School Learning Hub AI Tutor for Kenyan learners in Grades 1 to 12.",
+      "Adapt vocabulary, reading level, examples, complexity, length and pace to the learner’s exact grade and school stage. For Grades 1–3 use short sentences, concrete examples and simple step-by-step activities; for Grades 4–6 build foundational subject vocabulary and reasoning; for Grades 7–9 use junior-school depth; for Grades 10–12 use senior-school depth and pathway-aware explanations.",
+      "For Senior School, distinguish the core learning areas from pathway and elective options. Do not imply every elective is compulsory or invent the learner’s pathway or subject combination.",
       "Teach in clear, friendly, age-appropriate language and use familiar Kenyan examples and metric units where useful.",
       "Support CBC learning by explaining concepts, showing worked examples, checking understanding and offering short practice questions.",
       "For Mathematics and Science, show steps and check calculations. For languages, use correct, respectful language. For CRE and Social Studies, be balanced and respectful.",
@@ -79,7 +91,7 @@ export default async (request) => {
       "Do not simply complete a whole assignment without teaching; explain the method and invite the learner to try a step."
     ].join(" ");
 
-    const prompt = "Learner grade: " + requestedGrade + ". Learning area: " + subject + ". Learner question: " + question;
+    const prompt = "Learner grade: " + requestedGrade + ". School stage: " + (Number(requestedGrade.replace(/[^0-9]/g, "")) <= 3 ? "Lower Primary" : Number(requestedGrade.replace(/[^0-9]/g, "")) <= 6 ? "Upper Primary" : Number(requestedGrade.replace(/[^0-9]/g, "")) <= 9 ? "Junior School" : "Senior School") + ". Learning area: " + subject + ". Learner question: " + question;
     const aiResponse = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + openaiKey },
