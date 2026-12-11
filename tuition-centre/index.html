@@ -698,8 +698,8 @@ document.getElementById("saveFlashcard")?.addEventListener("click",()=>{
 });
 document.getElementById("flashSubject")?.addEventListener("change",()=>{activeFlashcard=0;flashShowingAnswer=false;renderFlashcard()});
 document.getElementById("flipFlashcard")?.addEventListener("click",()=>{flashShowingAnswer=!flashShowingAnswer;renderFlashcard()});
-document.getElementById("nextFlashcard")?.addEventListener("click",()=>{const n=studyData.cards.filter(c=>c.subject===document.getElementById("flashSubject").value).length;if(n){activeFlashcard=(activeFlashcard+1)%n;flashShowingAnswer=false;renderFlashcard()}});
-document.getElementById("deleteFlashcard")?.addEventListener("click",()=>{const subject=document.getElementById("flashSubject").value,cards=studyData.cards.filter(c=>c.subject===subject);if(!cards.length)return;const id=cards[activeFlashcard]?.id;studyData.cards=studyData.cards.filter(c=>c.id!==id);activeFlashcard=0;writeStudyStore(studyData);renderFlashcard()});
+document.getElementById("nextFlashcard")?.addEventListener("click",()=>{const n=studyData.cards.filter(c=>c.subject===document.getElementById("flashSubject").value&&Number(c.grade||7)===selectedGrade).length;if(n){activeFlashcard=(activeFlashcard+1)%n;flashShowingAnswer=false;renderFlashcard()}});
+document.getElementById("deleteFlashcard")?.addEventListener("click",()=>{const subject=document.getElementById("flashSubject").value,cards=studyData.cards.filter(c=>c.subject===subject&&Number(c.grade||7)===selectedGrade);if(!cards.length)return;const id=cards[activeFlashcard]?.id;studyData.cards=studyData.cards.filter(c=>c.id!==id);activeFlashcard=0;writeStudyStore(studyData);renderFlashcard()});
 function studyNoteKey(){return "Grade "+selectedGrade+"::"+document.getElementById("studyNoteSubject").value}
 function loadStudyNote(){const subject=document.getElementById("studyNoteSubject").value;document.getElementById("studyNotes").value=studyData.notes[studyNoteKey()]||(selectedGrade===7?studyData.notes[subject]||"":"")}
 document.getElementById("studyNoteSubject")?.addEventListener("change",loadStudyNote);
@@ -925,15 +925,19 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     rows.innerHTML='<tr><td colspan="4">Loading your academic record…</td></tr>';
     const [attempts,submissions]=await Promise.all([
       client.from("tuition_assessment_attempts").select("id,score,total_questions,percentage,submitted_at,tuition_assessments(title,subject,grade)").eq("learner_id",currentUser.id).order("submitted_at",{ascending:false}).limit(30),
-      client.from("tuition_submissions").select("id,assignment_id,status,score,max_score,submitted_at,tuition_assignments(title,subject,grade,max_score)").eq("learner_id",currentUser.id).order("submitted_at",{ascending:false}).limit(30)
+      client.from("tuition_submissions").select("id,assignment_id,status,score,max_score,submitted_at").eq("learner_id",currentUser.id).order("submitted_at",{ascending:false}).limit(30)
     ]);
     if(attempts.error||submissions.error){rows.innerHTML='<tr><td colspan="4">Could not load your academic record: '+escapeHtml(attempts.error?.message||submissions.error?.message||"Please try again.")+'</td></tr>';return;}
+    const assignmentIds=[...new Set((submissions.data||[]).map(x=>x.assignment_id).filter(Boolean))];
+    let assignmentRecords=[];
+    if(assignmentIds.length){const result=await client.from("tuition_assignments").select("id,title,subject,grade,max_score").in("id",assignmentIds);if(result.error){rows.innerHTML='<tr><td colspan="4">Could not load assignment details: '+escapeHtml(result.error.message)+'</td></tr>';return;}assignmentRecords=result.data||[];}
+    const assignmentMap=new Map(assignmentRecords.map(x=>[x.id,x]));
     const quizRows=(attempts.data||[]).map(x=>{
       const a=Array.isArray(x.tuition_assessments)?x.tuition_assessments[0]:x.tuition_assessments;
       return {title:a?.title||"Online assessment",subject:a?.subject||"—",score:(x.score??0)+"/"+(x.total_questions??0),feedback:Number(x.percentage||0).toFixed(1)+"%",date:x.submitted_at,kind:"Assessment"};
     });
     const assignmentRows=(submissions.data||[]).filter(x=>x.status==="marked").map(x=>{
-      const a=Array.isArray(x.tuition_assignments)?x.tuition_assignments[0]:x.tuition_assignments;
+      const a=assignmentMap.get(x.assignment_id);
       const max=x.max_score||a?.max_score||0;
       return {title:a?.title||"Teacher-marked assignment",subject:a?.subject||"—",score:(x.score??0)+"/"+max,feedback:"Marked",date:x.submitted_at,kind:"Assignment"};
     });
