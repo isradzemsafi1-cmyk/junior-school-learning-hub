@@ -1168,6 +1168,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     $("portalAvatar").textContent = "J";
     $("portalSignOut").hidden = true;
     setRoleNavigation("learner");
+    applyGradeAccess();
     showPage("enrolment"); setAuthTab("login");
     say("You have signed out.");
   });
@@ -1342,12 +1343,25 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     if(error){msg.textContent="Save failed: "+error.message;return;}
     msg.textContent="Assessment saved.";e.target.reset();await loadTeacherAssessments();
   });
+  function applyGradeAccess() {
+    const gradeNumber = Number(String(currentProfile?.grade || "").replace(/[^0-9]/g, ""));
+    const isLearner = currentProfile?.role === "learner" && gradeNumber >= 1 && gradeNumber <= 12;
+    document.querySelectorAll(".grade-choice").forEach(button => {
+      button.disabled = isLearner && Number(button.dataset.grade) !== gradeNumber;
+    });
+    ["tGrade","aGrade","aiTutorGrade","tuitionGrade"].forEach(id => {
+      const field = $(id);
+      if (!field) return;
+      if (isLearner) field.value = id === "tuitionGrade" ? "Grade " + gradeNumber : "Grade " + gradeNumber;
+      field.disabled = isLearner;
+    });
+  }
   function syncAiTutorGrade() {
     const gradeSelect = $("aiTutorGrade");
     if (!gradeSelect) return;
-    const grade = currentProfile?.grade;
-    if (/^Grade (?:[1-9]|1[0-2])$/.test(grade||"")) {
-      gradeSelect.value = grade;
+    const gradeNumber = Number(String(currentProfile?.grade || "").replace(/[^0-9]/g, ""));
+    if (gradeNumber >= 1 && gradeNumber <= 12) {
+      gradeSelect.value = "Grade " + gradeNumber;
       gradeSelect.disabled = currentProfile?.role === "learner";
     } else {
       gradeSelect.disabled = false;
@@ -1387,7 +1401,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const send = $("aiTutorSend");
     if (!question) return;
     if (!currentUser) { status.textContent = "Please sign in to use your AI Tutor."; return; }
-    if (currentProfile?.role === "learner" && currentProfile?.grade !== grade) {
+    if (currentProfile?.role === "learner" && Number(String(currentProfile?.grade||"").replace(/[^0-9]/g,"")) !== Number(String(grade||"").replace(/[^0-9]/g,""))) {
       status.textContent = "Your selected grade does not match your learner profile. Contact the tuition administrator.";
       return;
     }
@@ -1432,6 +1446,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       $("portalRegister").hidden = false;
       $("aiTutorGuestActions").hidden = false;
       setRoleNavigation("learner");
+      applyGradeAccess();
       return;
     }
     const profile = await loadProfile(currentUser);
@@ -1442,6 +1457,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     $("portalRegister").hidden = true;
     $("aiTutorGuestActions").hidden = true;
     syncAiTutorGrade();
+    applyGradeAccess();
     await loadAssignments();
     if (document.getElementById("classroom")?.classList.contains("active")) await loadClassSessions();
     const role = profile.role || "learner";
