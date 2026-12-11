@@ -1493,6 +1493,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     syncAiTutorGrade();
     applyGradeAccess();
     await loadAssignments();
+    await loadLearnerProgress();
     if (document.getElementById("classroom")?.classList.contains("active")) await loadClassSessions();
     const role = profile.role || "learner";
     if (role === "teacher" || role === "admin") { loadTeacherAssignmentManager();
@@ -1521,6 +1522,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     if (id === "teacher") { loadTeacherAssessments(); loadTeacherClassSessions(); loadTeacherAssignmentManager(); }
     if (id === "classroom") loadClassSessions();
     if (id === "assessments") loadUnifiedPractice();
+    if (id === "results") loadLearnerProgress();
     return shown;
   };
 })();
