@@ -125,7 +125,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
    <div class="hero">
     <div class="hero-copy"><div class="eyebrow" style="color:#c7e4ff">WELCOME TO YOUR LEARNING SPACE</div>
      <h1>Learn. Practise. Shine.</h1>
-     <p>Structured CBC tuition for Grades 7, 8 and 9 — wherever you are.</p>
+     <p>A connected CBC learning space for Grades 1–12 — wherever you are.</p>
      <button class="btn hero-btn" onclick="showPage('classroom')">Explore classrooms <span>→</span></button>
     </div><div class="hero-art"><div class="hero-orbit">🎓</div><div class="hero-book">📚</div><div class="hero-spark">✦</div></div>
    </div>
@@ -133,7 +133,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
     <span class="pill">✓ Free learner registration</span></div>
    <div class="viewbar"><span>View as</span><div class="viewtabs"><button class="viewtab active" data-view="learner">Learner view</button><button class="viewtab" data-view="teacher">Teacher view</button><button class="viewtab" data-view="parent">Parent view</button></div></div>
    <div class="grid stats">
-    <div class="stat"><div class="topline">Junior school grades <span class="bubble">🎓</span></div><strong>3</strong><small>Grades 7, 8 and 9</small></div>
+    <div class="stat"><div class="topline">Junior school grades <span class="bubble">🎓</span></div><strong>3</strong><small>Grades 1–12</small></div>
     <div class="stat"><div class="topline">Weekly programme <span class="bubble">📅</span></div><strong>7 days</strong><small>Learning throughout the week</small></div>
     <div class="stat"><div class="topline">Daily teaching periods <span class="bubble">🕒</span></div><strong>3</strong><small>One-hour learning sessions</small></div>
     <div class="stat"><div class="topline">Learning areas <span class="bubble">📘</span></div><strong>1–12</strong><small>Primary to Senior School</small></div>
@@ -145,9 +145,9 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
    </div>
    <div class="grid two">
     <div class="panel"><div class="panelhead"><div><div class="eyebrow">PROGRAMME</div><h3 style="margin-top:5px">Weekly programme preview</h3></div><a onclick="showPage('timetable')">Full timetable →</a></div>
-     <div class="lesson"><div class="time">5:00–6:00 PM</div><div style="flex:1"><b>Mathematics</b><small>Sample timetable · Monday</small></div><span class="tag green">Period 1</span></div>
-     <div class="lesson"><div class="time">6:10–7:10 PM</div><div style="flex:1"><b>English</b><small>Sample timetable · Monday</small></div><span class="tag">Period 2</span></div>
-     <div class="lesson"><div class="time">7:20–8:20 PM</div><div style="flex:1"><b>Integrated Science</b><small>Sample timetable · Monday</small></div><span class="tag gray">Period 3</span></div>
+     <div class="lesson"><div class="time">5:00–6:00 PM</div><div style="flex:1"><b id="dashboardPeriod1">Mathematics</b><small>Sample timetable · Monday</small></div><span class="tag green">Period 1</span></div>
+     <div class="lesson"><div class="time">6:10–7:10 PM</div><div style="flex:1"><b id="dashboardPeriod2">English</b><small>Sample timetable · Monday</small></div></div>
+     <div class="lesson"><div class="time">7:20–8:20 PM</div><div style="flex:1"><b id="dashboardPeriod3">Integrated Science</b><small>Sample timetable · Monday</small></div></div>
     </div>
     <div class="panel"><div class="panelhead"><div><div class="eyebrow">CONTINUE LEARNING</div><h3 style="margin-top:5px">Your learning tools</h3></div></div>
      <div class="toolrow" onclick="showPage('aiTutor')"><div class="toolicon">✦</div><div><b>AI Tutor</b><small>Get step-by-step explanations, worked examples and guided practice for your grade.</small></div><span>→</span></div>
@@ -162,7 +162,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 
   <section class="page" id="aiTutor">
    <div class="welcome">
-    <div><div class="eyebrow">PERSONALISED CBC LEARNING</div><h1>AI Learning Assistant</h1><p>Ask questions, explore concepts and practise step by step with your Grade 7–9 learning companion.</p></div>
+    <div><div class="eyebrow">PERSONALISED CBC LEARNING</div><h1>AI Learning Assistant</h1><p>Ask questions, explore concepts and practise step by step with your Grade 1–12 learning companion.</p></div>
     <span class="pill">✦ AI-powered study support</span>
    </div>
    <div class="grid two">
@@ -221,7 +221,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 
   <section class="page" id="assignments">
    <div class="welcome"><div><div class="eyebrow">COURSEWORK AND SUBMISSIONS</div><h1>Assignments</h1><p>Read teacher instructions, complete your work and submit a document or scanned pages.</p></div><span class="pill">Learner workspace</span></div>
-   <div class="panel"><div class="panelhead"><h3>My assignments</h3><span class="muted">Grade 8 · Sample list</span></div>
+   <div class="panel"><div class="panelhead"><h3>My assignments</h3><span class="muted" id="assignmentGradeLabel">Your grade · Published work</span></div>
     <table><thead><tr><th>Assignment</th><th>Learning area</th><th>Due date</th><th>Status</th><th>Action</th></tr></thead><tbody id="tuitionAssignmentRows"><tr><td colspan="5">Sign in to view assignments for your grade.</td></tr></tbody></table>
    </div>
    <div class="panel"><div class="panelhead"><h3>How to submit your work</h3></div><div class="grid quick">
@@ -462,51 +462,68 @@ let selectedGrade=7;
 let subjects=curriculumByGrade[selectedGrade].areas.slice();
 function gradeInfo(n){return curriculumByGrade[Number(n)]||curriculumByGrade[7]}
 function areaIcon(name){const s=name.toLowerCase();if(s.includes('math'))return '➗';if(s.includes('english')||s.includes('kiswahili')||s.includes('language')||s.includes('literature'))return '📖';if(s.includes('science')||['biology','chemistry','physics'].some(x=>s.includes(x)))return '🔬';if(s.includes('social')||s.includes('history')||s.includes('geography'))return '🌍';if(s.includes('agri'))return '🌱';if(s.includes('art')||s.includes('music')||s.includes('sports')||s.includes('theatre'))return '🎨';if(s.includes('technical')||s.includes('construction')||s.includes('electricity')||s.includes('metal')||s.includes('wood')||s.includes('aviation'))return '🛠️';if(s.includes('religious')||s.includes('christian')||s.includes('islamic')||s.includes('hindu'))return '📘';return '🧭'}
+function setSelectOptions(id,values,preferred){
+ const el=document.getElementById(id);if(!el)return;
+ const previous=preferred||el.value;
+ const options=values.map(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;return option});
+ el.replaceChildren(...options);
+ el.value=values.includes(previous)?previous:(values[0]||'');
+}
+function setGradeSelect(id,grade){
+ const el=document.getElementById(id);if(!el)return;
+ const numeric=id==='taGrade';
+ const options=Array.from({length:12},(_,i)=>{const n=i+1;const option=document.createElement('option');option.value=numeric?String(n):'Grade '+n;option.textContent='Grade '+n;return option});
+ el.replaceChildren(...options);el.value=numeric?String(grade):'Grade '+grade;
+}
 function renderGradeAreas(){
- const info=gradeInfo(selectedGrade);subjects=[...(info.core||[]),...info.areas,...(info.options||[])];
+ const info=gradeInfo(selectedGrade);
+ subjects=[...(info.core||[]),...info.areas,...(info.options||[])];
  const gradeLabel='Grade '+selectedGrade;
  const desc=document.getElementById('gradeDescription');if(desc)desc.textContent=info.description;
  const title=document.getElementById('resourceGradeTitle');if(title)title.textContent=gradeLabel+' Learning Areas';
  const note=document.getElementById('resourceGradeDescription');if(note)note.textContent=info.level+' · '+info.description;
+ const curriculumNote=document.getElementById('resourceCurriculumNote');
+ if(curriculumNote)curriculumNote.textContent=info.core
+  ? 'Senior School: the four core learning areas are listed first. The remaining areas are pathway and elective options; learners choose subjects with guidance from their school. This catalogue is a guide, not a substitute for the school’s approved subject combination.'
+  : 'Learning areas are grouped by the Kenya CBC stage. Optional languages are identified separately. Only notes, quizzes and other materials already published to the library can be opened; a learning area may not yet have resources.';
  const timetableLabel=document.getElementById('timetableGradeLabel');if(timetableLabel)timetableLabel.textContent=gradeLabel+' · Sample';
- const timetableDescription=document.getElementById('timetableDescription');if(timetableDescription)timetableDescription.textContent=info.level+' sample programme. Periods are illustrative; confirm the final tuition timetable with the academy.
+ const timetableDescription=document.getElementById('timetableDescription');if(timetableDescription)timetableDescription.textContent=info.level+' sample programme. Periods are illustrative; confirm the final tuition timetable with the academy.';
+ const assignmentLabel=document.getElementById('assignmentGradeLabel');if(assignmentLabel)assignmentLabel.textContent=gradeLabel+' · Published work';
  const host=document.getElementById('resourceTiles');
  if(host){
-  const core=info.core||[];
-  host.innerHTML=[...core.map(s=>({s,kind:'CORE'})),...info.areas.map(s=>({s,kind:info.core?'ELECTIVE / PATHWAY OPTION':'LEARNING AREA'})),...(info.options||[]).map(s=>({s,kind:'OPTIONAL LEARNING AREA'}))].map(({s,kind})=>'<div class="tile" role="button" tabindex="0" data-area="'+s.replace(/"/g,'&quot;')+'"><div class="tileicon">'+areaIcon(s)+'</div><b>'+s+'</b><span>'+kind+' · Open learning and practice activities</span></div>').join('');
+  const cards=[...(info.core||[]).map(s=>({s,kind:'CORE LEARNING AREA'})),...info.areas.map(s=>({s,kind:info.core?'PATHWAY / ELECTIVE OPTION':'LEARNING AREA'})),...(info.options||[]).map(s=>({s,kind:'OPTIONAL LEARNING AREA'}))];
+  host.innerHTML=cards.map(({s,kind})=>'<div class="tile" role="button" tabindex="0" data-area="'+s.replace(/"/g,'&quot;')+'"><div class="tileicon">'+areaIcon(s)+'</div><b>'+s+'</b><span>'+kind+' · Check available published resources</span></div>').join('');
   host.querySelectorAll('[data-area]').forEach(tile=>{const open=()=>{const field=document.getElementById('aSubject');if(field)field.value=tile.dataset.area;showPage('assessments');if(typeof loadQuiz==='function')loadQuiz()};tile.addEventListener('click',open);tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
  }
- const quiz=document.getElementById('freeQuizSubject');
- if(quiz){const previous=quiz.value;quiz.innerHTML=subjects.map(s=>'<option value="'+s.replace(/"/g,'&quot;')+'">'+s+'</option>').join('');if(subjects.includes(previous))quiz.value=previous}
- ['aiTutorSubject','aSubject'].forEach(id=>{const el=document.getElementById(id);if(el){const previous=el.value;el.innerHTML=subjects.map(s=>'<option value="'+s.replace(/"/g,'&quot;')+'">'+s+'</option>').join('');if(subjects.includes(previous))el.value=previous}});
- ['aGrade','tGrade','aiTutorGrade'].forEach(id=>{const el=document.getElementById(id);if(el){const previous=el.value;el.innerHTML=Array.from({length:12},(_,i)=>'<option value="Grade '+(i+1)+'">Grade '+(i+1)+'</option>').join('');el.value=previous||('Grade '+selectedGrade)}});
- const ag=document.getElementById('aGrade');if(ag)ag.value='Grade '+selectedGrade;
- const tg=document.getElementById('tGrade');if(tg)tg.value='Grade '+selectedGrade;
- const atg=document.getElementById('aiTutorGrade');if(atg)atg.value='Grade '+selectedGrade;
+ ['aiTutorSubject','aSubject','freeQuizSubject','flashSubject','studyNoteSubject','studyTaskSubject','taSubject','tamSubject','csSubject'].forEach(id=>setSelectOptions(id,subjects));
+ ['tGrade','aGrade','aiTutorGrade','taGrade','tamGrade','csGrade'].forEach(id=>setGradeSelect(id,selectedGrade));
+ const quizGrade=document.getElementById('aGrade');if(quizGrade)quizGrade.value='Grade '+selectedGrade;
+ const tutorGrade=document.getElementById('aiTutorGrade');if(tutorGrade)tutorGrade.value='Grade '+selectedGrade;
+ const timetableGrade=document.getElementById('tGrade');if(timetableGrade)timetableGrade.value='Grade '+selectedGrade;
+ const dashboardSubjects=info.core?[...info.core,...info.areas]:info.areas;
+ ['dashboardPeriod1','dashboardPeriod2','dashboardPeriod3'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=dashboardSubjects[i%dashboardSubjects.length]||'Learning activity'});
 }
 function selectGrade(n){
- selectedGrade=Number(n);
+ const next=Number(n);if(!Number.isInteger(next)||next<1||next>12)return;
+ selectedGrade=next;
  document.querySelectorAll('.grade-choice').forEach(x=>x.classList.toggle('active',Number(x.dataset.grade)===selectedGrade));
  const gradeField=document.getElementById('tuitionGrade');if(gradeField)gradeField.value='Grade '+selectedGrade;
+ const level=gradeInfo(selectedGrade).level;
+ const selectedLabel=document.querySelector('.grade-panel .panelhead .muted');if(selectedLabel)selectedLabel.textContent=level+' selected';
  renderGradeAreas();drawTimetable();
 }
 function buildGradeChoices(){
- const host=document.getElementById('gradeChoices');if(!host)return;
- host.innerHTML=Array.from({length:12},(_,i)=>{const n=i+1,level=n<=3?'Lower Primary':n<=6?'Upper Primary':n<=9?'Junior School':'Senior School';return '<button type="button" class="grade-choice'+(n===selectedGrade?' active':'')+'" data-grade="'+n+'"><span>GRADE</span><b>'+n+'</b><small>'+level+'</small></button>'}).join('');
- host.querySelectorAll('.grade-choice').forEach(b=>b.addEventListener('click',()=>selectGrade(b.dataset.grade)));
- ['tGrade','aGrade','aiTutorGrade'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',()=>selectGrade(String(el.value).replace(/[^0-9]/g,'')))});
+ const host=document.getElementById('gradeChoices');if(host){
+  host.innerHTML=Array.from({length:12},(_,i)=>{const n=i+1,level=n<=3?'Lower Primary':n<=6?'Upper Primary':n<=9?'Junior School':'Senior School';return '<button type="button" class="grade-choice'+(n===selectedGrade?' active':'')+'" data-grade="'+n+'"><span>GRADE</span><b>'+n+'</b><small>'+level+'</small></button>'}).join('');
+  host.querySelectorAll('.grade-choice').forEach(b=>b.addEventListener('click',()=>selectGrade(b.dataset.grade)));
+ }
+ ['tGrade','aGrade','aiTutorGrade','taGrade','tamGrade','csGrade','tuitionGrade'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',()=>selectGrade(String(el.value).replace(/[^0-9]/g,'')))});
 }
 const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const timetable={};
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));let names={dashboard:'Dashboard',timetable:'Timetable',assessments:'Practice assessment',assignments:'Assignments',classroom:'Virtual classrooms',aiTutor:'AI Tutor',results:'Results & progress',resources:'Learning areas',studyTools:'Free study tools',profile:'My profile',teacher:'Teacher workspace',admin:'Administration',enrolment:'Enrolment',support:'Help & support'};document.getElementById('crumb').textContent=names[id]||id;window.scrollTo(0,0)}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.querySelectorAll('.grade-choice').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('.grade-choice').forEach(x=>x.classList.toggle('active',x===b));
- const g=b.dataset.grade;
- document.querySelector('.grade-panel .panelhead .muted').textContent=g+' selected';
- document.getElementById('gradeDescription').textContent=g+' learning activities, weekly tuition timetable and practice assessments are ready to explore.';
- document.getElementById('tGrade').value=g;
-}));
+// Grade choice handlers are attached after the twelve buttons are rendered.
 document.querySelectorAll('.viewtab').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('.viewtab').forEach(x=>x.classList.toggle('active',x===b));
  const v=b.dataset.view;
@@ -514,7 +531,7 @@ document.querySelectorAll('.viewtab').forEach(b=>b.addEventListener('click',()=>
 }));
 
 // Portal roles are loaded from the authenticated profile; learners cannot choose their own role.
-function drawTimetable(){const day=document.getElementById('tDay').value;const info=gradeInfo(selectedGrade);const all=info.core?[...info.core,...info.areas]:info.areas;const rows=days.filter(d=>day==='all'||d===day).map((d,di)=>{const chosen=[0,1,2].map(i=>all[(di*3+i)%all.length]);return '<tr><td><b>'+d+'</b><br><span class="muted">Grade '+selectedGrade+'</span></td>'+chosen.map((s,i)=>'<td>'+s+'<br><span class="muted">'+(d==='Saturday'||d==='Sunday'?['9:00–10:00','10:10–11:10','11:20–12:20'][i]:['5:00–6:00','6:10–7:10','7:20–8:20'][i])+'</span></td>').join('')+'</tr>'}).join('');document.getElementById('timetableBody').innerHTML=rows}
+function drawTimetable(){const day=document.getElementById('tDay').value;const info=gradeInfo(selectedGrade);const all=info.core?[...info.core,...info.areas]:info.areas;const rows=days.filter(d=>day==='all'||d===day).map((d,di)=>{const chosen=[0,1,2].map(i=>all[(di*3+i)%all.length]);return '<tr><td><b>'+d+'</b><br><span class="muted">Grade '+selectedGrade+'</span></td>'+chosen.map((s,i)=>'<td>'+s+'<br><span class="muted">'+(d==='Saturday'||d==='Sunday'?['9:00–10:00','10:10–11:10','11:20–12:20'][i]:['5:00–6:00','6:10–7:10','7:20–8:20'][i])+'</span></td>').join('')+'</tr>'}).join('');document.getElementById('timetableBody').innerHTML=rows;const pill=document.getElementById('timetableGradeLabel');if(pill)pill.textContent='Grade '+selectedGrade+' · Sample'}
 document.getElementById('tDay').addEventListener('change',drawTimetable);drawTimetable();
 buildGradeChoices();renderGradeAreas();
 const bank={
@@ -798,7 +815,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const host=$("unifiedPracticeList");
     if(!host)return;
     if(!currentUser){host.innerHTML='<div class="empty">Please sign in to view published work for your grade.</div>';return;}
-    const grade=Number(String(currentProfile?.grade||"").replace(/\\D/g,""));
+    const grade=Number(String(currentProfile?.grade||"").replace(/[^0-9]/g,""));
     if(!grade){host.innerHTML='<div class="empty">Your learner profile has no grade. Update your profile or contact the administrator.</div>';return;}
     host.innerHTML='<div class="empty">Loading your published learning tasks…</div>';
     const [assignments,quizzes]=await Promise.all([
@@ -1060,7 +1077,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const saved=await client.from("tuition_assignments").insert(payload);
     if(saved.error){if(attachmentPath)await client.storage.from("tuition-assignment-files").remove([attachmentPath]);btn.disabled=false;msg.textContent="Could not save assignment: "+saved.error.message;return;}
     btn.disabled=false;msg.textContent=payload.published?"Assignment published to the selected grade.":"Assignment saved as a draft.";
-    e.target.reset();$("tamGrade").value="Grade 9";$("tamSubject").value="Integrated Science";$("tamMaxScore").value="30";
+    e.target.reset();$("tamGrade").value="Grade "+selectedGrade;$("tamSubject").value=subjects[0]||"";$("tamMaxScore").value="30";
     await loadTeacherAssignmentManager();
   });
   $("tamRefresh")?.addEventListener("click",loadTeacherAssignmentManager);
@@ -1138,7 +1155,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   window.loadQuiz = async function() {
     const area=$("quizArea");
     if(!currentUser){ area.textContent="Please sign in to access published assessments."; showPage("enrolment"); setAuthTab("login"); return; }
-    const grade=Number(($("aGrade").value||"").replace(/\D/g,"")) || Number(currentProfile?.grade);
+    const grade=Number(($("aGrade").value||"").replace(/[^0-9]/g,"")) || Number(String(currentProfile?.grade||"").replace(/[^0-9]/g,""));
     const subject=$("aSubject").value;
     if(!grade){area.textContent="Your profile has no grade. Please update your learner profile.";return;}
     area.textContent="Loading published assessments…";
@@ -1273,7 +1290,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       const response=await fetch("./assessment-bank.json",{cache:"no-store"});
       if(!response.ok)throw new Error("Question bank file could not be loaded.");
       const bank=await response.json();let added=0,skipped=0;
-      for(const gradeLabel of ["Grade 7","Grade 8","Grade 9"]){
+      for(const gradeLabel of Object.keys(bank).filter(label=>/^Grade (?:[1-9]|1[0-2])$/.test(label)).sort((a,b)=>Number(a.replace(/[^0-9]/g,""))-Number(b.replace(/[^0-9]/g,"")))){
         const grade=Number(gradeLabel.replace(/\D/g,""));
         for(const subject of Object.keys(bank[gradeLabel]||{})){
           const title=`${gradeLabel} ${subject} Question Bank`;
@@ -1286,7 +1303,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
           if(saved.error)throw saved.error;added++;
         }
       }
-      msg.textContent=`Import complete: ${added} draft banks added; ${skipped} existing banks skipped. Review and publish each bank when ready.`;
+      msg.textContent=`Import complete: ${added} draft banks added from the question-bank grades currently supplied; ${skipped} existing banks skipped. New grades can be imported automatically when their question banks are added. Review and publish each bank when ready.`;
       await loadTeacherAssessments();
     }catch(error){msg.textContent="Import stopped: "+(error.message||String(error));}
   });
