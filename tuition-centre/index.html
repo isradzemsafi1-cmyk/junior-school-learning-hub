@@ -197,7 +197,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
   </section>
 
   <section class="page" id="timetable">
-   <div class="welcome"><div><div class="eyebrow">WEEKLY PROGRAMME</div><h1>My Timetable</h1><p>Three daily learning periods, with Mathematics scheduled four times each week.</p></div><span class="pill">Grade 8 · Sample</span></div>
+   <div class="welcome"><div><div class="eyebrow">WEEKLY PROGRAMME</div><h1>My Timetable</h1><p id="timetableDescription">A sample weekly programme that adapts its learning areas to the selected grade.</p></div><span class="pill" id="timetableGradeLabel">Grade 7 · Sample</span></div>
    <div class="panel"><div class="controls"><select id="tGrade"><option>Grade 7</option><option selected>Grade 8</option><option>Grade 9</option></select><select id="tDay"><option value="all">All days</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
     <table><thead><tr><th>Day</th><th>Period 1</th><th>Period 2</th><th>Period 3</th></tr></thead><tbody id="timetableBody"></tbody></table>
     <p class="muted">Weekdays: 5:00–6:00 PM, 6:10–7:10 PM, 7:20–8:20 PM. Weekends: 9:00–10:00 AM, 10:10–11:10 AM, 11:20 AM–12:20 PM.</p>
@@ -468,6 +468,8 @@ function renderGradeAreas(){
  const desc=document.getElementById('gradeDescription');if(desc)desc.textContent=info.description;
  const title=document.getElementById('resourceGradeTitle');if(title)title.textContent=gradeLabel+' Learning Areas';
  const note=document.getElementById('resourceGradeDescription');if(note)note.textContent=info.level+' · '+info.description;
+ const timetableLabel=document.getElementById('timetableGradeLabel');if(timetableLabel)timetableLabel.textContent=gradeLabel+' · Sample';
+ const timetableDescription=document.getElementById('timetableDescription');if(timetableDescription)timetableDescription.textContent=info.level+' sample programme. Periods are illustrative; confirm the final tuition timetable with the academy.
  const host=document.getElementById('resourceTiles');
  if(host){
   const core=info.core||[];
@@ -492,6 +494,7 @@ function buildGradeChoices(){
  const host=document.getElementById('gradeChoices');if(!host)return;
  host.innerHTML=Array.from({length:12},(_,i)=>{const n=i+1,level=n<=3?'Lower Primary':n<=6?'Upper Primary':n<=9?'Junior School':'Senior School';return '<button type="button" class="grade-choice'+(n===selectedGrade?' active':'')+'" data-grade="'+n+'"><span>GRADE</span><b>'+n+'</b><small>'+level+'</small></button>'}).join('');
  host.querySelectorAll('.grade-choice').forEach(b=>b.addEventListener('click',()=>selectGrade(b.dataset.grade)));
+ ['tGrade','aGrade','aiTutorGrade'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',()=>selectGrade(String(el.value).replace(/\\D/g,'')))});
 }
 const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const timetable={};
