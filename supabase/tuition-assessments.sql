@@ -4,7 +4,7 @@
 create table if not exists public.tuition_assessments (
   id uuid primary key default gen_random_uuid(),
   title text not null check (char_length(title) between 1 and 140),
-  grade integer not null check (grade in (7,8,9)),
+  grade integer not null check (grade between 1 and 12),
   subject text not null,
   instructions text not null default '',
   duration_minutes integer not null default 30 check (duration_minutes between 5 and 180),
@@ -12,7 +12,9 @@ create table if not exists public.tuition_assessments (
   published boolean not null default false,
   created_by uuid not null references auth.users(id) on delete cascade,
   created_at timestamptz not null default now()
-);
+ );
+alter table public.tuition_assessments drop constraint if exists tuition_assessments_grade_check;
+alter table public.tuition_assessments add constraint tuition_assessments_grade_check check (grade between 1 and 12);
 alter table public.tuition_assessments enable row level security;
 
 drop policy if exists "tuition assessments teachers manage" on public.tuition_assessments;
