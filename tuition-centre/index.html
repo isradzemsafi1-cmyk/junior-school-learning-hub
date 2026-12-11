@@ -44,6 +44,51 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 .ai-prompt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:12px;margin:9px 0;color:var(--ink);font-size:11px}.ai-prompt:hover{border-color:#9bbce7;background:#f5f9ff}
 @media(max-width:720px){.ai-compose-footer{align-items:stretch}.ai-compose-footer .btn{width:100%}.ai-chat{min-height:190px}}
 .study-task{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #edf1f6;font-size:11px}.study-task label{flex:1;line-height:1.4}.study-task.done label{text-decoration:line-through;color:var(--muted)}.study-task small{display:block;color:var(--muted);margin-top:3px}.flashcard-face{min-height:105px;display:grid;place-items:center;text-align:center;padding:18px;background:#f4f8ff;border:1px solid #dce9fa;border-radius:10px;font-size:15px;font-weight:700;color:var(--navy);white-space:pre-wrap}.study-task button{border:0;background:#fff;color:var(--red);font-size:17px}.offline-pill{font-size:10px;color:var(--green);font-weight:800}
+
+/* Enrolment gateway styles are deliberately scoped to #enrolment only. */
+#enrolment .enrolment-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:265px;padding:30px 36px;border-radius:18px;overflow:hidden;color:#fff;background:linear-gradient(112deg,#102b55 0%,#1558a4 65%,#159bb7 100%);box-shadow:0 14px 32px #153c6d20}
+#enrolment .enrolment-hero-copy{max-width:680px;position:relative;z-index:1}
+#enrolment .enrolment-kicker{font-size:10px;letter-spacing:1.35px;font-weight:800;color:#c8e8ff}
+#enrolment .enrolment-hero h1{font-size:clamp(30px,4vw,43px);line-height:1.08;margin:13px 0;color:#fff;letter-spacing:-.7px}
+#enrolment .enrolment-hero h1 span{color:#9fe8f3}
+#enrolment .enrolment-hero p{max-width:590px;color:#e0efff;font-size:13px;line-height:1.7;margin:0}
+#enrolment .enrolment-hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+#enrolment .enrolment-hero-pills span{font-size:10px;font-weight:800;color:#fff;background:#ffffff1b;border:1px solid #ffffff35;padding:7px 10px;border-radius:30px}
+#enrolment .enrolment-hero-note{font-size:11px;color:#c4e7ff;font-weight:800;margin-top:18px;letter-spacing:.5px}
+#enrolment .enrolment-hero-art{width:205px;height:180px;position:relative;flex:none}
+#enrolment .enrolment-orbit{position:absolute;right:30px;top:20px;width:132px;height:132px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;font-size:65px;background:#ffffff12;box-shadow:0 0 0 18px #ffffff09}
+#enrolment .enrolment-book{position:absolute;right:145px;bottom:10px;font-size:36px;transform:rotate(-12deg)}
+#enrolment .enrolment-spark{position:absolute;right:4px;top:0;color:#bfefff;font-size:32px}
+#enrolment .enrolment-benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:15px 0}
+#enrolment .enrolment-benefit{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0;box-shadow:var(--shadow)}
+#enrolment .enrolment-benefit>span{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;background:#edf4ff;color:var(--blue);font-size:18px;font-weight:800}
+#enrolment .enrolment-benefit b{display:block;font-size:11px;color:var(--navy);margin-bottom:4px}
+#enrolment .enrolment-benefit small{display:block;color:var(--muted);font-size:9px;line-height:1.4}
+#enrolment .enrolment-layout{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.6fr);gap:15px;align-items:start}
+#enrolment .enrolment-steps{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:var(--shadow)}
+#enrolment .enrolment-section-label{font-size:9px;letter-spacing:1.2px;font-weight:900;color:var(--blue)}
+#enrolment .enrolment-step{display:flex;align-items:flex-start;gap:10px;margin-top:19px}
+#enrolment .enrolment-step>span{width:27px;height:27px;flex:none;display:grid;place-items:center;border-radius:50%;background:#eaf3ff;color:#1769d2;font-size:11px;font-weight:900}
+#enrolment .enrolment-step b{display:block;color:var(--navy);font-size:11px;margin:2px 0 4px}
+#enrolment .enrolment-step small{display:block;color:var(--muted);font-size:10px;line-height:1.5}
+#enrolment .enrolment-free-note{margin-top:22px;padding:13px;border-radius:10px;background:#eaf8f0;border:1px solid #d1efdd}
+#enrolment .enrolment-free-note b{display:block;color:#08764c;font-size:12px}
+#enrolment .enrolment-free-note small{display:block;color:#477b61;font-size:10px;margin-top:4px}
+#enrolment .enrolment-auth-card{max-width:none;margin:0;padding:21px}
+#enrolment .enrolment-auth-heading h2{font-size:20px;color:var(--navy);margin:7px 0 5px}
+#enrolment .enrolment-auth-heading p{font-size:11px;color:var(--muted);margin:0}
+#enrolment .auth-tabs{margin:17px 0}
+#enrolment .auth-tab{font-size:11px;min-height:42px}
+#enrolment .enrolment-form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}
+#enrolment .enrolment-submit{width:100%;min-height:46px;font-size:12px;letter-spacing:.2px;background:linear-gradient(100deg,#1769d2,#138bb2);box-shadow:0 7px 16px #1769d226}
+#enrolment .enrolment-submit:hover{filter:brightness(1.05)}
+#enrolment .enrolment-privacy{margin-top:15px;margin-bottom:0}
+#enrolment .enrolment-switch-note{font-size:10px;color:var(--muted);margin:15px 0 0}
+#enrolment .enrolment-text-button{border:0;background:transparent;color:var(--blue);font-weight:800;font-size:10px;padding:0;text-decoration:underline}
+#enrolment .privacy-note{margin-bottom:0}
+@media(max-width:900px){#enrolment .enrolment-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}#enrolment .enrolment-layout{grid-template-columns:1fr}#enrolment .enrolment-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#enrolment .enrolment-section-label{grid-column:1/-1}#enrolment .enrolment-step{margin-top:4px}#enrolment .enrolment-free-note{grid-column:1/-1;margin-top:3px}}
+@media(max-width:600px){#enrolment .enrolment-hero{min-height:0;padding:24px 20px}#enrolment .enrolment-hero-art{display:none}#enrolment .enrolment-hero h1{font-size:31px}#enrolment .enrolment-benefits{gap:8px}#enrolment .enrolment-benefit{padding:10px;align-items:flex-start}#enrolment .enrolment-benefit>span{width:29px;height:29px;font-size:15px}#enrolment .enrolment-benefit small{font-size:9px}#enrolment .enrolment-steps{display:block;padding:16px}#enrolment .enrolment-step{margin-top:14px}#enrolment .enrolment-free-note{margin-top:17px}#enrolment .enrolment-auth-card{padding:15px}#enrolment .auth-tabs{gap:4px}#enrolment .auth-tab{padding:9px 6px;font-size:10px}#enrolment .enrolment-form-grid{grid-template-columns:1fr;gap:0}}
+
 </style></head>
 <body>
 <div class="layout">
@@ -333,33 +378,59 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
   </section>
 
   <section class="page" id="enrolment">
-   <div class="welcome"><div><div class="eyebrow">JOIN THE LEARNING COMMUNITY</div><h1>Free learner enrolment</h1><p>Create your learner account or sign in to continue learning.</p></div><span class="pill">Registration fee: KES 0</span></div>
-   <div class="panel" style="max-width:780px">
-    <div class="notice">Learner contact details are private. They are collected for learning-related communication and should only be accessed by authorised staff. Parent/guardian contact is recommended for learners under 18.</div>
-    <div class="auth-tabs"><button class="auth-tab active" id="tuitionLoginTab" type="button">Sign in</button><button class="auth-tab" id="tuitionSignupTab" type="button">Create free account</button></div>
-    <div id="tuitionLoginPane">
-     <h3>Welcome back</h3><p class="muted">Sign in using your existing Junior School Learning Hub learner account.</p>
-     <div class="field"><label>Email address</label><input id="tuitionLoginEmail" type="email" autocomplete="email" placeholder="Enter your registered email"></div>
-     <div class="field"><label>Password</label><input id="tuitionLoginPassword" type="password" autocomplete="current-password" placeholder="Enter your password"></div>
-     <button class="btn" id="tuitionLoginButton" type="button">Sign in to AI Virtual Academy</button>
+   <div class="enrolment-hero">
+    <div class="enrolment-hero-copy">
+     <div class="enrolment-kicker">🎓 JUNIOR SCHOOL LEARNING HUB · AI VIRTUAL ACADEMY</div>
+     <h1>Your learning journey<br><span>starts here.</span></h1>
+     <p>Join a CBC-aligned digital learning space built for Grade 7, 8 and 9 learners. Learn at your pace, practise with purpose and get support when you need it.</p>
+     <div class="enrolment-hero-pills"><span>✓ Grades 7–9</span><span>✓ CBC aligned</span><span>✓ KES 0 enrolment</span></div>
+     <div class="enrolment-hero-note">Learn today. Lead tomorrow.</div>
     </div>
-    <div id="tuitionSignupPane" hidden>
-     <h3>Create your learner account</h3><p class="muted">Registration is free. Use a valid email address that you can access.</p>
-     <div class="grid" style="grid-template-columns:1fr 1fr">
-      <div class="field"><label>Learner's full name *</label><input id="tuitionFullName" autocomplete="name" placeholder="Enter learner's full name" required></div>
-      <div class="field"><label>Grade *</label><select id="tuitionGrade" required><option value="">Select grade</option><option value="Grade 7">Grade 7</option><option value="Grade 8">Grade 8</option><option value="Grade 9">Grade 9</option></select></div>
-      <div class="field"><label>Email address *</label><input id="tuitionEmail" type="email" autocomplete="email" placeholder="name@example.com" required></div>
-      <div class="field"><label>Learner phone number *</label><input id="tuitionPhone" type="tel" autocomplete="tel" placeholder="07XX XXX XXX" required></div>
-      <div class="field"><label>Parent / guardian name</label><input id="tuitionGuardianName" placeholder="Parent or guardian full name"></div>
-      <div class="field"><label>Parent / guardian phone</label><input id="tuitionGuardianPhone" type="tel" placeholder="07XX XXX XXX"></div>
-      <div class="field"><label>Create password *</label><input id="tuitionPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"></div>
-      <div class="field"><label>Confirm password *</label><input id="tuitionPasswordConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter password"></div>
+    <div class="enrolment-hero-art" aria-hidden="true"><div class="enrolment-orbit">🎓</div><div class="enrolment-book">📚</div><div class="enrolment-spark">✦</div></div>
+   </div>
+   <div class="enrolment-benefits" aria-label="Academy learning benefits">
+    <div class="enrolment-benefit"><span>✦</span><div><b>AI Tutor</b><small>Get guided explanations and learning support.</small></div></div>
+    <div class="enrolment-benefit"><span>▣</span><div><b>Virtual classrooms</b><small>Connect with scheduled learning sessions.</small></div></div>
+    <div class="enrolment-benefit"><span>▤</span><div><b>Learning areas</b><small>Explore your CBC learning resources.</small></div></div>
+    <div class="enrolment-benefit"><span>✎</span><div><b>Practice assessments</b><small>Test your understanding and build confidence.</small></div></div>
+   </div>
+   <div class="enrolment-layout">
+    <div class="enrolment-steps">
+     <div class="enrolment-section-label">START IN THREE SIMPLE STEPS</div>
+     <div class="enrolment-step"><span>1</span><div><b>Create your free account</b><small>Enter your learner details and choose your grade.</small></div></div>
+     <div class="enrolment-step"><span>2</span><div><b>Confirm your email</b><small>Follow the verification link if Supabase requests it.</small></div></div>
+     <div class="enrolment-step"><span>3</span><div><b>Sign in and start learning</b><small>Open your AI Virtual Academy learning space.</small></div></div>
+     <div class="enrolment-free-note"><b>Registration fee: KES 0</b><small>Creating your learner account is free.</small></div>
+    </div>
+    <div class="panel enrolment-auth-card">
+     <div class="enrolment-auth-heading"><div class="enrolment-section-label">JOIN THE LEARNING COMMUNITY</div><h2>Become an academy learner</h2><p>New here? Create your account. Already enrolled? Sign in.</p></div>
+     <div class="auth-tabs"><button class="auth-tab active" id="tuitionSignupTab" type="button">＋ Enrol free</button><button class="auth-tab" id="tuitionLoginTab" type="button">Returning learner · Sign in</button></div>
+     <div id="tuitionSignupPane">
+      <h3>Create your learner account</h3><p class="muted">Registration is free. Use a valid email address that you can access.</p>
+      <div class="grid enrolment-form-grid">
+       <div class="field"><label>Learner's full name *</label><input id="tuitionFullName" autocomplete="name" placeholder="Enter learner's full name" required></div>
+       <div class="field"><label>Grade *</label><select id="tuitionGrade" required><option value="">Select grade</option><option value="Grade 7">Grade 7</option><option value="Grade 8">Grade 8</option><option value="Grade 9">Grade 9</option></select></div>
+       <div class="field"><label>Email address *</label><input id="tuitionEmail" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+       <div class="field"><label>Learner phone number *</label><input id="tuitionPhone" type="tel" autocomplete="tel" placeholder="07XX XXX XXX" required></div>
+       <div class="field"><label>Parent / guardian name</label><input id="tuitionGuardianName" placeholder="Parent or guardian full name"></div>
+       <div class="field"><label>Parent / guardian phone</label><input id="tuitionGuardianPhone" type="tel" placeholder="07XX XXX XXX"></div>
+       <div class="field"><label>Create password *</label><input id="tuitionPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"></div>
+       <div class="field"><label>Confirm password *</label><input id="tuitionPasswordConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter password"></div>
+      </div>
+      <label class="check"><input id="tuitionConsent" type="checkbox"><span>I confirm the information is correct. If the learner is under 18, a parent or guardian has been informed and agrees to registration and learning-related communication.</span></label>
+      <button class="btn enrolment-submit" id="tuitionSignupButton" type="button">ENROL NOW — IT'S FREE <span>→</span></button>
      </div>
-     <label class="check"><input id="tuitionConsent" type="checkbox"><span>I confirm the information is correct. If the learner is under 18, a parent or guardian has been informed and agrees to registration and learning-related communication.</span></label>
-     <button class="btn" id="tuitionSignupButton" type="button">Create free learner account →</button>
+     <div id="tuitionLoginPane" hidden>
+      <h3>Welcome back</h3><p class="muted">Sign in using your existing Junior School Learning Hub learner account.</p>
+      <div class="field"><label>Email address</label><input id="tuitionLoginEmail" type="email" autocomplete="email" placeholder="Enter your registered email"></div>
+      <div class="field"><label>Password</label><input id="tuitionLoginPassword" type="password" autocomplete="current-password" placeholder="Enter your password"></div>
+      <button class="btn enrolment-submit" id="tuitionLoginButton" type="button">Sign in to AI Virtual Academy →</button>
+      <p class="enrolment-switch-note">New to the Academy? <button type="button" class="enrolment-text-button" onclick="document.getElementById('tuitionSignupTab').click()">Create your free learner account</button></p>
+     </div>
+     <p id="tuitionAuthMessage" class="muted" role="status" aria-live="polite" style="margin-top:14px"></p>
+     <div class="notice enrolment-privacy">🔒 Learner contact details are private and are collected for learning-related communication. Only authorised staff should access them. Parent/guardian contact is recommended for learners under 18.</div>
+     <p class="privacy-note">Your password is handled by Supabase Authentication. Existing main-site learner accounts can sign in here.</p>
     </div>
-    <p id="tuitionAuthMessage" class="muted" role="status" aria-live="polite" style="margin-top:14px"></p>
-    <p class="privacy-note">Your password is handled by Supabase Authentication. The portal does not display learner contact details publicly. Existing main-site learner accounts can sign in here.</p>
    </div>
   </section>
   <section class="page" id="support">
