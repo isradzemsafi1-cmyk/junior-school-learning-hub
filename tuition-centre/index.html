@@ -125,7 +125,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
    <div class="hero">
     <div class="hero-copy"><div class="eyebrow" style="color:#c7e4ff">WELCOME TO YOUR LEARNING SPACE</div>
      <h1>Learn. Practise. Shine.</h1>
-     <p>Structured CBC tuition for Grades 7, 8 and 9 — wherever you are.</p>
+     <p>A connected CBC learning space for Grades 1–12 — wherever you are.</p>
      <button class="btn hero-btn" onclick="showPage('classroom')">Explore classrooms <span>→</span></button>
     </div><div class="hero-art"><div class="hero-orbit">🎓</div><div class="hero-book">📚</div><div class="hero-spark">✦</div></div>
    </div>
@@ -133,7 +133,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
     <span class="pill">✓ Free learner registration</span></div>
    <div class="viewbar"><span>View as</span><div class="viewtabs"><button class="viewtab active" data-view="learner">Learner view</button><button class="viewtab" data-view="teacher">Teacher view</button><button class="viewtab" data-view="parent">Parent view</button></div></div>
    <div class="grid stats">
-    <div class="stat"><div class="topline">Junior school grades <span class="bubble">🎓</span></div><strong>3</strong><small>Grades 7, 8 and 9</small></div>
+    <div class="stat"><div class="topline">Supported school grades <span class="bubble">🎓</span></div><strong>12</strong><small>Grades 1–12</small></div>
     <div class="stat"><div class="topline">Weekly programme <span class="bubble">📅</span></div><strong>7 days</strong><small>Learning throughout the week</small></div>
     <div class="stat"><div class="topline">Daily teaching periods <span class="bubble">🕒</span></div><strong>3</strong><small>One-hour learning sessions</small></div>
     <div class="stat"><div class="topline">Learning areas <span class="bubble">📘</span></div><strong>1–12</strong><small>Primary to Senior School</small></div>
@@ -145,9 +145,9 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
    </div>
    <div class="grid two">
     <div class="panel"><div class="panelhead"><div><div class="eyebrow">PROGRAMME</div><h3 style="margin-top:5px">Weekly programme preview</h3></div><a onclick="showPage('timetable')">Full timetable →</a></div>
-     <div class="lesson"><div class="time">5:00–6:00 PM</div><div style="flex:1"><b>Mathematics</b><small>Sample timetable · Monday</small></div><span class="tag green">Period 1</span></div>
-     <div class="lesson"><div class="time">6:10–7:10 PM</div><div style="flex:1"><b>English</b><small>Sample timetable · Monday</small></div><span class="tag">Period 2</span></div>
-     <div class="lesson"><div class="time">7:20–8:20 PM</div><div style="flex:1"><b>Integrated Science</b><small>Sample timetable · Monday</small></div><span class="tag gray">Period 3</span></div>
+     <div class="lesson"><div class="time">5:00–6:00 PM</div><div style="flex:1"><b id="dashboardPeriod1">Mathematics</b><small>Sample timetable · Monday</small></div><span class="tag green">Period 1</span></div>
+     <div class="lesson"><div class="time">6:10–7:10 PM</div><div style="flex:1"><b id="dashboardPeriod2">English</b><small>Sample timetable · Monday</small></div></div>
+     <div class="lesson"><div class="time">7:20–8:20 PM</div><div style="flex:1"><b id="dashboardPeriod3">Integrated Science</b><small>Sample timetable · Monday</small></div></div>
     </div>
     <div class="panel"><div class="panelhead"><div><div class="eyebrow">CONTINUE LEARNING</div><h3 style="margin-top:5px">Your learning tools</h3></div></div>
      <div class="toolrow" onclick="showPage('aiTutor')"><div class="toolicon">✦</div><div><b>AI Tutor</b><small>Get step-by-step explanations, worked examples and guided practice for your grade.</small></div><span>→</span></div>
@@ -162,7 +162,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 
   <section class="page" id="aiTutor">
    <div class="welcome">
-    <div><div class="eyebrow">PERSONALISED CBC LEARNING</div><h1>AI Learning Assistant</h1><p>Ask questions, explore concepts and practise step by step with your Grade 7–9 learning companion.</p></div>
+    <div><div class="eyebrow">PERSONALISED CBC LEARNING</div><h1>AI Learning Assistant</h1><p>Ask questions, explore concepts and practise step by step with your Grade 1–12 learning companion.</p></div>
     <span class="pill">✦ AI-powered study support</span>
    </div>
    <div class="grid two">
@@ -221,7 +221,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 
   <section class="page" id="assignments">
    <div class="welcome"><div><div class="eyebrow">COURSEWORK AND SUBMISSIONS</div><h1>Assignments</h1><p>Read teacher instructions, complete your work and submit a document or scanned pages.</p></div><span class="pill">Learner workspace</span></div>
-   <div class="panel"><div class="panelhead"><h3>My assignments</h3><span class="muted">Grade 8 · Sample list</span></div>
+   <div class="panel"><div class="panelhead"><h3>My assignments</h3><span class="muted" id="assignmentGradeLabel">Your grade · Published work</span></div>
     <table><thead><tr><th>Assignment</th><th>Learning area</th><th>Due date</th><th>Status</th><th>Action</th></tr></thead><tbody id="tuitionAssignmentRows"><tr><td colspan="5">Sign in to view assignments for your grade.</td></tr></tbody></table>
    </div>
    <div class="panel"><div class="panelhead"><h3>How to submit your work</h3></div><div class="grid quick">
@@ -238,8 +238,8 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 
   <section class="page" id="results">
    <div class="welcome"><div><div class="eyebrow">ACADEMIC PERFORMANCE</div><h1>Results & Progress</h1><p>Review assessment performance and teacher-marked assignments.</p></div><span class="pill">Academic record</span></div>
-   <div class="grid stats"><div class="stat"><div class="topline">Average score</div><strong>78%</strong><small>Sample record</small></div><div class="stat"><div class="topline">Assessments</div><strong id="resultAttempts">6</strong><small>Completed</small></div><div class="stat"><div class="topline">Assignments marked</div><strong>4</strong><small>Teacher assessed</small></div><div class="stat"><div class="topline">Learning areas</div><strong>9</strong><small>Grade 8</small></div></div>
-   <div class="panel"><div class="panelhead"><h3>Recent results</h3></div><table><thead><tr><th>Assessment</th><th>Learning area</th><th>Score</th><th>Feedback</th></tr></thead><tbody><tr><td>Fractions and decimals</td><td>Mathematics</td><td>18/20</td><td><span class="tag green">Very good</span></td></tr><tr><td>Cells and organisation</td><td>Integrated Science</td><td>16/20</td><td><span class="tag green">Good</span></td></tr><tr><td>Comprehension</td><td>English</td><td>16/20</td><td><span class="tag amber">Keep practising</span></td></tr></tbody></table></div>
+   <div class="grid stats"><div class="stat"><div class="topline">Average score</div><strong id="resultAverage">—</strong><small>Based on your saved assessment attempts</small></div><div class="stat"><div class="topline">Assessments</div><strong id="resultAttempts">0</strong><small>Completed</small></div><div class="stat"><div class="topline">Assignments marked</div><strong id="resultMarkedAssignments">0</strong><small>Teacher assessed</small></div><div class="stat"><div class="topline">Learning areas</div><strong id="profileLearningAreaCount">—</strong><small id="profileLearningAreaGrade">Selected grade</small></div></div>
+   <div class="panel"><div class="panelhead"><h3>Recent results</h3></div><table><thead><tr><th>Assessment</th><th>Learning area</th><th>Score</th><th>Feedback</th></tr></thead><tbody id="learnerResultRows"><tr><td colspan="4">Sign in to view your saved assessment results and marked assignments.</td></tr></tbody></table></div>
   </section>
 
   <section class="page" id="resources">
@@ -316,11 +316,11 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 <label><input type="checkbox" id="taPublish"> Publish immediately</label>
 <button class="btn" type="submit">Save assessment</button><p id="taMessage" role="status"></p>
 </form></div>
-<div class="panel"><div class="panelhead"><h3>Question bank</h3></div><p>Import the prepared 540-question bank as unpublished drafts. Review each grade and learning area before publishing it to learners.</p><button class="btn secondary" type="button" id="importQuestionBankBtn">Import 27 grade/learning-area banks</button><p id="bankImportMessage" role="status"></p></div>
+<div class="panel"><div class="panelhead"><h3>Question bank</h3></div><p>Import the currently prepared 540-question bank as unpublished drafts. It contains Grade 7, Grade 8 and Grade 9 banks; other grades can be added as their question banks are authored and quality-checked.</p><button class="btn secondary" type="button" id="importQuestionBankBtn">Import available question banks</button><p id="bankImportMessage" role="status"></p></div>
 <div class="panel"><div class="panelhead"><h3>Your assessments and drafts</h3></div><table><thead><tr><th>Title</th><th>Grade</th><th>Learning area</th><th>Questions</th><th>Status</th><th>Action</th></tr></thead><tbody id="taRows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
 
 <div class="panel" id="teacherAssignmentManager">
- <div class="panelhead"><div><h3>Assignment & Examination Management</h3><p class="muted">Create coursework, collect submissions, award marks and review class performance.</p></div><span class="tag green">Grades 7–9</span></div>
+ <div class="panelhead"><div><h3>Assignment & Examination Management</h3><p class="muted">Create coursework, collect submissions, award marks and review class performance.</p></div><span class="tag green">Grades 1–12</span></div>
  <form id="teacherAssignmentForm">
   <div class="controls">
    <input id="tamTitle" required maxlength="160" placeholder="Assignment title">
@@ -382,8 +382,8 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
     <div class="enrolment-hero-copy">
      <div class="enrolment-kicker">🎓 JUNIOR SCHOOL LEARNING HUB · AI VIRTUAL ACADEMY</div>
      <h1>Your learning journey<br><span>starts here.</span></h1>
-     <p>Join a CBC-aligned digital learning space built for Grade 7, 8 and 9 learners. Learn at your pace, practise with purpose and get support when you need it.</p>
-     <div class="enrolment-hero-pills"><span>✓ Grades 7–9</span><span>✓ CBC aligned</span><span>✓ KES 0 enrolment</span></div>
+     <p>Join a CBC-aligned digital learning space built for learners in Grades 1–12. Learn at your pace, practise with purpose and get support when you need it.</p>
+     <div class="enrolment-hero-pills"><span>✓ Grades 1–12</span><span>✓ CBC aligned</span><span>✓ KES 0 enrolment</span></div>
      <div class="enrolment-hero-note">Learn today. Lead tomorrow.</div>
     </div>
     <div class="enrolment-hero-art" aria-hidden="true"><div class="enrolment-orbit">🎓</div><div class="enrolment-book">📚</div><div class="enrolment-spark">✦</div></div>
@@ -445,68 +445,93 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 <div class="modalback" id="markModal"><div class="modal"><h3>Mark learner submission</h3><p id="markLearnerLabel">Review the submitted work, award marks and provide useful feedback.</p><div class="notice" id="markSubmissionLink">Open learner's submitted document before marking.</div><div class="field"><label>Score *</label><input id="markScore" type="number" min="0" max="1000" step="0.5" placeholder="Enter mark"></div><div class="field"><label>Teacher comment / feedback</label><textarea id="markFeedback" placeholder="Highlight strengths, corrections and what the learner should improve..."></textarea></div><div class="field"><label>Return corrected file (optional)</label><input id="markReturnedFile" type="file" accept=".doc,.docx,.pdf,.jpg,.jpeg,.png"></div><div class="modalfoot"><button class="btn ghost" onclick="closeModal('markModal')">Cancel</button><button class="btn" id="saveMarkButton" type="button">Save marks & return work</button></div></div></div>
 <script>
 const curriculumByGrade={
-1:{level:'Lower Primary',description:'Foundational literacy, numeracy, environmental understanding, creativity and values.',areas:['English Language Activities','Kiswahili Language Activities','Indigenous Language Activities','Mathematical Activities','Environmental Activities','Creative Activities','Religious Education (CRE / IRE / HRE)']},
-2:{level:'Lower Primary',description:'Foundational literacy, numeracy, environmental understanding, creativity and values.',areas:['English Language Activities','Kiswahili Language Activities','Indigenous Language Activities','Mathematical Activities','Environmental Activities','Creative Activities','Christian Religious Education','Islamic Religious Education','Hindu Religious Education']},
-3:{level:'Lower Primary',description:'Foundational literacy, numeracy, environmental understanding, creativity and values.',areas:['English Language Activities','Kiswahili Language Activities','Indigenous Language Activities','Mathematical Activities','Environmental Activities','Creative Activities','Christian Religious Education','Islamic Religious Education','Hindu Religious Education']},
-4:{level:'Upper Primary',description:'Languages, mathematics, science and technology, social studies, agriculture, creative arts and religious education.',areas:['English','Kiswahili','Mathematics','Science and Technology','Agriculture and Nutrition','Social Studies','Creative Arts','Religious Education (CRE / IRE / HRE)','Indigenous Languages'],options:['Arabic','French','German','Mandarin Chinese']},
-5:{level:'Upper Primary',description:'Languages, mathematics, science and technology, social studies, agriculture, creative arts and religious education.',areas:['English','Kiswahili','Mathematics','Science and Technology','Agriculture and Nutrition','Social Studies','Creative Arts','Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
-6:{level:'Upper Primary',description:'Languages, mathematics, science and technology, social studies, agriculture, creative arts and religious education.',areas:['English','Kiswahili','Mathematics','Science and Technology','Agriculture and Nutrition','Social Studies','Creative Arts','Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
-7:{level:'Junior School',description:'Junior School learning areas with language, religious education and other optional language choices.',areas:['English','Kiswahili','Mathematics','Integrated Science','Social Studies','Agriculture','Pre-Technical Studies','Creative Arts and Sports','Religious Education (CRE / IRE / HRE)'],options:['Kenyan Sign Language','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
-8:{level:'Junior School',description:'Junior School learning areas with language, religious education and other optional language choices.',areas:['English','Kiswahili','Mathematics','Integrated Science','Social Studies','Agriculture','Pre-Technical Studies','Creative Arts and Sports','Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Kenyan Sign Language','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
-9:{level:'Junior School',description:'Junior School learning areas with language, religious education and other optional language choices.',areas:['English','Kiswahili','Mathematics','Integrated Science','Social Studies','Agriculture','Pre-Technical Studies','Creative Arts and Sports','Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Kenyan Sign Language','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
+1:{level:'Lower Primary',description:'Foundational literacy, numeracy, environmental understanding, creativity and values.',areas:['English Language Activities','Kiswahili Language Activities','Indigenous Language Activities','Mathematical Activities','Environmental Activities','Creative Activities','Religious Education'],options:['Christian Religious Education','Islamic Religious Education','Hindu Religious Education']},
+2:{level:'Lower Primary',description:'Foundational literacy, numeracy, environmental understanding, creativity and values.',areas:['English Language Activities','Kiswahili Language Activities','Indigenous Language Activities','Mathematical Activities','Environmental Activities','Creative Activities','Religious Education'],options:['Christian Religious Education','Islamic Religious Education','Hindu Religious Education']},
+3:{level:'Lower Primary',description:'Foundational literacy, numeracy, environmental understanding, creativity and values.',areas:['English Language Activities','Kiswahili Language Activities','Indigenous Language Activities','Mathematical Activities','Environmental Activities','Creative Activities','Religious Education'],options:['Christian Religious Education','Islamic Religious Education','Hindu Religious Education']},
+4:{level:'Upper Primary',description:'Languages, mathematics, science and technology, social studies, agriculture, creative arts and religious education.',areas:['English','Kiswahili','Mathematics','Science and Technology','Agriculture and Nutrition','Social Studies','Creative Arts','Religious Education'],options:['Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
+5:{level:'Upper Primary',description:'Languages, mathematics, science and technology, social studies, agriculture, creative arts and religious education.',areas:['English','Kiswahili','Mathematics','Science and Technology','Agriculture and Nutrition','Social Studies','Creative Arts','Religious Education'],options:['Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
+6:{level:'Upper Primary',description:'Languages, mathematics, science and technology, social studies, agriculture, creative arts and religious education.',areas:['English','Kiswahili','Mathematics','Science and Technology','Agriculture and Nutrition','Social Studies','Creative Arts','Religious Education'],options:['Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
+7:{level:'Junior School',description:'Junior School learning areas with language, religious education and other optional language choices.',areas:['English','Kiswahili','Mathematics','Integrated Science','Social Studies','Agriculture','Pre-Technical Studies','Creative Arts and Sports','Religious Education'],options:['Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Kenyan Sign Language','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
+8:{level:'Junior School',description:'Junior School learning areas with language, religious education and other optional language choices.',areas:['English','Kiswahili','Mathematics','Integrated Science','Social Studies','Agriculture','Pre-Technical Studies','Creative Arts and Sports','Religious Education'],options:['Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Kenyan Sign Language','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
+9:{level:'Junior School',description:'Junior School learning areas with language, religious education and other optional language choices.',areas:['English','Kiswahili','Mathematics','Integrated Science','Social Studies','Agriculture','Pre-Technical Studies','Creative Arts and Sports','Religious Education'],options:['Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Kenyan Sign Language','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
 10:{level:'Senior School',description:'Four core learning areas and three electives selected with guidance according to the learner’s pathway, interests and career direction.',core:['English','Kiswahili','Core Mathematics / Essential Mathematics','Community Service Learning'],areas:['Agriculture','Computer Studies','Home Science','Information Communication Technology','Biology','Chemistry','Physics','General Science','Business Studies','Geography','History and Citizenship','Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Arabic','French','German','Mandarin Chinese','Literature in English','Fasihi ya Kiswahili','Indigenous Languages','Aviation','Building Construction','Electricity','Marine and Fisheries Technology','Media Technology','Metalwork','Power Mechanics','Woodwork','Fine Arts','Music and Dance','Physical Education','Sports and Recreation','Theatre and Film']},
 11:{level:'Senior School',description:'Four core learning areas and three electives selected with guidance according to the learner’s pathway, interests and career direction.',core:['English','Kiswahili','Core Mathematics / Essential Mathematics','Community Service Learning'],areas:['Agriculture','Computer Studies','Home Science','Information Communication Technology','Biology','Chemistry','Physics','General Science','Business Studies','Geography','History and Citizenship','Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Arabic','French','German','Mandarin Chinese','Literature in English','Fasihi ya Kiswahili','Indigenous Languages','Aviation','Building Construction','Electricity','Marine and Fisheries Technology','Media Technology','Metalwork','Power Mechanics','Woodwork','Fine Arts','Music and Dance','Physical Education','Sports and Recreation','Theatre and Film']},
 12:{level:'Senior School',description:'Four core learning areas and three electives selected with guidance according to the learner’s pathway, interests and career direction.',core:['English','Kiswahili','Core Mathematics / Essential Mathematics','Community Service Learning'],areas:['Agriculture','Computer Studies','Home Science','Information Communication Technology','Biology','Chemistry','Physics','General Science','Business Studies','Geography','History and Citizenship','Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Arabic','French','German','Mandarin Chinese','Literature in English','Fasihi ya Kiswahili','Indigenous Languages','Aviation','Building Construction','Electricity','Marine and Fisheries Technology','Media Technology','Metalwork','Power Mechanics','Woodwork','Fine Arts','Music and Dance','Physical Education','Sports and Recreation','Theatre and Film']}
 };
+const seniorPathways={
+ 'STEM': ['Biology','Chemistry','Physics','General Science','Agriculture','Computer Studies','Home Science','Drawing and Design','Aviation Technology','Building Construction','Electricity','Marine and Fisheries Technology','Media Technology','Metalwork','Power Mechanics','Woodwork','Information Communication Technology'],
+ 'Social Sciences': ['Advanced English','Literature in English','Indigenous Languages','Kiswahili Kipevu','Kenyan Sign Language','Sign Language','Fasihi ya Kiswahili','Arabic','French','German','Mandarin Chinese','History and Citizenship','Geography','Business Studies','Christian Religious Education','Islamic Religious Education','Hindu Religious Education'],
+ 'Arts & Sports Science': ['Sports and Recreation','Physical Education','Music and Dance','Theatre and Film','Fine Arts']
+};
+[10,11,12].forEach(grade=>{curriculumByGrade[grade].pathways=seniorPathways;curriculumByGrade[grade].areas=Object.values(seniorPathways).flat()});
 let selectedGrade=7;
 let subjects=curriculumByGrade[selectedGrade].areas.slice();
 function gradeInfo(n){return curriculumByGrade[Number(n)]||curriculumByGrade[7]}
 function areaIcon(name){const s=name.toLowerCase();if(s.includes('math'))return '➗';if(s.includes('english')||s.includes('kiswahili')||s.includes('language')||s.includes('literature'))return '📖';if(s.includes('science')||['biology','chemistry','physics'].some(x=>s.includes(x)))return '🔬';if(s.includes('social')||s.includes('history')||s.includes('geography'))return '🌍';if(s.includes('agri'))return '🌱';if(s.includes('art')||s.includes('music')||s.includes('sports')||s.includes('theatre'))return '🎨';if(s.includes('technical')||s.includes('construction')||s.includes('electricity')||s.includes('metal')||s.includes('wood')||s.includes('aviation'))return '🛠️';if(s.includes('religious')||s.includes('christian')||s.includes('islamic')||s.includes('hindu'))return '📘';return '🧭'}
+function setSelectOptions(id,values,preferred){
+ const el=document.getElementById(id);if(!el)return;
+ const previous=preferred||el.value;
+ const options=values.map(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;return option});
+ el.replaceChildren(...options);
+ el.value=values.includes(previous)?previous:(values[0]||'');
+}
+function setGradeSelect(id,grade){
+ const el=document.getElementById(id);if(!el)return;
+ const numeric=id==='taGrade';
+ const options=Array.from({length:12},(_,i)=>{const n=i+1;const option=document.createElement('option');option.value=numeric?String(n):'Grade '+n;option.textContent='Grade '+n;return option});
+ el.replaceChildren(...options);el.value=numeric?String(grade):'Grade '+grade;
+}
 function renderGradeAreas(){
- const info=gradeInfo(selectedGrade);subjects=[...(info.core||[]),...info.areas,...(info.options||[])];
+ const info=gradeInfo(selectedGrade);
+ subjects=[...(info.core||[]),...info.areas,...(info.options||[])];
  const gradeLabel='Grade '+selectedGrade;
  const desc=document.getElementById('gradeDescription');if(desc)desc.textContent=info.description;
  const title=document.getElementById('resourceGradeTitle');if(title)title.textContent=gradeLabel+' Learning Areas';
  const note=document.getElementById('resourceGradeDescription');if(note)note.textContent=info.level+' · '+info.description;
+ const curriculumNote=document.getElementById('resourceCurriculumNote');
+ if(curriculumNote)curriculumNote.textContent=info.core
+  ? 'Senior School: the four core learning areas are listed first. Electives are grouped under STEM, Social Sciences, and Arts & Sports Science. Learners follow their approved subject combination; this catalogue is a guide, not a substitute for school placement and pathway advice.'
+  : 'Learning areas are grouped by the Kenya CBC stage. Optional religious education and language choices are identified separately. Only notes, quizzes and other materials already published to the library can be opened; a learning area may not yet have resources.';
  const timetableLabel=document.getElementById('timetableGradeLabel');if(timetableLabel)timetableLabel.textContent=gradeLabel+' · Sample';
- const timetableDescription=document.getElementById('timetableDescription');if(timetableDescription)timetableDescription.textContent=info.level+' sample programme. Periods are illustrative; confirm the final tuition timetable with the academy.
+ const timetableDescription=document.getElementById('timetableDescription');if(timetableDescription)timetableDescription.textContent=info.level+' sample programme. Periods are illustrative; confirm the final tuition timetable with the academy.';
+ const assignmentLabel=document.getElementById('assignmentGradeLabel');if(assignmentLabel)assignmentLabel.textContent=gradeLabel+' · Published work';
+ const areaCount=document.getElementById('profileLearningAreaCount');if(areaCount)areaCount.textContent=String(subjects.length);
+ const areaGrade=document.getElementById('profileLearningAreaGrade');if(areaGrade)areaGrade.textContent=gradeLabel;
  const host=document.getElementById('resourceTiles');
  if(host){
-  const core=info.core||[];
-  host.innerHTML=[...core.map(s=>({s,kind:'CORE'})),...info.areas.map(s=>({s,kind:info.core?'ELECTIVE / PATHWAY OPTION':'LEARNING AREA'})),...(info.options||[]).map(s=>({s,kind:'OPTIONAL LEARNING AREA'}))].map(({s,kind})=>'<div class="tile" role="button" tabindex="0" data-area="'+s.replace(/"/g,'&quot;')+'"><div class="tileicon">'+areaIcon(s)+'</div><b>'+s+'</b><span>'+kind+' · Open learning and practice activities</span></div>').join('');
+  const cards=[...(info.core||[]).map(s=>({s,kind:'CORE LEARNING AREA'})),...(info.pathways?Object.entries(info.pathways).flatMap(([pathway,areas])=>areas.map(s=>({s,kind:pathway+' PATHWAY'}))):info.areas.map(s=>({s,kind:'LEARNING AREA'}))),...(info.options||[]).map(s=>({s,kind:'OPTIONAL / CHOICE AREA'}))];
+  host.innerHTML=cards.map(({s,kind})=>'<div class="tile" role="button" tabindex="0" data-area="'+s.replace(/"/g,'&quot;')+'"><div class="tileicon">'+areaIcon(s)+'</div><b>'+s+'</b><span>'+kind+' · Check available published resources</span></div>').join('');
   host.querySelectorAll('[data-area]').forEach(tile=>{const open=()=>{const field=document.getElementById('aSubject');if(field)field.value=tile.dataset.area;showPage('assessments');if(typeof loadQuiz==='function')loadQuiz()};tile.addEventListener('click',open);tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
  }
- const quiz=document.getElementById('freeQuizSubject');
- if(quiz){const previous=quiz.value;quiz.innerHTML=subjects.map(s=>'<option value="'+s.replace(/"/g,'&quot;')+'">'+s+'</option>').join('');if(subjects.includes(previous))quiz.value=previous}
- ['aiTutorSubject','aSubject'].forEach(id=>{const el=document.getElementById(id);if(el){const previous=el.value;el.innerHTML=subjects.map(s=>'<option value="'+s.replace(/"/g,'&quot;')+'">'+s+'</option>').join('');if(subjects.includes(previous))el.value=previous}});
- ['aGrade','tGrade','aiTutorGrade'].forEach(id=>{const el=document.getElementById(id);if(el){const previous=el.value;el.innerHTML=Array.from({length:12},(_,i)=>'<option value="Grade '+(i+1)+'">Grade '+(i+1)+'</option>').join('');el.value=previous||('Grade '+selectedGrade)}});
- const ag=document.getElementById('aGrade');if(ag)ag.value='Grade '+selectedGrade;
- const tg=document.getElementById('tGrade');if(tg)tg.value='Grade '+selectedGrade;
- const atg=document.getElementById('aiTutorGrade');if(atg)atg.value='Grade '+selectedGrade;
+ ['aiTutorSubject','aSubject','freeQuizSubject','flashSubject','studyNoteSubject','studyTaskSubject','taSubject','tamSubject','csSubject'].forEach(id=>setSelectOptions(id,subjects));
+ ['tGrade','aGrade','aiTutorGrade','taGrade','tamGrade','csGrade'].forEach(id=>setGradeSelect(id,selectedGrade));
+ const quizGrade=document.getElementById('aGrade');if(quizGrade)quizGrade.value='Grade '+selectedGrade;
+ const tutorGrade=document.getElementById('aiTutorGrade');if(tutorGrade)tutorGrade.value='Grade '+selectedGrade;
+ const timetableGrade=document.getElementById('tGrade');if(timetableGrade)timetableGrade.value='Grade '+selectedGrade;
+ const dashboardSubjects=info.core?[...info.core,...info.areas]:info.areas;
+ ['dashboardPeriod1','dashboardPeriod2','dashboardPeriod3'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=dashboardSubjects[i%dashboardSubjects.length]||'Learning activity'});
 }
 function selectGrade(n){
- selectedGrade=Number(n);
+ const next=Number(n);if(!Number.isInteger(next)||next<1||next>12)return;
+ selectedGrade=next;
  document.querySelectorAll('.grade-choice').forEach(x=>x.classList.toggle('active',Number(x.dataset.grade)===selectedGrade));
  const gradeField=document.getElementById('tuitionGrade');if(gradeField)gradeField.value='Grade '+selectedGrade;
- renderGradeAreas();drawTimetable();
+ const level=gradeInfo(selectedGrade).level;
+ const selectedLabel=document.querySelector('.grade-panel .panelhead .muted');if(selectedLabel)selectedLabel.textContent=level+' selected';
+ renderGradeAreas();drawTimetable();if(typeof window.refreshGradeStudyTools==="function")window.refreshGradeStudyTools();
 }
 function buildGradeChoices(){
- const host=document.getElementById('gradeChoices');if(!host)return;
- host.innerHTML=Array.from({length:12},(_,i)=>{const n=i+1,level=n<=3?'Lower Primary':n<=6?'Upper Primary':n<=9?'Junior School':'Senior School';return '<button type="button" class="grade-choice'+(n===selectedGrade?' active':'')+'" data-grade="'+n+'"><span>GRADE</span><b>'+n+'</b><small>'+level+'</small></button>'}).join('');
- host.querySelectorAll('.grade-choice').forEach(b=>b.addEventListener('click',()=>selectGrade(b.dataset.grade)));
- ['tGrade','aGrade','aiTutorGrade'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',()=>selectGrade(String(el.value).replace(/[^0-9]/g,'')))});
+ const host=document.getElementById('gradeChoices');if(host){
+  host.innerHTML=Array.from({length:12},(_,i)=>{const n=i+1,level=n<=3?'Lower Primary':n<=6?'Upper Primary':n<=9?'Junior School':'Senior School';return '<button type="button" class="grade-choice'+(n===selectedGrade?' active':'')+'" data-grade="'+n+'"><span>GRADE</span><b>'+n+'</b><small>'+level+'</small></button>'}).join('');
+  host.querySelectorAll('.grade-choice').forEach(b=>b.addEventListener('click',()=>selectGrade(b.dataset.grade)));
+ }
+ ['tGrade','aGrade','aiTutorGrade','taGrade','tamGrade','csGrade','tuitionGrade'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',()=>selectGrade(String(el.value).replace(/[^0-9]/g,'')))});
 }
 const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const timetable={};
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));let names={dashboard:'Dashboard',timetable:'Timetable',assessments:'Practice assessment',assignments:'Assignments',classroom:'Virtual classrooms',aiTutor:'AI Tutor',results:'Results & progress',resources:'Learning areas',studyTools:'Free study tools',profile:'My profile',teacher:'Teacher workspace',admin:'Administration',enrolment:'Enrolment',support:'Help & support'};document.getElementById('crumb').textContent=names[id]||id;window.scrollTo(0,0)}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.querySelectorAll('.grade-choice').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('.grade-choice').forEach(x=>x.classList.toggle('active',x===b));
- const g=b.dataset.grade;
- document.querySelector('.grade-panel .panelhead .muted').textContent=g+' selected';
- document.getElementById('gradeDescription').textContent=g+' learning activities, weekly tuition timetable and practice assessments are ready to explore.';
- document.getElementById('tGrade').value=g;
-}));
+// Grade choice handlers are attached after the twelve buttons are rendered.
 document.querySelectorAll('.viewtab').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('.viewtab').forEach(x=>x.classList.toggle('active',x===b));
  const v=b.dataset.view;
@@ -514,7 +539,7 @@ document.querySelectorAll('.viewtab').forEach(b=>b.addEventListener('click',()=>
 }));
 
 // Portal roles are loaded from the authenticated profile; learners cannot choose their own role.
-function drawTimetable(){const day=document.getElementById('tDay').value;const info=gradeInfo(selectedGrade);const all=info.core?[...info.core,...info.areas]:info.areas;const rows=days.filter(d=>day==='all'||d===day).map((d,di)=>{const chosen=[0,1,2].map(i=>all[(di*3+i)%all.length]);return '<tr><td><b>'+d+'</b><br><span class="muted">Grade '+selectedGrade+'</span></td>'+chosen.map((s,i)=>'<td>'+s+'<br><span class="muted">'+(d==='Saturday'||d==='Sunday'?['9:00–10:00','10:10–11:10','11:20–12:20'][i]:['5:00–6:00','6:10–7:10','7:20–8:20'][i])+'</span></td>').join('')+'</tr>'}).join('');document.getElementById('timetableBody').innerHTML=rows}
+function drawTimetable(){const day=document.getElementById('tDay').value;const info=gradeInfo(selectedGrade);const all=info.core?[...info.core,...info.areas]:info.areas;const rows=days.filter(d=>day==='all'||d===day).map((d,di)=>{const chosen=[0,1,2].map(i=>all[(di*3+i)%all.length]);return '<tr><td><b>'+d+'</b><br><span class="muted">Grade '+selectedGrade+'</span></td>'+chosen.map((s,i)=>'<td>'+s+'<br><span class="muted">'+(d==='Saturday'||d==='Sunday'?['9:00–10:00','10:10–11:10','11:20–12:20'][i]:['5:00–6:00','6:10–7:10','7:20–8:20'][i])+'</span></td>').join('')+'</tr>'}).join('');document.getElementById('timetableBody').innerHTML=rows;const pill=document.getElementById('timetableGradeLabel');if(pill)pill.textContent='Grade '+selectedGrade+' · Sample'}
 document.getElementById('tDay').addEventListener('change',drawTimetable);drawTimetable();
 buildGradeChoices();renderGradeAreas();
 const bank={
@@ -642,24 +667,25 @@ function writeStudyStore(data){try{localStorage.setItem(studyStoreKey,JSON.strin
 let studyData=readStudyStore(), activeFlashcard=0, flashShowingAnswer=false, freeQuizQuestions=[], focusRemaining=1500, focusTicker=null;
 function renderStudyTasks(){
  const host=document.getElementById("studyPlanList");if(!host)return;host.replaceChildren();
- if(!studyData.tasks.length){host.innerHTML='<div class="empty">No study tasks yet. Add one above.</div>';return;}
- [...studyData.tasks].sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")).forEach(task=>{
+ const visibleTasks=studyData.tasks.filter(task=>Number(task.grade||7)===selectedGrade);
+ if(!visibleTasks.length){host.innerHTML='<div class="empty">No study tasks yet. Add one above.</div>';return;}
+ [...visibleTasks].sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")).forEach(task=>{
   const row=document.createElement("div");row.className="study-task"+(task.done?" done":"");
   const check=document.createElement("input");check.type="checkbox";check.checked=!!task.done;check.setAttribute("aria-label","Mark task complete");
   check.addEventListener("change",()=>{const item=studyData.tasks.find(x=>x.id===task.id);if(item)item.done=check.checked;writeStudyStore(studyData);renderStudyTasks()});
-  const label=document.createElement("label");label.textContent=task.title;const meta=document.createElement("small");meta.textContent=task.subject+(task.date?" · "+task.date:"");label.append(meta);
+  const label=document.createElement("label");label.textContent=task.title;const meta=document.createElement("small");meta.textContent="Grade "+Number(task.grade||7)+" · "+task.subject+(task.date?" · "+task.date:"");label.append(meta);
   const del=document.createElement("button");del.type="button";del.textContent="×";del.setAttribute("aria-label","Delete task");del.addEventListener("click",()=>{studyData.tasks=studyData.tasks.filter(x=>x.id!==task.id);writeStudyStore(studyData);renderStudyTasks()});
   row.append(check,label,del);host.append(row);
  });
 }
 document.getElementById("studyPlanForm")?.addEventListener("submit",event=>{
  event.preventDefault();const title=document.getElementById("studyTask").value.trim();if(!title)return;
- studyData.tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,subject:document.getElementById("studyTaskSubject").value,date:document.getElementById("studyTaskDate").value,done:false});
+ studyData.tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,subject:document.getElementById("studyTaskSubject").value,grade:selectedGrade,date:document.getElementById("studyTaskDate").value,done:false});
  writeStudyStore(studyData);event.target.reset();renderStudyTasks();
 });
 function renderFlashcard(){
  const host=document.getElementById("flashcardViewer");if(!host)return;host.replaceChildren();
- const subject=document.getElementById("flashSubject").value;const cards=studyData.cards.filter(c=>c.subject===subject);
+ const subject=document.getElementById("flashSubject").value;const cards=studyData.cards.filter(c=>c.subject===subject&&Number(c.grade||7)===selectedGrade);
  if(!cards.length){host.innerHTML='<p class="muted">No cards for this learning area yet. Create one above.</p>';document.getElementById("flashcardCount").textContent="0 cards";return;}
  activeFlashcard=Math.min(activeFlashcard,cards.length-1);const card=cards[activeFlashcard];
  const face=document.createElement("div");face.className="flashcard-face";face.textContent=flashShowingAnswer?card.back:card.front;host.append(face);
@@ -668,18 +694,19 @@ function renderFlashcard(){
 }
 document.getElementById("saveFlashcard")?.addEventListener("click",()=>{
  const front=document.getElementById("flashFront").value.trim(),back=document.getElementById("flashBack").value.trim();if(!front||!back){alert("Enter both a question and an answer.");return;}
- studyData.cards.push({id:Date.now().toString(36),subject:document.getElementById("flashSubject").value,front,back});writeStudyStore(studyData);document.getElementById("flashFront").value="";document.getElementById("flashBack").value="";activeFlashcard=studyData.cards.filter(c=>c.subject===document.getElementById("flashSubject").value).length-1;flashShowingAnswer=false;renderFlashcard();
+ studyData.cards.push({id:Date.now().toString(36),grade:selectedGrade,subject:document.getElementById("flashSubject").value,front,back});writeStudyStore(studyData);document.getElementById("flashFront").value="";document.getElementById("flashBack").value="";activeFlashcard=studyData.cards.filter(c=>c.subject===document.getElementById("flashSubject").value&&Number(c.grade||7)===selectedGrade).length-1;flashShowingAnswer=false;renderFlashcard();
 });
 document.getElementById("flashSubject")?.addEventListener("change",()=>{activeFlashcard=0;flashShowingAnswer=false;renderFlashcard()});
 document.getElementById("flipFlashcard")?.addEventListener("click",()=>{flashShowingAnswer=!flashShowingAnswer;renderFlashcard()});
-document.getElementById("nextFlashcard")?.addEventListener("click",()=>{const n=studyData.cards.filter(c=>c.subject===document.getElementById("flashSubject").value).length;if(n){activeFlashcard=(activeFlashcard+1)%n;flashShowingAnswer=false;renderFlashcard()}});
-document.getElementById("deleteFlashcard")?.addEventListener("click",()=>{const subject=document.getElementById("flashSubject").value,cards=studyData.cards.filter(c=>c.subject===subject);if(!cards.length)return;const id=cards[activeFlashcard]?.id;studyData.cards=studyData.cards.filter(c=>c.id!==id);activeFlashcard=0;writeStudyStore(studyData);renderFlashcard()});
-function loadStudyNote(){const subject=document.getElementById("studyNoteSubject").value;document.getElementById("studyNotes").value=studyData.notes[subject]||""}
+document.getElementById("nextFlashcard")?.addEventListener("click",()=>{const n=studyData.cards.filter(c=>c.subject===document.getElementById("flashSubject").value&&Number(c.grade||7)===selectedGrade).length;if(n){activeFlashcard=(activeFlashcard+1)%n;flashShowingAnswer=false;renderFlashcard()}});
+document.getElementById("deleteFlashcard")?.addEventListener("click",()=>{const subject=document.getElementById("flashSubject").value,cards=studyData.cards.filter(c=>c.subject===subject&&Number(c.grade||7)===selectedGrade);if(!cards.length)return;const id=cards[activeFlashcard]?.id;studyData.cards=studyData.cards.filter(c=>c.id!==id);activeFlashcard=0;writeStudyStore(studyData);renderFlashcard()});
+function studyNoteKey(){return "Grade "+selectedGrade+"::"+document.getElementById("studyNoteSubject").value}
+function loadStudyNote(){const subject=document.getElementById("studyNoteSubject").value;document.getElementById("studyNotes").value=studyData.notes[studyNoteKey()]||(selectedGrade===7?studyData.notes[subject]||"":"")}
 document.getElementById("studyNoteSubject")?.addEventListener("change",loadStudyNote);
-document.getElementById("studyNotes")?.addEventListener("input",()=>{studyData.notes[document.getElementById("studyNoteSubject").value]=document.getElementById("studyNotes").value;const ok=writeStudyStore(studyData);document.getElementById("notesStatus").textContent=ok?"Saved on this device.":"Could not save: browser storage may be full."});
+document.getElementById("studyNotes")?.addEventListener("input",()=>{studyData.notes[studyNoteKey()]=document.getElementById("studyNotes").value;const ok=writeStudyStore(studyData);document.getElementById("notesStatus").textContent=ok?"Saved on this device.":"Could not save: browser storage may be full."});
 document.getElementById("downloadNotes")?.addEventListener("click",()=>{
  const subject=document.getElementById("studyNoteSubject").value,content=document.getElementById("studyNotes").value;if(!content.trim()){alert("Write some notes first.");return;}
- const blob=new Blob(["JSLH AI Virtual Academy · "+subject+"\n\n"+content],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="JSLH-"+subject.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-notes.txt";a.click();URL.revokeObjectURL(url);
+ const blob=new Blob(["JSLH AI Virtual Academy · Grade "+selectedGrade+" · "+subject+"\n\n"+content],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="JSLH-grade-"+selectedGrade+"-"+subject.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-notes.txt";a.click();URL.revokeObjectURL(url);
 });
 document.getElementById("readNotes")?.addEventListener("click",()=>{
  const content=document.getElementById("studyNotes").value.trim();if(!content){alert("Write or select notes to read aloud.");return;}
@@ -696,21 +723,41 @@ document.getElementById("focusStart")?.addEventListener("click",()=>{
  focusTicker=setInterval(()=>{focusRemaining=Math.max(0,focusRemaining-1);renderFocusClock();if(!focusRemaining){clearInterval(focusTicker);focusTicker=null;btn.textContent="Start";document.getElementById("focusStatus").textContent="Session complete. Take a short break!";}},1000);
 });
 document.getElementById("focusReset")?.addEventListener("click",resetFocus);
-function startFreeQuiz(){
- const subject=document.getElementById("freeQuizSubject").value;freeQuizQuestions=(bank[subject]||[]).slice();const area=document.getElementById("freeQuizArea");area.replaceChildren();
- if(!freeQuizQuestions.length){area.textContent="No sample questions are available for this learning area yet.";return;}
- freeQuizQuestions.forEach((q,i)=>{
-  const card=document.createElement("div");card.className="question";const title=document.createElement("h4");title.textContent=(i+1)+". "+q[0];card.append(title);
-  q[1].forEach((option,j)=>{const label=document.createElement("label");label.className="option";const radio=document.createElement("input");radio.type="radio";radio.name="freeq"+i;radio.value=String(j);const text=document.createElement("span");text.textContent=String.fromCharCode(65+j)+". "+option;label.append(radio,text);card.append(label)});
-  const feedback=document.createElement("div");feedback.className="feedback";feedback.id="freeFeedback"+i;card.append(feedback);area.append(card);
- });
- const submit=document.createElement("button");submit.className="btn";submit.type="button";submit.textContent="Check my answers";submit.addEventListener("click",()=>{
-  let score=0;freeQuizQuestions.forEach((q,i)=>{const selected=document.querySelector('input[name="freeq'+i+'"]:checked'),correct=!!selected&&Number(selected.value)===q[2];if(correct)score++;const feedback=document.getElementById("freeFeedback"+i);feedback.className="feedback "+(correct?"good":"bad");feedback.textContent=(correct?"Correct. ":"Review this one. ")+q[3]});
-  const result=document.createElement("div");result.className="notice";result.textContent="Your score: "+score+"/"+freeQuizQuestions.length+" ("+Math.round(score/freeQuizQuestions.length*100)+"%). Review the explanations and try again.";area.append(result);
- });area.append(submit);
+async function startFreeQuiz(){
+ const subject=document.getElementById("freeQuizSubject").value;
+ const area=document.getElementById("freeQuizArea");area.replaceChildren();
+ freeQuizQuestions=[];
+ const title=document.createElement("h4");title.textContent="Grade "+selectedGrade+" · "+subject+" practice";area.append(title);
+ if(selectedGrade<7||selectedGrade>9){
+  area.textContent="Grade-specific free sample questions have not yet been published for this grade. Use Practice Assessments to see teacher-published work, or ask your teacher to add a question bank.";
+  return;
+ }
+ area.textContent="Loading grade-specific practice questions…";
+ try{
+  const response=await fetch("./assessment-bank.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("The question bank could not be loaded.");
+  const allBanks=await response.json();
+  const bankSubject=subject==='Christian Religious Education'?'CRE':subject;
+  const rows=allBanks["Grade "+selectedGrade]?.[bankSubject];
+  if(!Array.isArray(rows)||!rows.length){
+   area.textContent="No free sample questions are published for "+subject+" in Grade "+selectedGrade+" yet. Your teacher can publish an assessment for this learning area.";
+   return;
+  }
+  freeQuizQuestions=rows.map(q=>[q.question,q.options,q.answer,q.explanation||"Review the lesson notes and discuss this question with your teacher."]);
+  area.replaceChildren(title);
+  freeQuizQuestions.forEach((q,i)=>{
+   const card=document.createElement("div");card.className="question";const heading=document.createElement("h4");heading.textContent=(i+1)+". "+q[0];card.append(heading);
+   q[1].forEach((option,j)=>{const label=document.createElement("label");label.className="option";const radio=document.createElement("input");radio.type="radio";radio.name="freeq"+i;radio.value=String(j);const text=document.createElement("span");text.textContent=String.fromCharCode(65+j)+". "+option;label.append(radio,text);card.append(label)});
+   const feedback=document.createElement("div");feedback.className="feedback";feedback.id="freeFeedback"+i;card.append(feedback);area.append(card);
+  });
+  const submit=document.createElement("button");submit.className="btn";submit.type="button";submit.textContent="Check my answers";submit.addEventListener("click",()=>{
+   let score=0;freeQuizQuestions.forEach((q,i)=>{const selected=document.querySelector('input[name="freeq'+i+'"]:checked'),correct=!!selected&&Number(selected.value)===q[2];if(correct)score++;const feedback=document.getElementById("freeFeedback"+i);feedback.className="feedback "+(correct?"good":"bad");feedback.textContent=(correct?"Correct. ":"Review this one. ")+q[3]});
+   const result=document.createElement("div");result.className="notice";result.textContent="Your score: "+score+"/"+freeQuizQuestions.length+" ("+Math.round(score/freeQuizQuestions.length*100)+"%). Review the explanations and try again.";area.append(result);
+  });area.append(submit);
+ }catch(error){area.textContent="Could not load the practice questions: "+(error.message||"Please try again later.");}
 }
 document.getElementById("startFreeQuiz")?.addEventListener("click",startFreeQuiz);
-renderStudyTasks();renderFlashcard();loadStudyNote();renderFocusClock();
+renderStudyTasks();renderFlashcard();loadStudyNote();renderFocusClock();window.refreshGradeStudyTools=()=>{renderStudyTasks();renderFlashcard();loadStudyNote()};
 if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
 function openSubmit(title){document.getElementById('submitTitle').textContent=title;document.getElementById('submitModal').classList.add('show')}
 function openMark(){document.getElementById('markModal').classList.add('show')}
@@ -798,7 +845,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const host=$("unifiedPracticeList");
     if(!host)return;
     if(!currentUser){host.innerHTML='<div class="empty">Please sign in to view published work for your grade.</div>';return;}
-    const grade=Number(String(currentProfile?.grade||"").replace(/\\D/g,""));
+    const grade=Number(String(currentProfile?.grade||"").replace(/[^0-9]/g,""));
     if(!grade){host.innerHTML='<div class="empty">Your learner profile has no grade. Update your profile or contact the administrator.</div>';return;}
     host.innerHTML='<div class="empty">Loading your published learning tasks…</div>';
     const [assignments,quizzes]=await Promise.all([
@@ -870,6 +917,37 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
         : `<button class="btn small" onclick="openTuitionSubmission('${a.id}','${escapeHtml(a.title)}')">Open & submit</button>`;
       return `<tr><td>${escapeHtml(a.title)}</td><td>${escapeHtml(a.subject)}</td><td>${a.due_at ? new Date(a.due_at).toLocaleString() : "—"}</td><td>${status}</td><td>${action}</td></tr>`;
     }).join("");
+  }
+  async function loadLearnerProgress() {
+    const rows=$("learnerResultRows"),average=$("resultAverage"),attemptCount=$("resultAttempts"),markedCount=$("resultMarkedAssignments");
+    if(!rows)return;
+    if(!currentUser){rows.innerHTML='<tr><td colspan="4">Sign in to view your saved results.</td></tr>';if(average)average.textContent="—";if(attemptCount)attemptCount.textContent="0";if(markedCount)markedCount.textContent="0";return;}
+    rows.innerHTML='<tr><td colspan="4">Loading your academic record…</td></tr>';
+    const [attempts,submissions]=await Promise.all([
+      client.from("tuition_assessment_attempts").select("id,score,total_questions,percentage,submitted_at,tuition_assessments(title,subject,grade)").eq("learner_id",currentUser.id).order("submitted_at",{ascending:false}).limit(30),
+      client.from("tuition_submissions").select("id,assignment_id,status,score,max_score,submitted_at").eq("learner_id",currentUser.id).order("submitted_at",{ascending:false}).limit(30)
+    ]);
+    if(attempts.error||submissions.error){rows.innerHTML='<tr><td colspan="4">Could not load your academic record: '+escapeHtml(attempts.error?.message||submissions.error?.message||"Please try again.")+'</td></tr>';return;}
+    const assignmentIds=[...new Set((submissions.data||[]).map(x=>x.assignment_id).filter(Boolean))];
+    let assignmentRecords=[];
+    if(assignmentIds.length){const result=await client.from("tuition_assignments").select("id,title,subject,grade,max_score").in("id",assignmentIds);if(result.error){rows.innerHTML='<tr><td colspan="4">Could not load assignment details: '+escapeHtml(result.error.message)+'</td></tr>';return;}assignmentRecords=result.data||[];}
+    const assignmentMap=new Map(assignmentRecords.map(x=>[x.id,x]));
+    const quizRows=(attempts.data||[]).map(x=>{
+      const a=Array.isArray(x.tuition_assessments)?x.tuition_assessments[0]:x.tuition_assessments;
+      return {title:a?.title||"Online assessment",subject:a?.subject||"—",score:(x.score??0)+"/"+(x.total_questions??0),feedback:Number(x.percentage||0).toFixed(1)+"%",date:x.submitted_at,kind:"Assessment"};
+    });
+    const assignmentRows=(submissions.data||[]).filter(x=>x.status==="marked").map(x=>{
+      const a=assignmentMap.get(x.assignment_id);
+      const max=x.max_score||a?.max_score||0;
+      return {title:a?.title||"Teacher-marked assignment",subject:a?.subject||"—",score:(x.score??0)+"/"+max,feedback:"Marked",date:x.submitted_at,kind:"Assignment"};
+    });
+    const percentages=(attempts.data||[]).map(x=>Number(x.percentage)).filter(Number.isFinite);
+    if(average)average.textContent=percentages.length?(percentages.reduce((sum,n)=>sum+n,0)/percentages.length).toFixed(1)+"%":"—";
+    if(attemptCount)attemptCount.textContent=String((attempts.data||[]).length);
+    if(markedCount)markedCount.textContent=String(assignmentRows.length);
+    const all=[...quizRows,...assignmentRows].sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)).slice(0,30);
+    if(!all.length){rows.innerHTML='<tr><td colspan="4">No assessment attempts or marked assignments have been recorded for your account yet. Your results will appear here after you complete published work.</td></tr>';return;}
+    rows.innerHTML=all.map(x=>'<tr><td>'+escapeHtml(x.title)+'<br><small>'+escapeHtml(x.kind)+'</small></td><td>'+escapeHtml(x.subject)+'</td><td>'+escapeHtml(x.score)+'</td><td>'+escapeHtml(x.feedback)+'</td></tr>').join("");
   }
   function escapeHtml(value) {
     return String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
@@ -1060,7 +1138,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const saved=await client.from("tuition_assignments").insert(payload);
     if(saved.error){if(attachmentPath)await client.storage.from("tuition-assignment-files").remove([attachmentPath]);btn.disabled=false;msg.textContent="Could not save assignment: "+saved.error.message;return;}
     btn.disabled=false;msg.textContent=payload.published?"Assignment published to the selected grade.":"Assignment saved as a draft.";
-    e.target.reset();$("tamGrade").value="Grade 9";$("tamSubject").value="Integrated Science";$("tamMaxScore").value="30";
+    e.target.reset();$("tamGrade").value="Grade "+selectedGrade;$("tamSubject").value=subjects[0]||"";$("tamMaxScore").value="30";
     await loadTeacherAssignmentManager();
   });
   $("tamRefresh")?.addEventListener("click",loadTeacherAssignmentManager);
@@ -1128,6 +1206,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     $("portalAvatar").textContent = "J";
     $("portalSignOut").hidden = true;
     setRoleNavigation("learner");
+    applyGradeAccess();
     showPage("enrolment"); setAuthTab("login");
     say("You have signed out.");
   });
@@ -1138,7 +1217,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   window.loadQuiz = async function() {
     const area=$("quizArea");
     if(!currentUser){ area.textContent="Please sign in to access published assessments."; showPage("enrolment"); setAuthTab("login"); return; }
-    const grade=Number(($("aGrade").value||"").replace(/\D/g,"")) || Number(currentProfile?.grade);
+    const grade=Number(($("aGrade").value||"").replace(/[^0-9]/g,"")) || Number(String(currentProfile?.grade||"").replace(/[^0-9]/g,""));
     const subject=$("aSubject").value;
     if(!grade){area.textContent="Your profile has no grade. Please update your learner profile.";return;}
     area.textContent="Loading published assessments…";
@@ -1273,7 +1352,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       const response=await fetch("./assessment-bank.json",{cache:"no-store"});
       if(!response.ok)throw new Error("Question bank file could not be loaded.");
       const bank=await response.json();let added=0,skipped=0;
-      for(const gradeLabel of ["Grade 7","Grade 8","Grade 9"]){
+      for(const gradeLabel of Object.keys(bank).filter(label=>/^Grade (?:[1-9]|1[0-2])$/.test(label)).sort((a,b)=>Number(a.replace(/[^0-9]/g,""))-Number(b.replace(/[^0-9]/g,"")))){
         const grade=Number(gradeLabel.replace(/\D/g,""));
         for(const subject of Object.keys(bank[gradeLabel]||{})){
           const title=`${gradeLabel} ${subject} Question Bank`;
@@ -1286,7 +1365,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
           if(saved.error)throw saved.error;added++;
         }
       }
-      msg.textContent=`Import complete: ${added} draft banks added; ${skipped} existing banks skipped. Review and publish each bank when ready.`;
+      msg.textContent=`Import complete: ${added} draft banks added from the question-bank grades currently supplied; ${skipped} existing banks skipped. New grades can be imported automatically when their question banks are added. Review and publish each bank when ready.`;
       await loadTeacherAssessments();
     }catch(error){msg.textContent="Import stopped: "+(error.message||String(error));}
   });
@@ -1302,12 +1381,25 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     if(error){msg.textContent="Save failed: "+error.message;return;}
     msg.textContent="Assessment saved.";e.target.reset();await loadTeacherAssessments();
   });
+  function applyGradeAccess() {
+    const gradeNumber = Number(String(currentProfile?.grade || "").replace(/[^0-9]/g, ""));
+    const isLearner = currentProfile?.role === "learner" && gradeNumber >= 1 && gradeNumber <= 12;
+    document.querySelectorAll(".grade-choice").forEach(button => {
+      button.disabled = isLearner && Number(button.dataset.grade) !== gradeNumber;
+    });
+    ["tGrade","aGrade","aiTutorGrade","tuitionGrade"].forEach(id => {
+      const field = $(id);
+      if (!field) return;
+      if (isLearner) field.value = id === "tuitionGrade" ? "Grade " + gradeNumber : "Grade " + gradeNumber;
+      field.disabled = isLearner;
+    });
+  }
   function syncAiTutorGrade() {
     const gradeSelect = $("aiTutorGrade");
     if (!gradeSelect) return;
-    const grade = currentProfile?.grade;
-    if (/^Grade (?:[1-9]|1[0-2])$/.test(grade||"")) {
-      gradeSelect.value = grade;
+    const gradeNumber = Number(String(currentProfile?.grade || "").replace(/[^0-9]/g, ""));
+    if (gradeNumber >= 1 && gradeNumber <= 12) {
+      gradeSelect.value = "Grade " + gradeNumber;
       gradeSelect.disabled = currentProfile?.role === "learner";
     } else {
       gradeSelect.disabled = false;
@@ -1347,7 +1439,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const send = $("aiTutorSend");
     if (!question) return;
     if (!currentUser) { status.textContent = "Please sign in to use your AI Tutor."; return; }
-    if (currentProfile?.role === "learner" && currentProfile?.grade !== grade) {
+    if (currentProfile?.role === "learner" && Number(String(currentProfile?.grade||"").replace(/[^0-9]/g,"")) !== Number(String(grade||"").replace(/[^0-9]/g,""))) {
       status.textContent = "Your selected grade does not match your learner profile. Contact the tuition administrator.";
       return;
     }
@@ -1392,6 +1484,8 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       $("portalRegister").hidden = false;
       $("aiTutorGuestActions").hidden = false;
       setRoleNavigation("learner");
+      applyGradeAccess();
+      await loadLearnerProgress();
       return;
     }
     const profile = await loadProfile(currentUser);
@@ -1402,7 +1496,9 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     $("portalRegister").hidden = true;
     $("aiTutorGuestActions").hidden = true;
     syncAiTutorGrade();
+    applyGradeAccess();
     await loadAssignments();
+    await loadLearnerProgress();
     if (document.getElementById("classroom")?.classList.contains("active")) await loadClassSessions();
     const role = profile.role || "learner";
     if (role === "teacher" || role === "admin") { loadTeacherAssignmentManager();
@@ -1431,6 +1527,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     if (id === "teacher") { loadTeacherAssessments(); loadTeacherClassSessions(); loadTeacherAssignmentManager(); }
     if (id === "classroom") loadClassSessions();
     if (id === "assessments") loadUnifiedPractice();
+    if (id === "results") loadLearnerProgress();
     return shown;
   };
 })();
