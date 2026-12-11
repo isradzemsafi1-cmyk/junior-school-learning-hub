@@ -491,7 +491,7 @@ function renderGradeAreas(){
  const curriculumNote=document.getElementById('resourceCurriculumNote');
  if(curriculumNote)curriculumNote.textContent=info.core
   ? 'Senior School: the four core learning areas are listed first. Electives are grouped under STEM, Social Sciences, and Arts & Sports Science. Learners follow their approved subject combination; this catalogue is a guide, not a substitute for school placement and pathway advice.'
-  : 'Learning areas are grouped by the Kenya CBC stage. Optional languages are identified separately. Only notes, quizzes and other materials already published to the library can be opened; a learning area may not yet have resources.';
+  : 'Learning areas are grouped by the Kenya CBC stage. Optional religious education and language choices are identified separately. Only notes, quizzes and other materials already published to the library can be opened; a learning area may not yet have resources.';
  const timetableLabel=document.getElementById('timetableGradeLabel');if(timetableLabel)timetableLabel.textContent=gradeLabel+' · Sample';
  const timetableDescription=document.getElementById('timetableDescription');if(timetableDescription)timetableDescription.textContent=info.level+' sample programme. Periods are illustrative; confirm the final tuition timetable with the academy.';
  const assignmentLabel=document.getElementById('assignmentGradeLabel');if(assignmentLabel)assignmentLabel.textContent=gradeLabel+' · Published work';
@@ -1485,6 +1485,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       $("aiTutorGuestActions").hidden = false;
       setRoleNavigation("learner");
       applyGradeAccess();
+      await loadLearnerProgress();
       return;
     }
     const profile = await loadProfile(currentUser);
