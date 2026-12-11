@@ -510,7 +510,7 @@ function selectGrade(n){
  const gradeField=document.getElementById('tuitionGrade');if(gradeField)gradeField.value='Grade '+selectedGrade;
  const level=gradeInfo(selectedGrade).level;
  const selectedLabel=document.querySelector('.grade-panel .panelhead .muted');if(selectedLabel)selectedLabel.textContent=level+' selected';
- renderGradeAreas();drawTimetable();
+ renderGradeAreas();drawTimetable();if(typeof window.refreshGradeStudyTools==="function")window.refreshGradeStudyTools();
 }
 function buildGradeChoices(){
  const host=document.getElementById('gradeChoices');if(host){
@@ -659,24 +659,25 @@ function writeStudyStore(data){try{localStorage.setItem(studyStoreKey,JSON.strin
 let studyData=readStudyStore(), activeFlashcard=0, flashShowingAnswer=false, freeQuizQuestions=[], focusRemaining=1500, focusTicker=null;
 function renderStudyTasks(){
  const host=document.getElementById("studyPlanList");if(!host)return;host.replaceChildren();
- if(!studyData.tasks.length){host.innerHTML='<div class="empty">No study tasks yet. Add one above.</div>';return;}
- [...studyData.tasks].sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")).forEach(task=>{
+ const visibleTasks=studyData.tasks.filter(task=>Number(task.grade||7)===selectedGrade);
+ if(!visibleTasks.length){host.innerHTML='<div class="empty">No study tasks yet. Add one above.</div>';return;}
+ [...visibleTasks].sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")).forEach(task=>{
   const row=document.createElement("div");row.className="study-task"+(task.done?" done":"");
   const check=document.createElement("input");check.type="checkbox";check.checked=!!task.done;check.setAttribute("aria-label","Mark task complete");
   check.addEventListener("change",()=>{const item=studyData.tasks.find(x=>x.id===task.id);if(item)item.done=check.checked;writeStudyStore(studyData);renderStudyTasks()});
-  const label=document.createElement("label");label.textContent=task.title;const meta=document.createElement("small");meta.textContent=task.subject+(task.date?" · "+task.date:"");label.append(meta);
+  const label=document.createElement("label");label.textContent=task.title;const meta=document.createElement("small");meta.textContent="Grade "+Number(task.grade||7)+" · "+task.subject+(task.date?" · "+task.date:"");label.append(meta);
   const del=document.createElement("button");del.type="button";del.textContent="×";del.setAttribute("aria-label","Delete task");del.addEventListener("click",()=>{studyData.tasks=studyData.tasks.filter(x=>x.id!==task.id);writeStudyStore(studyData);renderStudyTasks()});
   row.append(check,label,del);host.append(row);
  });
 }
 document.getElementById("studyPlanForm")?.addEventListener("submit",event=>{
  event.preventDefault();const title=document.getElementById("studyTask").value.trim();if(!title)return;
- studyData.tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,subject:document.getElementById("studyTaskSubject").value,date:document.getElementById("studyTaskDate").value,done:false});
+ studyData.tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,subject:document.getElementById("studyTaskSubject").value,grade:selectedGrade,date:document.getElementById("studyTaskDate").value,done:false});
  writeStudyStore(studyData);event.target.reset();renderStudyTasks();
 });
 function renderFlashcard(){
  const host=document.getElementById("flashcardViewer");if(!host)return;host.replaceChildren();
- const subject=document.getElementById("flashSubject").value;const cards=studyData.cards.filter(c=>c.subject===subject);
+ const subject=document.getElementById("flashSubject").value;const cards=studyData.cards.filter(c=>c.subject===subject&&Number(c.grade||7)===selectedGrade);
  if(!cards.length){host.innerHTML='<p class="muted">No cards for this learning area yet. Create one above.</p>';document.getElementById("flashcardCount").textContent="0 cards";return;}
  activeFlashcard=Math.min(activeFlashcard,cards.length-1);const card=cards[activeFlashcard];
  const face=document.createElement("div");face.className="flashcard-face";face.textContent=flashShowingAnswer?card.back:card.front;host.append(face);
@@ -685,18 +686,19 @@ function renderFlashcard(){
 }
 document.getElementById("saveFlashcard")?.addEventListener("click",()=>{
  const front=document.getElementById("flashFront").value.trim(),back=document.getElementById("flashBack").value.trim();if(!front||!back){alert("Enter both a question and an answer.");return;}
- studyData.cards.push({id:Date.now().toString(36),subject:document.getElementById("flashSubject").value,front,back});writeStudyStore(studyData);document.getElementById("flashFront").value="";document.getElementById("flashBack").value="";activeFlashcard=studyData.cards.filter(c=>c.subject===document.getElementById("flashSubject").value).length-1;flashShowingAnswer=false;renderFlashcard();
+ studyData.cards.push({id:Date.now().toString(36),grade:selectedGrade,subject:document.getElementById("flashSubject").value,front,back});writeStudyStore(studyData);document.getElementById("flashFront").value="";document.getElementById("flashBack").value="";activeFlashcard=studyData.cards.filter(c=>c.subject===document.getElementById("flashSubject").value&&Number(c.grade||7)===selectedGrade).length-1;flashShowingAnswer=false;renderFlashcard();
 });
 document.getElementById("flashSubject")?.addEventListener("change",()=>{activeFlashcard=0;flashShowingAnswer=false;renderFlashcard()});
 document.getElementById("flipFlashcard")?.addEventListener("click",()=>{flashShowingAnswer=!flashShowingAnswer;renderFlashcard()});
 document.getElementById("nextFlashcard")?.addEventListener("click",()=>{const n=studyData.cards.filter(c=>c.subject===document.getElementById("flashSubject").value).length;if(n){activeFlashcard=(activeFlashcard+1)%n;flashShowingAnswer=false;renderFlashcard()}});
 document.getElementById("deleteFlashcard")?.addEventListener("click",()=>{const subject=document.getElementById("flashSubject").value,cards=studyData.cards.filter(c=>c.subject===subject);if(!cards.length)return;const id=cards[activeFlashcard]?.id;studyData.cards=studyData.cards.filter(c=>c.id!==id);activeFlashcard=0;writeStudyStore(studyData);renderFlashcard()});
-function loadStudyNote(){const subject=document.getElementById("studyNoteSubject").value;document.getElementById("studyNotes").value=studyData.notes[subject]||""}
+function studyNoteKey(){return "Grade "+selectedGrade+"::"+document.getElementById("studyNoteSubject").value}
+function loadStudyNote(){const subject=document.getElementById("studyNoteSubject").value;document.getElementById("studyNotes").value=studyData.notes[studyNoteKey()]||(selectedGrade===7?studyData.notes[subject]||"":"")}
 document.getElementById("studyNoteSubject")?.addEventListener("change",loadStudyNote);
-document.getElementById("studyNotes")?.addEventListener("input",()=>{studyData.notes[document.getElementById("studyNoteSubject").value]=document.getElementById("studyNotes").value;const ok=writeStudyStore(studyData);document.getElementById("notesStatus").textContent=ok?"Saved on this device.":"Could not save: browser storage may be full."});
+document.getElementById("studyNotes")?.addEventListener("input",()=>{studyData.notes[studyNoteKey()]=document.getElementById("studyNotes").value;const ok=writeStudyStore(studyData);document.getElementById("notesStatus").textContent=ok?"Saved on this device.":"Could not save: browser storage may be full."});
 document.getElementById("downloadNotes")?.addEventListener("click",()=>{
  const subject=document.getElementById("studyNoteSubject").value,content=document.getElementById("studyNotes").value;if(!content.trim()){alert("Write some notes first.");return;}
- const blob=new Blob(["JSLH AI Virtual Academy · "+subject+"\n\n"+content],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="JSLH-"+subject.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-notes.txt";a.click();URL.revokeObjectURL(url);
+ const blob=new Blob(["JSLH AI Virtual Academy · Grade "+selectedGrade+" · "+subject+"\n\n"+content],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="JSLH-grade-"+selectedGrade+"-"+subject.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-notes.txt";a.click();URL.revokeObjectURL(url);
 });
 document.getElementById("readNotes")?.addEventListener("click",()=>{
  const content=document.getElementById("studyNotes").value.trim();if(!content){alert("Write or select notes to read aloud.");return;}
@@ -713,21 +715,40 @@ document.getElementById("focusStart")?.addEventListener("click",()=>{
  focusTicker=setInterval(()=>{focusRemaining=Math.max(0,focusRemaining-1);renderFocusClock();if(!focusRemaining){clearInterval(focusTicker);focusTicker=null;btn.textContent="Start";document.getElementById("focusStatus").textContent="Session complete. Take a short break!";}},1000);
 });
 document.getElementById("focusReset")?.addEventListener("click",resetFocus);
-function startFreeQuiz(){
- const subject=document.getElementById("freeQuizSubject").value;freeQuizQuestions=(bank[subject]||[]).slice();const area=document.getElementById("freeQuizArea");area.replaceChildren();
- if(!freeQuizQuestions.length){area.textContent="No sample questions are available for this learning area yet.";return;}
- freeQuizQuestions.forEach((q,i)=>{
-  const card=document.createElement("div");card.className="question";const title=document.createElement("h4");title.textContent=(i+1)+". "+q[0];card.append(title);
-  q[1].forEach((option,j)=>{const label=document.createElement("label");label.className="option";const radio=document.createElement("input");radio.type="radio";radio.name="freeq"+i;radio.value=String(j);const text=document.createElement("span");text.textContent=String.fromCharCode(65+j)+". "+option;label.append(radio,text);card.append(label)});
-  const feedback=document.createElement("div");feedback.className="feedback";feedback.id="freeFeedback"+i;card.append(feedback);area.append(card);
- });
- const submit=document.createElement("button");submit.className="btn";submit.type="button";submit.textContent="Check my answers";submit.addEventListener("click",()=>{
-  let score=0;freeQuizQuestions.forEach((q,i)=>{const selected=document.querySelector('input[name="freeq'+i+'"]:checked'),correct=!!selected&&Number(selected.value)===q[2];if(correct)score++;const feedback=document.getElementById("freeFeedback"+i);feedback.className="feedback "+(correct?"good":"bad");feedback.textContent=(correct?"Correct. ":"Review this one. ")+q[3]});
-  const result=document.createElement("div");result.className="notice";result.textContent="Your score: "+score+"/"+freeQuizQuestions.length+" ("+Math.round(score/freeQuizQuestions.length*100)+"%). Review the explanations and try again.";area.append(result);
- });area.append(submit);
+async function startFreeQuiz(){
+ const subject=document.getElementById("freeQuizSubject").value;
+ const area=document.getElementById("freeQuizArea");area.replaceChildren();
+ freeQuizQuestions=[];
+ const title=document.createElement("h4");title.textContent="Grade "+selectedGrade+" · "+subject+" practice";area.append(title);
+ if(selectedGrade<7||selectedGrade>9){
+  area.textContent="Grade-specific free sample questions have not yet been published for this grade. Use Practice Assessments to see teacher-published work, or ask your teacher to add a question bank.";
+  return;
+ }
+ area.textContent="Loading grade-specific practice questions…";
+ try{
+  const response=await fetch("./assessment-bank.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("The question bank could not be loaded.");
+  const allBanks=await response.json();
+  const rows=allBanks["Grade "+selectedGrade]?.[subject];
+  if(!Array.isArray(rows)||!rows.length){
+   area.textContent="No free sample questions are published for "+subject+" in Grade "+selectedGrade+" yet. Your teacher can publish an assessment for this learning area.";
+   return;
+  }
+  freeQuizQuestions=rows.map(q=>[q.question,q.options,q.answer,q.explanation||"Review the lesson notes and discuss this question with your teacher."]);
+  area.replaceChildren(title);
+  freeQuizQuestions.forEach((q,i)=>{
+   const card=document.createElement("div");card.className="question";const heading=document.createElement("h4");heading.textContent=(i+1)+". "+q[0];card.append(heading);
+   q[1].forEach((option,j)=>{const label=document.createElement("label");label.className="option";const radio=document.createElement("input");radio.type="radio";radio.name="freeq"+i;radio.value=String(j);const text=document.createElement("span");text.textContent=String.fromCharCode(65+j)+". "+option;label.append(radio,text);card.append(label)});
+   const feedback=document.createElement("div");feedback.className="feedback";feedback.id="freeFeedback"+i;card.append(feedback);area.append(card);
+  });
+  const submit=document.createElement("button");submit.className="btn";submit.type="button";submit.textContent="Check my answers";submit.addEventListener("click",()=>{
+   let score=0;freeQuizQuestions.forEach((q,i)=>{const selected=document.querySelector('input[name="freeq'+i+'"]:checked'),correct=!!selected&&Number(selected.value)===q[2];if(correct)score++;const feedback=document.getElementById("freeFeedback"+i);feedback.className="feedback "+(correct?"good":"bad");feedback.textContent=(correct?"Correct. ":"Review this one. ")+q[3]});
+   const result=document.createElement("div");result.className="notice";result.textContent="Your score: "+score+"/"+freeQuizQuestions.length+" ("+Math.round(score/freeQuizQuestions.length*100)+"%). Review the explanations and try again.";area.append(result);
+  });area.append(submit);
+ }catch(error){area.textContent="Could not load the practice questions: "+(error.message||"Please try again later.");}
 }
 document.getElementById("startFreeQuiz")?.addEventListener("click",startFreeQuiz);
-renderStudyTasks();renderFlashcard();loadStudyNote();renderFocusClock();
+renderStudyTasks();renderFlashcard();loadStudyNote();renderFocusClock();window.refreshGradeStudyTools=()=>{renderStudyTasks();renderFlashcard();loadStudyNote()};
 if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
 function openSubmit(title){document.getElementById('submitTitle').textContent=title;document.getElementById('submitModal').classList.add('show')}
 function openMark(){document.getElementById('markModal').classList.add('show')}
