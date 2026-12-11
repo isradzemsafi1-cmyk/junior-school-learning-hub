@@ -494,7 +494,7 @@ function buildGradeChoices(){
  const host=document.getElementById('gradeChoices');if(!host)return;
  host.innerHTML=Array.from({length:12},(_,i)=>{const n=i+1,level=n<=3?'Lower Primary':n<=6?'Upper Primary':n<=9?'Junior School':'Senior School';return '<button type="button" class="grade-choice'+(n===selectedGrade?' active':'')+'" data-grade="'+n+'"><span>GRADE</span><b>'+n+'</b><small>'+level+'</small></button>'}).join('');
  host.querySelectorAll('.grade-choice').forEach(b=>b.addEventListener('click',()=>selectGrade(b.dataset.grade)));
- ['tGrade','aGrade','aiTutorGrade'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',()=>selectGrade(String(el.value).replace(/\\D/g,'')))});
+ ['tGrade','aGrade','aiTutorGrade'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',()=>selectGrade(String(el.value).replace(/[^0-9]/g,'')))});
 }
 const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const timetable={};
@@ -1396,7 +1396,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     }
     const profile = await loadProfile(currentUser);
     fillProfile(currentUser, profile);
-    const savedGrade=Number(String(profile?.grade||'').replace(/\\D/g,''));
+    const savedGrade=Number(String(profile?.grade||'').replace(/[^0-9]/g,''));
     if(savedGrade>=1&&savedGrade<=12)selectGrade(savedGrade);
     $("portalSignIn").hidden = true;
     $("portalRegister").hidden = true;
