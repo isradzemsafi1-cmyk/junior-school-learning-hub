@@ -447,6 +447,55 @@ section{padding-top:50px;padding-bottom:50px}
  #centres .access-actions .btn{width:100%;margin:0}
 }
 
+
+/* 2026 homepage refinement: clearer entry points, calmer cards and accessible controls */
+.skip-link{position:absolute;left:14px;top:-60px;z-index:1000;background:#fff;color:#102b50;padding:11px 16px;border-radius:10px;font-weight:900;box-shadow:0 8px 24px #0003}
+.skip-link:focus{top:12px}
+.audience-quicklinks{width:min(100% - 48px,1180px);margin:28px auto 6px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.audience-quicklinks a{display:flex;align-items:center;gap:11px;min-width:0;padding:13px 14px;background:#fff;border:1px solid #dce4f4;border-radius:15px;color:var(--navy);text-decoration:none;box-shadow:0 7px 20px -16px #102b50;transition:border-color .2s,transform .2s,box-shadow .2s}
+.audience-quicklinks a:hover{border-color:#9aafea;transform:translateY(-2px);box-shadow:0 12px 24px -16px #102b50}
+.audience-quicklinks a>span:first-child{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:#edf2ff;font-size:22px}
+.audience-quicklinks strong,.audience-quicklinks small{display:block;line-height:1.25}
+.audience-quicklinks strong{font-size:13px;font-weight:900}
+.audience-quicklinks small{font-size:11px;color:#52617e;margin-top:3px}
+#centres .heading{max-width:760px;margin-bottom:24px}
+#centres .heading p{max-width:680px;margin-inline:auto}
+#centres .access-centres.five-centres{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1220px}
+#centres .access-centre{min-width:0;border-radius:20px;padding:23px;box-shadow:0 10px 26px -20px #102b50;border:1px solid #e0e7f3;border-top:5px solid var(--centre-accent,var(--royal));background:#fff!important}
+#centres .access-centre h3{font-size:22px;line-height:1.2}
+#centres .access-centre p{font-size:14px;line-height:1.58;color:#4d5b78}
+#centres .access-centre-icon{width:54px;height:54px;font-size:28px;border-radius:15px}
+#centres .access-centre .pill{background:#edf2ff;color:#203e9c}
+#centres .access-actions{gap:8px;margin-top:auto}
+#centres .access-actions .btn{min-height:44px;padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.35;white-space:normal}
+#centres .learner-centre{--centre-accent:#2347e0}
+#centres .teacher-centre{--centre-accent:#6650c8}
+#centres .school-centre{--centre-accent:#0d788c}
+#centres #career-centre{--centre-accent:#6650c8}
+#centres #tuition-centre{--centre-accent:#0d8790}
+#centres #futuretech-centre{--centre-accent:#1684a6}
+#centres #ksef-centre{--centre-accent:#d59a12}
+.centre-more-links{width:100%;border:1px solid #e1e7f3;border-radius:12px;background:#f8faff;padding:10px 12px}
+.centre-more-links summary{cursor:pointer;color:#203e9c;font-weight:900;font-size:13px;min-height:28px;display:flex;align-items:center}
+.centre-more-links[open] summary{margin-bottom:8px}
+.centre-more-links .more-link-list{display:grid;gap:6px}
+.centre-more-links .more-link-list a{padding:7px 9px;border-radius:8px;background:#fff;color:#203e9c;font-size:12.5px;font-weight:800;text-decoration:none;border:1px solid #e4e9f4}
+.centre-more-links .more-link-list a:hover{background:#edf2ff}
+.hero{padding-top:54px;padding-bottom:82px}
+.hero-grid{gap:34px}
+.hero-lead{line-height:1.6}
+.hero-ctas .btn{min-height:44px}
+#games-centre{padding-top:44px;padding-bottom:8px}
+#games-centre .heading{margin-bottom:12px}
+#mathquest-feature,#edugames-feature{padding-top:18px!important;padding-bottom:18px!important}
+#founder .founder{gap:38px}
+.quick-dock a{min-height:44px}
+button,a,summary,input,select,textarea{touch-action:manipulation}
+:target{scroll-margin-top:104px}
+@media(max-width:1050px){.audience-quicklinks{grid-template-columns:repeat(3,minmax(0,1fr))}#centres .access-centres.five-centres{grid-template-columns:repeat(2,minmax(0,1fr))}#centres #ksef-centre{grid-column:1/-1}}
+@media(max-width:650px){.audience-quicklinks{width:calc(100% - 28px);grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}.audience-quicklinks a{padding:10px;gap:8px}.audience-quicklinks a>span:first-child{width:36px;height:36px;font-size:19px}.audience-quicklinks strong{font-size:12px}.audience-quicklinks small{font-size:10.5px}#centres .access-centres.five-centres{grid-template-columns:minmax(0,1fr);max-width:560px}#centres #ksef-centre{grid-column:auto}#centres .access-centre{padding:20px}#centres .access-actions .btn{width:100%}.hero{padding-top:38px;padding-bottom:72px}#mathquest-feature .notice{grid-template-columns:1fr!important;text-align:left!important}#mathquest-feature .notice>div:last-child{min-width:0!important;text-align:left!important}#mathquest-feature .notice>div:last-child .btn{width:100%;justify-content:center}}
+@media(max-width:360px){.audience-quicklinks{grid-template-columns:1fr}.audience-quicklinks a{padding:9px 12px}}
+@media(prefers-reduced-motion:reduce){.audience-quicklinks a,.access-centre,.shortcut,.card{transition:none!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 
@@ -672,6 +721,7 @@ nav .nav-menu a{display:block;color:var(--navy);padding:10px 12px;border-radius:
   <div class="entry-foot"><span>🛡 Secure access · Personalised dashboards · Safe learning space</span><span><a href="/about-us/">About Us</a><a href="/contact-us/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms-and-conditions/">Terms</a></span></div>
  </div>
 </div>
+<a class="skip-link" href="#centres">Skip to main content</a>
 <header>
 <a class="logo" href="#home">
   <img class="logo-mark" src="/favicon.svg" alt="Junior School Learning Hub logo" width="40" height="40">
@@ -769,6 +819,14 @@ nav .nav-menu a{display:block;color:var(--navy);padding:10px 12px;border-radius:
 
 
 
+<nav class="audience-quicklinks" aria-label="Quick access by audience">
+  <a href="#learner-centre"><span aria-hidden="true">📚</span><span><strong>I'm a Learner</strong><small>Notes, quizzes &amp; revision</small></span></a>
+  <a href="#teacher-centre"><span aria-hidden="true">👩🏽‍🏫</span><span><strong>I'm a Teacher</strong><small>Planning &amp; teaching tools</small></span></a>
+  <a href="#school-centre"><span aria-hidden="true">🏫</span><span><strong>I'm a School</strong><small>Academic management</small></span></a>
+  <a href="#register"><span aria-hidden="true">👨‍👩‍👧</span><span><strong>I'm a Parent</strong><small>Registration &amp; support</small></span></a>
+  <a href="#futuretech-centre"><span aria-hidden="true">🚀</span><span><strong>Explore Technology</strong><small>FutureTech &amp; projects</small></span></a>
+</nav>
+
 <section id="centres" class="access-centres-section">
  <div class="heading reveal">
   <span class="eyebrow">One hub · Connected learning and service centres</span>
@@ -790,14 +848,16 @@ nav .nav-menu a{display:block;color:var(--navy);padding:10px 12px;border-radius:
    <h3>Teacher Centre</h3>
    <p>Free downloadable CBC/CBE planning templates, assessment tools, learner-support resources, official education updates and organised Grade 7–9 teacher PDF libraries. Teachers can also create and edit documents with the AI Teacher Document Studio.</p>
    <div class="access-actions">
-    <a class="btn" href="/teacher-centre/">🌟 Open Free Teacher Resource Centre</a>
-    <a class="btn blue" href="/grade9-teacher-resources/">Grade 9 Teacher PDFs</a>
-    <a class="btn outline" href="/grade8-teacher-resources/">Grade 8 Teacher PDFs</a>
-    <a class="btn blue" href="/grade7-teacher-resources/">Grade 7 Teacher PDFs</a>
-    <a class="btn blue" href="/teacher-document-studio/">✨ AI Teacher Document Studio · Grades 1–12</a>
-    <a class="btn outline" href="/learner-centre/#quiz">Teacher Quiz Studio</a>
-    <a class="btn outline" href="https://wa.me/254741274957?text=Hello%20Junior%20School%20Learning%20Hub.%20I%20am%20a%20teacher%20and%20would%20like%20to%20enquire%20about%20teacher%20resources.">Enquire about Teacher Resources</a>
-   </div>
+     <a class="btn" href="/teacher-centre/">🌟 Open Free Teacher Resource Centre</a>
+     <details class="centre-more-links"><summary>More teacher tools &amp; grade libraries</summary><div class="more-link-list">
+      <a href="/grade7-teacher-resources/">Grade 7 Teacher PDFs</a>
+      <a href="/grade8-teacher-resources/">Grade 8 Teacher PDFs</a>
+      <a href="/grade9-teacher-resources/">Grade 9 Teacher PDFs</a>
+      <a href="/teacher-document-studio/">✨ AI Teacher Document Studio · Grades 1–12</a>
+      <a href="/learner-centre/#quiz">Teacher Quiz Studio</a>
+      <a href="https://wa.me/254741274957?text=Hello%20Junior%20School%20Learning%20Hub.%20I%20am%20a%20teacher%20and%20would%20like%20to%20enquire%20about%20teacher%20resources.">Enquire about Teacher Resources</a>
+     </div></details>
+    </div>
   </article>
   <article class="access-centre school-centre reveal" id="school-centre">
    <div class="access-centre-icon">🏫</div><span class="pill">FOR SCHOOLS</span>
