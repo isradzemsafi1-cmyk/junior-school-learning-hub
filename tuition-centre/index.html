@@ -238,7 +238,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 
   <section class="page" id="results">
    <div class="welcome"><div><div class="eyebrow">ACADEMIC PERFORMANCE</div><h1>Results & Progress</h1><p>Review assessment performance and teacher-marked assignments.</p></div><span class="pill">Academic record</span></div>
-   <div class="grid stats"><div class="stat"><div class="topline">Average score</div><strong>78%</strong><small>Sample record</small></div><div class="stat"><div class="topline">Assessments</div><strong id="resultAttempts">6</strong><small>Completed</small></div><div class="stat"><div class="topline">Assignments marked</div><strong>4</strong><small>Teacher assessed</small></div><div class="stat"><div class="topline">Learning areas</div><strong>9</strong><small>Grade 8</small></div></div>
+   <div class="grid stats"><div class="stat"><div class="topline">Average score</div><strong>78%</strong><small>Sample record</small></div><div class="stat"><div class="topline">Assessments</div><strong id="resultAttempts">6</strong><small>Completed</small></div><div class="stat"><div class="topline">Assignments marked</div><strong>4</strong><small>Teacher assessed</small></div><div class="stat"><div class="topline">Learning areas</div><strong id="profileLearningAreaCount">—</strong><small id="profileLearningAreaGrade">Selected grade</small></div></div>
    <div class="panel"><div class="panelhead"><h3>Recent results</h3></div><table><thead><tr><th>Assessment</th><th>Learning area</th><th>Score</th><th>Feedback</th></tr></thead><tbody><tr><td>Fractions and decimals</td><td>Mathematics</td><td>18/20</td><td><span class="tag green">Very good</span></td></tr><tr><td>Cells and organisation</td><td>Integrated Science</td><td>16/20</td><td><span class="tag green">Good</span></td></tr><tr><td>Comprehension</td><td>English</td><td>16/20</td><td><span class="tag amber">Keep practising</span></td></tr></tbody></table></div>
   </section>
 
@@ -320,7 +320,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 <div class="panel"><div class="panelhead"><h3>Your assessments and drafts</h3></div><table><thead><tr><th>Title</th><th>Grade</th><th>Learning area</th><th>Questions</th><th>Status</th><th>Action</th></tr></thead><tbody id="taRows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
 
 <div class="panel" id="teacherAssignmentManager">
- <div class="panelhead"><div><h3>Assignment & Examination Management</h3><p class="muted">Create coursework, collect submissions, award marks and review class performance.</p></div><span class="tag green">Grades 7–9</span></div>
+ <div class="panelhead"><div><h3>Assignment & Examination Management</h3><p class="muted">Create coursework, collect submissions, award marks and review class performance.</p></div><span class="tag green">Grades 1–12</span></div>
  <form id="teacherAssignmentForm">
   <div class="controls">
    <input id="tamTitle" required maxlength="160" placeholder="Assignment title">
@@ -382,8 +382,8 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
     <div class="enrolment-hero-copy">
      <div class="enrolment-kicker">🎓 JUNIOR SCHOOL LEARNING HUB · AI VIRTUAL ACADEMY</div>
      <h1>Your learning journey<br><span>starts here.</span></h1>
-     <p>Join a CBC-aligned digital learning space built for Grade 7, 8 and 9 learners. Learn at your pace, practise with purpose and get support when you need it.</p>
-     <div class="enrolment-hero-pills"><span>✓ Grades 7–9</span><span>✓ CBC aligned</span><span>✓ KES 0 enrolment</span></div>
+     <p>Join a CBC-aligned digital learning space built for learners in Grades 1–12. Learn at your pace, practise with purpose and get support when you need it.</p>
+     <div class="enrolment-hero-pills"><span>✓ Grades 1–12</span><span>✓ CBC aligned</span><span>✓ KES 0 enrolment</span></div>
      <div class="enrolment-hero-note">Learn today. Lead tomorrow.</div>
     </div>
     <div class="enrolment-hero-art" aria-hidden="true"><div class="enrolment-orbit">🎓</div><div class="enrolment-book">📚</div><div class="enrolment-spark">✦</div></div>
@@ -489,6 +489,8 @@ function renderGradeAreas(){
  const timetableLabel=document.getElementById('timetableGradeLabel');if(timetableLabel)timetableLabel.textContent=gradeLabel+' · Sample';
  const timetableDescription=document.getElementById('timetableDescription');if(timetableDescription)timetableDescription.textContent=info.level+' sample programme. Periods are illustrative; confirm the final tuition timetable with the academy.';
  const assignmentLabel=document.getElementById('assignmentGradeLabel');if(assignmentLabel)assignmentLabel.textContent=gradeLabel+' · Published work';
+ const areaCount=document.getElementById('profileLearningAreaCount');if(areaCount)areaCount.textContent=String(subjects.length);
+ const areaGrade=document.getElementById('profileLearningAreaGrade');if(areaGrade)areaGrade.textContent=gradeLabel;
  const host=document.getElementById('resourceTiles');
  if(host){
   const cards=[...(info.core||[]).map(s=>({s,kind:'CORE LEARNING AREA'})),...info.areas.map(s=>({s,kind:info.core?'PATHWAY / ELECTIVE OPTION':'LEARNING AREA'})),...(info.options||[]).map(s=>({s,kind:'OPTIONAL LEARNING AREA'}))];
