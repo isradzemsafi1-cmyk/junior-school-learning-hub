@@ -445,13 +445,13 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 <div class="modalback" id="markModal"><div class="modal"><h3>Mark learner submission</h3><p id="markLearnerLabel">Review the submitted work, award marks and provide useful feedback.</p><div class="notice" id="markSubmissionLink">Open learner's submitted document before marking.</div><div class="field"><label>Score *</label><input id="markScore" type="number" min="0" max="1000" step="0.5" placeholder="Enter mark"></div><div class="field"><label>Teacher comment / feedback</label><textarea id="markFeedback" placeholder="Highlight strengths, corrections and what the learner should improve..."></textarea></div><div class="field"><label>Return corrected file (optional)</label><input id="markReturnedFile" type="file" accept=".doc,.docx,.pdf,.jpg,.jpeg,.png"></div><div class="modalfoot"><button class="btn ghost" onclick="closeModal('markModal')">Cancel</button><button class="btn" id="saveMarkButton" type="button">Save marks & return work</button></div></div></div>
 <script>
 const curriculumByGrade={
-1:{level:'Lower Primary',description:'Foundational literacy, numeracy, environmental understanding, creativity and values.',areas:['English Language Activities','Kiswahili Language Activities','Indigenous Language Activities','Mathematical Activities','Environmental Activities','Creative Activities','Christian Religious Education','Islamic Religious Education','Hindu Religious Education']},
+1:{level:'Lower Primary',description:'Foundational literacy, numeracy, environmental understanding, creativity and values.',areas:['English Language Activities','Kiswahili Language Activities','Indigenous Language Activities','Mathematical Activities','Environmental Activities','Creative Activities','Religious Education (CRE / IRE / HRE)']},
 2:{level:'Lower Primary',description:'Foundational literacy, numeracy, environmental understanding, creativity and values.',areas:['English Language Activities','Kiswahili Language Activities','Indigenous Language Activities','Mathematical Activities','Environmental Activities','Creative Activities','Christian Religious Education','Islamic Religious Education','Hindu Religious Education']},
 3:{level:'Lower Primary',description:'Foundational literacy, numeracy, environmental understanding, creativity and values.',areas:['English Language Activities','Kiswahili Language Activities','Indigenous Language Activities','Mathematical Activities','Environmental Activities','Creative Activities','Christian Religious Education','Islamic Religious Education','Hindu Religious Education']},
-4:{level:'Upper Primary',description:'Languages, mathematics, science and technology, social studies, agriculture, creative arts and religious education.',areas:['English','Kiswahili','Mathematics','Science and Technology','Agriculture and Nutrition','Social Studies','Creative Arts','Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
+4:{level:'Upper Primary',description:'Languages, mathematics, science and technology, social studies, agriculture, creative arts and religious education.',areas:['English','Kiswahili','Mathematics','Science and Technology','Agriculture and Nutrition','Social Studies','Creative Arts','Religious Education (CRE / IRE / HRE)','Indigenous Languages'],options:['Arabic','French','German','Mandarin Chinese']},
 5:{level:'Upper Primary',description:'Languages, mathematics, science and technology, social studies, agriculture, creative arts and religious education.',areas:['English','Kiswahili','Mathematics','Science and Technology','Agriculture and Nutrition','Social Studies','Creative Arts','Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
 6:{level:'Upper Primary',description:'Languages, mathematics, science and technology, social studies, agriculture, creative arts and religious education.',areas:['English','Kiswahili','Mathematics','Science and Technology','Agriculture and Nutrition','Social Studies','Creative Arts','Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
-7:{level:'Junior School',description:'Junior School learning areas with language, religious education and other optional language choices.',areas:['English','Kiswahili','Mathematics','Integrated Science','Social Studies','Agriculture','Pre-Technical Studies','Creative Arts and Sports','Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Kenyan Sign Language','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
+7:{level:'Junior School',description:'Junior School learning areas with language, religious education and other optional language choices.',areas:['English','Kiswahili','Mathematics','Integrated Science','Social Studies','Agriculture','Pre-Technical Studies','Creative Arts and Sports','Religious Education (CRE / IRE / HRE)'],options:['Kenyan Sign Language','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
 8:{level:'Junior School',description:'Junior School learning areas with language, religious education and other optional language choices.',areas:['English','Kiswahili','Mathematics','Integrated Science','Social Studies','Agriculture','Pre-Technical Studies','Creative Arts and Sports','Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Kenyan Sign Language','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
 9:{level:'Junior School',description:'Junior School learning areas with language, religious education and other optional language choices.',areas:['English','Kiswahili','Mathematics','Integrated Science','Social Studies','Agriculture','Pre-Technical Studies','Creative Arts and Sports','Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Kenyan Sign Language','Indigenous Languages','Arabic','French','German','Mandarin Chinese']},
 10:{level:'Senior School',description:'Four core learning areas and three electives selected with guidance according to the learner’s pathway, interests and career direction.',core:['English','Kiswahili','Core Mathematics / Essential Mathematics','Community Service Learning'],areas:['Agriculture','Computer Studies','Home Science','Information Communication Technology','Biology','Chemistry','Physics','General Science','Business Studies','Geography','History and Citizenship','Christian Religious Education','Islamic Religious Education','Hindu Religious Education','Arabic','French','German','Mandarin Chinese','Literature in English','Fasihi ya Kiswahili','Indigenous Languages','Aviation','Building Construction','Electricity','Marine and Fisheries Technology','Media Technology','Metalwork','Power Mechanics','Woodwork','Fine Arts','Music and Dance','Physical Education','Sports and Recreation','Theatre and Film']},
@@ -463,7 +463,7 @@ let subjects=curriculumByGrade[selectedGrade].areas.slice();
 function gradeInfo(n){return curriculumByGrade[Number(n)]||curriculumByGrade[7]}
 function areaIcon(name){const s=name.toLowerCase();if(s.includes('math'))return '➗';if(s.includes('english')||s.includes('kiswahili')||s.includes('language')||s.includes('literature'))return '📖';if(s.includes('science')||['biology','chemistry','physics'].some(x=>s.includes(x)))return '🔬';if(s.includes('social')||s.includes('history')||s.includes('geography'))return '🌍';if(s.includes('agri'))return '🌱';if(s.includes('art')||s.includes('music')||s.includes('sports')||s.includes('theatre'))return '🎨';if(s.includes('technical')||s.includes('construction')||s.includes('electricity')||s.includes('metal')||s.includes('wood')||s.includes('aviation'))return '🛠️';if(s.includes('religious')||s.includes('christian')||s.includes('islamic')||s.includes('hindu'))return '📘';return '🧭'}
 function renderGradeAreas(){
- const info=gradeInfo(selectedGrade);subjects=info.areas.slice();
+ const info=gradeInfo(selectedGrade);subjects=[...(info.core||[]),...info.areas,...(info.options||[])];
  const gradeLabel='Grade '+selectedGrade;
  const desc=document.getElementById('gradeDescription');if(desc)desc.textContent=info.description;
  const title=document.getElementById('resourceGradeTitle');if(title)title.textContent=gradeLabel+' Learning Areas';
@@ -471,11 +471,16 @@ function renderGradeAreas(){
  const host=document.getElementById('resourceTiles');
  if(host){
   const core=info.core||[];
-  host.innerHTML=[...core.map(s=>({s,kind:'CORE'})),...info.areas.map(s=>({s,kind:info.core?'ELECTIVE / PATHWAY OPTION':'LEARNING AREA'}))].map(({s,kind})=>'<div class="tile" role="button" tabindex="0" data-area="'+s.replace(/"/g,'&quot;')+'"><div class="tileicon">'+areaIcon(s)+'</div><b>'+s+'</b><span>'+kind+' · Open learning and practice activities</span></div>').join('');
+  host.innerHTML=[...core.map(s=>({s,kind:'CORE'})),...info.areas.map(s=>({s,kind:info.core?'ELECTIVE / PATHWAY OPTION':'LEARNING AREA'})),...(info.options||[]).map(s=>({s,kind:'OPTIONAL LEARNING AREA'}))].map(({s,kind})=>'<div class="tile" role="button" tabindex="0" data-area="'+s.replace(/"/g,'&quot;')+'"><div class="tileicon">'+areaIcon(s)+'</div><b>'+s+'</b><span>'+kind+' · Open learning and practice activities</span></div>').join('');
   host.querySelectorAll('[data-area]').forEach(tile=>{const open=()=>{const field=document.getElementById('aSubject');if(field)field.value=tile.dataset.area;showPage('assessments');if(typeof loadQuiz==='function')loadQuiz()};tile.addEventListener('click',open);tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
  }
  const quiz=document.getElementById('freeQuizSubject');
  if(quiz){const previous=quiz.value;quiz.innerHTML=subjects.map(s=>'<option value="'+s.replace(/"/g,'&quot;')+'">'+s+'</option>').join('');if(subjects.includes(previous))quiz.value=previous}
+ ['aiTutorSubject','aSubject'].forEach(id=>{const el=document.getElementById(id);if(el){const previous=el.value;el.innerHTML=subjects.map(s=>'<option value="'+s.replace(/"/g,'&quot;')+'">'+s+'</option>').join('');if(subjects.includes(previous))el.value=previous}});
+ ['aGrade','tGrade','aiTutorGrade'].forEach(id=>{const el=document.getElementById(id);if(el){const previous=el.value;el.innerHTML=Array.from({length:12},(_,i)=>'<option value="Grade '+(i+1)+'">Grade '+(i+1)+'</option>').join('');el.value=previous||('Grade '+selectedGrade)}});
+ const ag=document.getElementById('aGrade');if(ag)ag.value='Grade '+selectedGrade;
+ const tg=document.getElementById('tGrade');if(tg)tg.value='Grade '+selectedGrade;
+ const atg=document.getElementById('aiTutorGrade');if(atg)atg.value='Grade '+selectedGrade;
 }
 function selectGrade(n){
  selectedGrade=Number(n);
@@ -1298,7 +1303,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const gradeSelect = $("aiTutorGrade");
     if (!gradeSelect) return;
     const grade = currentProfile?.grade;
-    if (["Grade 7","Grade 8","Grade 9"].includes(grade)) {
+    if (/^Grade (?:[1-9]|1[0-2])$/.test(grade||"")) {
       gradeSelect.value = grade;
       gradeSelect.disabled = currentProfile?.role === "learner";
     } else {
@@ -1388,6 +1393,8 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     }
     const profile = await loadProfile(currentUser);
     fillProfile(currentUser, profile);
+    const savedGrade=Number(String(profile?.grade||'').replace(/\\D/g,''));
+    if(savedGrade>=1&&savedGrade<=12)selectGrade(savedGrade);
     $("portalSignIn").hidden = true;
     $("portalRegister").hidden = true;
     $("aiTutorGuestActions").hidden = true;
