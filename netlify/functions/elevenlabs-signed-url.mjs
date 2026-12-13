@@ -34,7 +34,7 @@ export default async (request) => {
     const profiles = await profileResponse.json();
     const profile = profiles?.[0];
     if (!profile) return json(403, { error: "Complete your learner profile before using voice tutoring." });
-    const role = profile.role || "learner";
+    const role = profile.role;
     if (role !== "learner") return json(403, { error: "Voice tutoring is currently available to learner accounts only." });
     if (!VALID_GRADES.has(profile.grade)) return json(403, { error: "Your learner profile must have a valid Grade 1–12 assignment." });
 
