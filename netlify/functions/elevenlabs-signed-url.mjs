@@ -13,9 +13,7 @@ export default async (request) => {
 
   const supabaseUrl = Netlify.env.get("SUPABASE_URL");
   const supabaseKey = Netlify.env.get("SUPABASE_PUBLISHABLE_KEY") || Netlify.env.get("SUPABASE_ANON_KEY");
-  const elevenLabsKey = Netlify.env.get("ELEVENLABS_API_KEY");
   if (!supabaseUrl || !supabaseKey) return json(503, { error: "Learner authentication is temporarily unavailable. Please use the text tutor." });
-  if (!elevenLabsKey) return json(503, { error: "Voice tutoring is not configured yet. Please use the text tutor while the academy administrator completes setup." });
 
   try {
     const authResponse = await fetch(supabaseUrl + "/auth/v1/user", {
@@ -39,6 +37,9 @@ export default async (request) => {
     const role = profile.role || "learner";
     if (role !== "learner") return json(403, { error: "Voice tutoring is currently available to learner accounts only." });
     if (!VALID_GRADES.has(profile.grade)) return json(403, { error: "Your learner profile must have a valid Grade 1–12 assignment." });
+
+    const elevenLabsKey = Netlify.env.get("ELEVENLABS_API_KEY");
+    if (!elevenLabsKey) return json(503, { error: "Voice tutoring is not configured yet. Please use the text tutor while the academy administrator completes setup." });
 
     const signedUrlResponse = await fetch(
       "https://api.elevenlabs.io/v1/convai/conversation/get-signed-url?agent_id=" + encodeURIComponent(AGENT_ID),
