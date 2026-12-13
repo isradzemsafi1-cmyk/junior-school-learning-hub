@@ -16,7 +16,7 @@
 
 - New function: `netlify/functions/elevenlabs-signed-url.mjs`
 - Function accepts POST only.
-- Requires a valid Supabase bearer token and a `tuition_profiles` record with role `learner` and Grade 1–12.
+- Requires a valid Supabase bearer token and a `tuition_profiles` record with an explicit role of `learner` and Grade 1–12; missing roles fail closed.
 - Obtains the signed URL from ElevenLabs using the server-only `ELEVENLABS_API_KEY` environment variable.
 - The website creates the ElevenLabs widget only after the function returns a signed URL.
 - Existing authenticated text tutor remains unchanged and available if voice is not configured, microphone access is denied, or the browser cannot load the voice widget.
@@ -26,15 +26,20 @@
 
 Add `ELEVENLABS_API_KEY` as a secret in the Netlify site settings. Scope it to Netlify Functions and to the development branch/deploy context used for testing. Do not put the key in HTML, client-side JavaScript, GitHub, or chat. The key is not present in the current repository configuration, so live signed-URL requests will return a safe “not configured” response until it is added.
 
+## Automated QA
+
+- `tests/elevenlabs-signed-url.test.mjs` covers method enforcement, missing/invalid sessions, missing roles, teacher-role denial, invalid grades, missing API key, and successful signed-URL issuance.
+- Local Node test run: 8 tests passed, 0 failed. Tests use mocked Supabase and ElevenLabs responses; they do not replace live browser/microphone testing.
+
 ## QA checklist
 
-- [ ] Logged-out user is denied.
-- [ ] Expired/invalid Supabase token is denied.
+- [x] Missing bearer token and invalid Supabase session are denied (automated tests).
+- [x] Invalid Supabase token is denied (automated test).
 - [ ] Missing learner profile is denied.
-- [ ] Teacher/admin role is denied by the voice endpoint.
-- [ ] Invalid or missing Grade 1–12 profile is denied.
-- [ ] Missing `ELEVENLABS_API_KEY` returns a safe configuration message.
-- [ ] Eligible learner receives a short-lived signed URL.
+- [x] Missing role and teacher role are denied by the voice endpoint (automated tests).
+- [x] Invalid Grade 1–12 profile is denied (automated test).
+- [x] Missing `ELEVENLABS_API_KEY` returns a safe configuration message (automated test).
+- [x] Eligible learner receives a signed URL after server-side verification (automated test).
 - [ ] No API key, bearer token, signed URL, or learner personal data is written to logs.
 - [ ] Widget starts from the signed URL; no public agent-ID embed is present.
 - [ ] Microphone permission denial leaves the text tutor available.
@@ -44,4 +49,4 @@ Add `ELEVENLABS_API_KEY` as a secret in the Netlify site settings. Scope it to N
 
 ## Release control
 
-This branch is for development review only. Do not merge, publish, or deploy to production without separate explicit approval from the site owner.
+The owner has approved merging this integration into `main`. Merge does not itself authorize manual production release actions. Live voice use still requires the Netlify `ELEVENLABS_API_KEY` secret and successful browser, microphone, mobile, and fallback checks.
