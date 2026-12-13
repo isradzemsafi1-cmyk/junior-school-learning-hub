@@ -1459,6 +1459,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     }
   });
   function clearVoiceTutorSession() {
+    $("voiceTutorConsent").checked = false;
     $("voiceTutorWidgetHost")?.replaceChildren();
     const status = $("voiceTutorStatus");
     if (status) status.textContent = "Sign in with an eligible learner account to begin.";
