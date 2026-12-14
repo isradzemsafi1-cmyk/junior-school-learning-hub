@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10245e">
 <meta name="description" content="A curated CBC and CBE video and digital learning directory for Pre-primary, Primary, Junior School and Senior School learners in Kenya.">
-<title>Video & Digital Learning Library | Junior School Learning Hub</title>
+<title>Video & Digital Learning Library | SOMA CBE Learning Hub</title>
 <style>
 :root{--navy:#10245e;--blue:#3158df;--gold:#ffc54d;--ink:#172447;--muted:#61708d;--paper:#f5f7ff;--line:#e1e7f5}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--blue)}header{background:var(--navy);color:white;padding:16px max(5%,calc((100% - 1160px)/2));display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}header a{color:white;text-decoration:none;font-weight:700}.brand{font-weight:900;font-size:19px}.wrap{max-width:1160px;margin:auto;padding:30px 5% 70px}.hero{background:linear-gradient(130deg,#10245e,#3158df 68%,#7446c8);color:white;padding:34px;border-radius:24px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 12px}.hero p{max-width:780px;color:#e8edff;margin:0}.pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.pills span{background:#ffffff20;border:1px solid #ffffff45;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:800}.filters{margin:24px 0;padding:18px;background:white;border:1px solid var(--line);border-radius:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.filters label{display:block;font-size:12px;font-weight:800;color:var(--navy);margin-bottom:5px}.filters select,.filters input{width:100%;padding:12px;border:1px solid #cbd5ea;border-radius:10px;font:inherit;background:white}.section-head{margin:32px 0 14px}.section-head h2{margin:0;color:var(--navy);font-size:25px}.section-head p{margin:5px 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;display:flex;flex-direction:column;gap:9px;box-shadow:0 8px 24px #182b5810}.card .icon{font-size:28px}.card h3{font-size:18px;line-height:1.25;margin:0;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:14px;flex:1}.tag{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:#4d5c7a}.card a{display:inline-flex;align-self:flex-start;margin-top:5px;padding:9px 14px;border-radius:999px;background:#edf1ff;text-decoration:none;font-weight:800;font-size:13px}.card a:hover{background:#dfe7ff}.note{margin:22px 0;padding:16px 18px;border-radius:14px;background:#fff8e7;border:1px solid #f1dfad;color:#644b12;font-size:13px}.empty{display:none;padding:22px;background:white;border:1px dashed #aebbd8;border-radius:14px;color:var(--muted)}footer{text-align:center;padding:24px;color:var(--muted);font-size:13px}@media(max-width:560px){.hero{padding:25px}.wrap{padding-top:18px}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="/learner-centre/">📚 Junior School Learning Hub</a><a href="/learner-centre/">← Back to Learner Centre</a></header>
+<header><a class="brand" href="/learner-centre/">📚 SOMA CBE Learning Hub</a><a href="/learner-centre/">← Back to Learner Centre</a></header>
 <main class="wrap">
 <section class="hero">
  <h1>Watch. Explore. Discover.</h1>
@@ -104,7 +104,7 @@
 <p class="empty" id="empty">No resources match those filters. Try another level, learning area or search term.</p>
 <div class="note"><strong>Learning safely:</strong> This directory links to external providers; their videos, adverts, comments, sign-in prompts and privacy practices are controlled by those providers. We do not download or re-host their videos. YouTube links open on YouTube, and younger learners should watch with a parent or teacher. External resources are supplementary and are not automatically KICD-approved. Confirm curriculum fit, age suitability, accuracy and any charges before assigning them.</div>
 </main>
-<footer>Junior School Learning Hub · CBC/CBE learning resources · Pre-primary to Senior School</footer>
+<footer>SOMA CBE Learning Hub · CBC/CBE learning resources · Pre-primary to Senior School</footer>
 <script>
 (()=>{const level=document.getElementById('level'),subject=document.getElementById('subject'),search=document.getElementById('search'),cards=[...document.querySelectorAll('.card[data-level]')],empty=document.getElementById('empty');function apply(){let shown=0;const l=level.value,s=subject.value,q=search.value.trim().toLowerCase();cards.forEach(c=>{const okLevel=l==='all'||c.dataset.level==='alllevels'||c.dataset.level===l;const okSubject=s==='all'||c.dataset.subject==='General'||c.dataset.subject===s;const okText=!q||c.innerText.toLowerCase().includes(q);const show=okLevel&&okSubject&&okText;c.hidden=!show;if(show)shown++});empty.style.display=shown?'none':'block'}[level,subject,search].forEach(el=>el.addEventListener('input',apply));apply()})();
 </script>
