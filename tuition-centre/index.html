@@ -102,7 +102,7 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
 body.guest-access-mode .sidebar,body.guest-access-mode .mobile-nav{display:flex!important}
 body.guest-access-mode [data-page="enrolment"]{display:none!important}
 body.guest-access-mode #portalRegister{display:none!important}
-.nav button[hidden],.mobile-nav button[hidden]{display:none!important}
+.nav button[hidden],.mobile-nav button[hidden],.role-section-teacher[hidden],.role-section-admin[hidden]{display:none!important}
 #tuitionSignupPane,.auth-tabs{display:none!important}
 </style></head>
 <body class="guest-access-mode">
@@ -122,10 +122,10 @@ body.guest-access-mode #portalRegister{display:none!important}
   <button data-page="results" class="member-only-nav"><span class="sym">▥</span> Results & progress</button>
   <button data-page="profile" class="member-only-nav"><span class="sym">♙</span> My profile</button>
  </nav></div>
- <div><div class="navlabel">TEACHER WORKSPACE</div><nav class="nav">
+ <div class="role-section-teacher" hidden><div class="navlabel">TEACHER WORKSPACE</div><nav class="nav">
   <button data-page="teacher" class="role-teacher" hidden><span class="sym">♟</span> Teacher portal</button>
  </nav></div>
- <div><div class="navlabel">ADMINISTRATION</div><nav class="nav">
+ <div class="role-section-admin" hidden><div class="navlabel">ADMINISTRATION</div><nav class="nav">
   <button data-page="admin" class="role-admin" hidden><span class="sym">⚙</span> Admin portal</button>
  </nav></div>
  <div><div class="navlabel">COMMUNITY & SUPPORT</div><nav class="nav">
@@ -889,6 +889,8 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const isAdmin = String(role || "").toLowerCase() === "admin";
     document.querySelectorAll('[data-page="teacher"]').forEach(button => { button.hidden = !isTeacher; });
     document.querySelectorAll('[data-page="admin"]').forEach(button => { button.hidden = !isAdmin; });
+    document.querySelectorAll('.role-section-teacher').forEach(section => { section.hidden = !isTeacher; });
+    document.querySelectorAll('.role-section-admin').forEach(section => { section.hidden = !isAdmin; });
   }
 
   function fillProfile(user, profile) {
@@ -1291,8 +1293,8 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   });
 
   function academyUsernameToAuthEmail(value) {
-    const username = String(value || "").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "")
-      .toLowerCase().trim().replace(/[^a-z0-9]+/g, ".").replace(/^\\.+|\\.+$/g, "");
+    const username = String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().trim().replace(/[^a-z0-9]+/g, ".").replace(/^\.+|\.+$/g, "");
     return username ? username + "@learners.juniorschoollearninghub.co.ke" : "";
   }
 
@@ -1766,8 +1768,6 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       $("portalSignIn").hidden = false;
       $("portalRegister").hidden = true;
       setRoleNavigation("learner");
-      $("portalSignIn").hidden = false;
-      $("portalRegister").hidden = true;
       applyGradeAccess();
       showPage("dashboard");
       return;
