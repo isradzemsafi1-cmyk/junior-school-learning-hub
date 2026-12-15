@@ -23,7 +23,7 @@ function response(status: number, body: unknown, origin: string | null) {
     headers.set("Access-Control-Allow-Headers", "authorization, apikey, content-type, x-client-info");
     headers.set("Access-Control-Max-Age", "86400");
   }
-  return new Response(JSON.stringify(body), { status, headers });
+  return new Response(status === 204 ? null : JSON.stringify(body), { status, headers });
 }
 
 function rateLimited(ip: string) {
