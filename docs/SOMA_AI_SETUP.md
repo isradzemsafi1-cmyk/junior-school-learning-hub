@@ -4,7 +4,7 @@
 - Academy portal tutor: the AI Tutor page inside /tuition-centre/ uses the SOMA AI backend.
 - Public website assistant: /assets/js/soma-ai-chat.js provides the floating SOMA AI assistant on other public pages. The floating launcher is suppressed inside the Academy to avoid duplicate chat panels.
 - AI gateway: Supabase Edge Function soma-ai-chat.
-- Gemini model default: gemini-3.5-flash-lite; GEMINI_MODEL may override it when deliberately configured.
+- Gemini model: gemini-3.5-flash-lite (fixed in the Edge Function).
 - API key: server-side Supabase Edge Function secret GEMINI_API_KEY.
 - The portal sends a Supabase session token. The Edge Function verifies the token and reads the caller's own tuition_profiles row under RLS. Learners must use their registered Grade 1–12; teacher/admin roles are checked against the stored profile.
 - Public website chat is available to visitors, learners, teachers and parents. Portal chat requires an enrolled Academy account.
