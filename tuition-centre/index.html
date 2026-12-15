@@ -198,7 +198,7 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
     <div class="panel">
     <div class="panelhead"><div><div class="eyebrow">YOUR STUDY COMPANION</div><h3 style="margin-top:5px">Chat with SOMA AI</h3></div><span class="tag green">CBC learning support</span></div>
     <div id="somaPortalGuestNotice" class="notice" hidden><b>Sign in to use SOMA AI.</b><br>Your learner account and registered grade are checked before a portal chat can begin. <button class="btn" id="somaPortalSignIn" type="button" style="margin:8px 6px 0 0">Sign in</button><button class="btn secondary" id="somaPortalRegister" type="button" style="margin-top:8px">Create an account</button></div>
-    <div class="notice">SOMA AI supports learners, teachers and parents across the Kenyan CBC/CBE curriculum. Do not share passwords, phone numbers, home addresses or private learner details. Chat messages are kept only in this page session and are not saved to your academic record. Google may process prompts under its Gemini API free-tier terms; see the <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</div>
+    <div class="notice"><b>Open learning — no sign-in required.</b> Anyone can chat with SOMA AI, choose a grade from 1–12, select a learning area and ask questions in English or Kiswahili. Do not share passwords, phone numbers, home addresses or private learner details. Chat messages stay in this page session and are not saved to an academic record. Google may process prompts under its Gemini API terms; see the <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</div>
     <div class="controls">
      <label class="field" style="flex:1;min-width:130px;margin:0"><span>Grade</span><select id="somaPortalGrade" aria-label="Learning grade"></select></label>
      <label class="field" style="flex:1;min-width:160px;margin:0"><span>Learning area</span><select id="somaPortalSubject" aria-label="Learning area"></select></label>
@@ -210,7 +210,7 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
     <form id="somaPortalForm" class="ai-compose">
      <label class="field"><span>What would you like help with?</span><textarea id="somaPortalQuestion" maxlength="3000" rows="3" required placeholder="For example: Explain photosynthesis in simple steps."></textarea></label>
      <div class="ai-compose-footer"><small class="muted">Check important information with your teacher and approved learning materials.</small><button class="btn" id="somaPortalSend" type="submit">Ask SOMA AI →</button></div>
-     <p id="somaPortalStatus" class="muted" role="status" aria-live="polite">Sign in to start a learning conversation.</p>
+     <p id="somaPortalStatus" class="muted" role="status" aria-live="polite">Ready. Ask SOMA AI a question — no account is needed.</p>
     </form>
    </div>
    <div class="grid two">
@@ -1735,18 +1735,12 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const status = $("somaPortalStatus");
     const send = $("somaPortalSend");
     if (!question || !send || send.disabled) return;
-    if (!currentUser || !hasAcademyAccess()) {
-      status.textContent = "Please sign in with an enrolled Academy account before using SOMA AI.";
-      return;
-    }
+    const signedInLearner = Boolean(currentUser && hasAcademyAccess() && currentProfile?.role === "learner");
     const learnerGrade = Number(String(currentProfile?.grade || "").replace(/[^0-9]/g, ""));
-    if (currentProfile?.role === "learner" && learnerGrade !== Number(String(grade).replace(/[^0-9]/g, ""))) {
+    if (signedInLearner && learnerGrade !== Number(String(grade).replace(/[^0-9]/g, ""))) {
       status.textContent = "Your selected grade does not match your registered learner profile.";
       return;
     }
-    const { data: sessionData } = await client.auth.getSession();
-    const token = sessionData?.session?.access_token;
-    if (!token) { status.textContent = "Your sign-in session has expired. Please sign in again."; return; }
     addSomaPortalMessage("user", question);
     $("somaPortalQuestion").value = "";
     send.disabled = true;
@@ -1758,8 +1752,8 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     try {
       const response = await fetch("https://hqbqhnhgrgfxpedjzmnm.supabase.co/functions/v1/soma-ai-chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization": "Bearer " + token },
-        body: JSON.stringify({ message: question, history: previous, audience: ["learner","teacher","admin"].includes(currentProfile?.role || "learner") ? ((currentProfile?.role || "learner") === "admin" ? "teacher" : (currentProfile?.role || "learner")) : "visitor", grade, subject, language, portal: true })
+        headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLISHABLE_KEY },
+        body: JSON.stringify({ message: question, history: previous, audience: signedInLearner ? "learner" : (currentUser && ["teacher","admin"].includes(currentProfile?.role) ? "teacher" : "visitor"), grade, subject, language, portal: true })
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "SOMA AI could not answer just now. Please try again.");
