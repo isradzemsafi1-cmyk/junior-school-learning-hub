@@ -820,7 +820,8 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   let currentUser = null;
   let currentProfile = null;
   function normaliseAcademyGrade(value) {
-    const n = Number(String(value || "").match(/(?:1[0-2]|[1-9])/)?.[0] || 0);
+    const match = String(value || "").trim().match(/^(?:Grade\\s*)?(1[0-2]|[1-9])$/i);
+    const n = Number(match?.[1] || 0);
     return n >= 1 && n <= 12 ? "Grade " + n : "";
   }
   function hasAcademyAccess() {
