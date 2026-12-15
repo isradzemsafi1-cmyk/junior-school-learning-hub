@@ -13,9 +13,9 @@ export default async (request) => {
     if (!auth.ok) return reply(401, { error: "Your sign-in session has expired. Please sign in again." });
     const user = await auth.json();
     if (!user?.id) return reply(401, { error: "A valid signed-in account is required." });
-    const teacherCheck = await fetch(supabaseUrl + "/rest/v1/rpc/is_tuition_teacher", {
+    const teacherCheck = await fetch(url + "/rest/v1/rpc/is_tuition_teacher", {
       method: "POST",
-      headers: { apikey: supabaseKey, Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      headers: { apikey: key, Authorization: "Bearer " + token, "Content-Type": "application/json" },
       body: "{}"
     });
     if (!teacherCheck.ok || (await teacherCheck.json()) !== true)
