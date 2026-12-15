@@ -89,8 +89,10 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 @media(max-width:900px){#enrolment .enrolment-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}#enrolment .enrolment-layout{grid-template-columns:1fr}#enrolment .enrolment-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#enrolment .enrolment-section-label{grid-column:1/-1}#enrolment .enrolment-step{margin-top:4px}#enrolment .enrolment-free-note{grid-column:1/-1;margin-top:3px}}
 @media(max-width:600px){#enrolment .enrolment-hero{min-height:0;padding:24px 20px}#enrolment .enrolment-hero-art{display:none}#enrolment .enrolment-hero h1{font-size:31px}#enrolment .enrolment-benefits{gap:8px}#enrolment .enrolment-benefit{padding:10px;align-items:flex-start}#enrolment .enrolment-benefit>span{width:29px;height:29px;font-size:15px}#enrolment .enrolment-benefit small{font-size:9px}#enrolment .enrolment-steps{display:block;padding:16px}#enrolment .enrolment-step{margin-top:14px}#enrolment .enrolment-free-note{margin-top:17px}#enrolment .enrolment-auth-card{padding:15px}#enrolment .auth-tabs{gap:4px}#enrolment .auth-tab{padding:9px 6px;font-size:10px}#enrolment .enrolment-form-grid{grid-template-columns:1fr;gap:0}}
 
+/* Enrolment-only view: hide academy navigation until the account is enrolled. */
+body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sidebar,body.academy-locked .mobile-nav{display:none!important}
 </style></head>
-<body>
+<body class="academy-locked">
 <div class="layout">
 <aside class="sidebar">
  <div class="brand"><div class="brandicon">🎓</div><div>Junior School<br>Learning Hub<small>AI VIRTUAL ACADEMY</small></div></div>
@@ -106,6 +108,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
  <div><div class="navlabel">COMMUNITY & SUPPORT</div><nav class="nav">
   <button data-page="enrolment"><span class="sym">＋</span> Enrolment</button>
   <button data-page="teacher"><span class="sym">♙</span> Teacher workspace</button>
+  <button data-page="academyChat"><span class="sym">💬</span> Learning chat rooms</button>
   <button data-page="support"><span class="sym">♡</span> Help & support</button>
  </nav></div>
  <div><div class="navlabel">MY ACADEMIC SPACE</div><nav class="nav">
@@ -118,10 +121,15 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 <main class="main">
  <header class="topbar"><div class="mobilebrand">🎓 JSLH · AI VIRTUAL ACADEMY</div><div class="crumb">Portal / <b id="crumb">Dashboard</b></div><div class="topright"><span class="muted" id="portalUserLabel">Guest preview</span><span class="tag gray" id="portalRoleLabel">Not signed in</span><button class="btn secondary small" id="portalSignIn" type="button">Sign in</button><button class="btn small" id="portalRegister" type="button">Create account</button><button class="btn secondary small" id="portalSignOut" type="button" hidden>Sign out</button><div class="avatar" id="portalAvatar">J</div></div></header>
  <nav class="mobile-nav" aria-label="Academy navigation">
-  <button data-page="dashboard" class="active">⌂ Home</button><button data-page="timetable">▦ Timetable</button><button data-page="classroom">🎥 Classes</button><button data-page="studyTools">🧰 Study tools</button><button data-page="aiTutor">✦ AI Tutor</button><button data-page="assessments">✎ Practice</button><button data-page="assignments">▧ Assignments</button><button data-page="results">▥ Progress</button><button data-page="profile">♙ Profile</button>
+  <button data-page="dashboard" class="active">⌂ Home</button><button data-page="timetable">▦ Timetable</button><button data-page="classroom">🎥 Classes</button><button data-page="studyTools">🧰 Study tools</button><button data-page="aiTutor">✦ AI Tutor</button><button data-page="assessments">✎ Practice</button><button data-page="assignments">▧ Assignments</button><button data-page="results">▥ Progress</button><button data-page="profile">♙ Profile</button><button data-page="academyChat">💬 Community</button>
  </nav>
  <div class="content">
-  <section class="page active" id="dashboard">
+  <section class="page" id="academyChat">
+   <div class="welcome"><div><div class="eyebrow">ACADEMY COMMUNITY</div><h1>Learning chat rooms</h1><p>Ask questions, discuss lessons and receive guidance from authorised teachers.</p></div><span class="pill">🔒 Members only</span></div>
+   <div class="notice">Keep conversations respectful and focused on learning. Never share passwords, home addresses or private contact details. Messages are visible to authorised room members and academy moderators.</div>
+   <div class="panel"><div class="controls"><label class="field" style="flex:1;min-width:220px;margin:0"><span>Choose a discussion room</span><select id="academyChatRoom"><option value="">Loading your rooms…</option></select></label><button class="btn secondary" id="academyChatRefresh" type="button">Refresh</button></div><div id="academyChatRoomInfo" class="muted" aria-live="polite">Choose a room to view its discussion.</div><div id="academyChatMessages" class="ai-chat" aria-live="polite"><div class="empty">Your authorised learning discussions will appear here.</div></div><form id="academyChatForm" class="ai-compose"><div class="field"><label for="academyChatInput">Your message</label><textarea id="academyChatInput" maxlength="2000" rows="3" placeholder="Ask a learning question or contribute to the discussion…" required></textarea></div><div class="ai-compose-footer"><span class="muted">Be kind. Keep it educational. Maximum 2,000 characters.</span><button class="btn" id="academyChatSend" type="submit">Send message →</button></div><p id="academyChatStatus" class="muted" role="status" aria-live="polite"></p></form></div>
+  </section>
+  <section class="page" id="dashboard">
    <div class="hero">
     <div class="hero-copy"><div class="eyebrow" style="color:#c7e4ff">WELCOME TO YOUR LEARNING SPACE</div>
      <h1>Learn. Practise. Shine.</h1>
@@ -385,7 +393,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
    <div class="panel"><h3>Live administration data</h3><p class="muted">No learner totals or registration records are displayed here until they are connected to verified database queries. This avoids showing invented sample figures.</p></div>
   </section>
 
-  <section class="page" id="enrolment">
+  <section class="page active" id="enrolment">
    <div class="enrolment-hero">
     <div class="enrolment-hero-copy">
      <div class="enrolment-kicker">🎓 JUNIOR SCHOOL LEARNING HUB · AI VIRTUAL ACADEMY</div>
@@ -537,7 +545,7 @@ function buildGradeChoices(){
 }
 const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const timetable={};
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));let names={dashboard:'Dashboard',timetable:'Timetable',assessments:'Practice assessment',assignments:'Assignments',classroom:'Virtual classrooms',aiTutor:'AI Tutor',results:'Results & progress',resources:'Learning areas',studyTools:'Free study tools',profile:'My profile',teacher:'Teacher workspace',admin:'Administration',enrolment:'Enrolment',support:'Help & support'};document.getElementById('crumb').textContent=names[id]||id;window.scrollTo(0,0)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));let names={dashboard:'Dashboard',timetable:'Timetable',assessments:'Practice assessment',assignments:'Assignments',classroom:'Virtual classrooms',aiTutor:'AI Tutor',results:'Results & progress',resources:'Learning areas',studyTools:'Free study tools',profile:'My profile',academyChat:'Learning chat rooms',teacher:'Teacher workspace',admin:'Administration',enrolment:'Enrolment',support:'Help & support'};document.getElementById('crumb').textContent=names[id]||id;window.scrollTo(0,0)}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 // Grade choice handlers are attached after the twelve buttons are rendered.
 document.querySelectorAll('.viewtab').forEach(b=>b.addEventListener('click',()=>{
@@ -782,6 +790,14 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   window.tuitionSupabase = client;
   let currentUser = null;
   let currentProfile = null;
+  function hasAcademyAccess() {
+    if (!currentUser || !currentProfile) return false;
+    const role = currentProfile.role || "learner";
+    if (role === "admin" || role === "teacher") return true;
+    const grade = String(currentProfile.grade || "").trim();
+    return role === "learner" && /^Grade (?:[1-9]|1[0-2])$/.test(grade) && Boolean(String(currentProfile.full_name || "").trim());
+  }
+  function setAcademyLocked(locked) { document.body.classList.toggle("academy-locked", Boolean(locked)); }
 
   const $ = id => document.getElementById(id);
   const say = (message, isError=false) => {
@@ -1532,10 +1548,43 @@ function addAiTutorMessage(role, message) {
     }
   });
 
+  let academyChatChannel = null;
+  let activeChatRoomId = null;
+  async function loadAcademyChatRooms(){
+    const select=$("academyChatRoom"),host=$("academyChatMessages");if(!currentUser||!select||!host)return;
+    select.innerHTML="<option value=\"\">Loading rooms…</option>";
+    const {data,error}=await client.from("tuition_chat_rooms").select("id,grade,room_type,learning_area,title").eq("active",true).order("grade").order("title");
+    if(error){select.innerHTML="<option value=\"\">Chat setup required</option>";$("academyChatStatus").textContent="Apply supabase/tuition-academy-chat.sql in Supabase SQL Editor. "+error.message;return;}
+    const grade=String(currentProfile?.grade||""),role=currentProfile?.role||"learner";const rooms=(data||[]).filter(r=>role!=="learner"||r.grade===grade);
+    select.innerHTML=rooms.map(r=>"<option value=\""+r.id+"\">"+escapeHtml(r.title)+" · "+escapeHtml(r.grade)+"</option>").join("");
+    if(!rooms.length){select.innerHTML="<option value=\"\">No rooms for your grade</option>";host.innerHTML="<div class=\"empty\">No discussion rooms are available yet. Ask your teacher or academy administrator.</div>";return;}
+    if(!rooms.some(r=>r.id===activeChatRoomId))activeChatRoomId=rooms[0].id;select.value=activeChatRoomId;await loadAcademyChatMessages(activeChatRoomId);
+  }
+  async function loadAcademyChatMessages(roomId){
+    if(!roomId||!currentUser)return;activeChatRoomId=roomId;const host=$("academyChatMessages");host.innerHTML="<div class=\"empty\">Loading discussion…</div>";
+    const {data,error}=await client.from("tuition_chat_messages").select("id,room_id,sender_id,sender_name,sender_role,body,created_at").eq("room_id",roomId).order("created_at",{ascending:true}).limit(100);
+    if(error){host.innerHTML="<div class=\"empty\">Could not load messages: "+escapeHtml(error.message)+"</div>";return;}
+    host.replaceChildren();if(!data?.length)host.innerHTML="<div class=\"empty\">No messages yet. Start a helpful academic discussion.</div>";(data||[]).forEach(renderAcademyChatMessage);host.scrollTop=host.scrollHeight;
+    $("academyChatRoomInfo").textContent="Showing the latest 100 messages. Keep personal information private.";
+    if(academyChatChannel)client.removeChannel(academyChatChannel);academyChatChannel=client.channel("tuition-chat-"+roomId).on("postgres_changes",{event:"INSERT",schema:"public",table:"tuition_chat_messages",filter:"room_id=eq."+roomId},payload=>{if(payload.new?.sender_id!==currentUser.id)renderAcademyChatMessage(payload.new);}).subscribe();
+  }
+  function renderAcademyChatMessage(message){
+    const host=$("academyChatMessages");if(!host)return;const empty=host.querySelector(".empty");if(empty)empty.remove();
+    const row=document.createElement("div");row.className="ai-message "+(message.sender_id===currentUser?.id?"user":"assistant");const label=document.createElement("span");label.className="ai-message-label";label.textContent=(message.sender_name||"Academy member")+" · "+(message.sender_role||"member").toUpperCase()+" · "+new Date(message.created_at).toLocaleString();
+    const bubble=document.createElement("div");bubble.className="ai-message-bubble";bubble.textContent=message.body||"";row.append(label,bubble);host.append(row);host.scrollTop=host.scrollHeight;
+  }
+  $("academyChatRoom")?.addEventListener("change",e=>loadAcademyChatMessages(e.target.value));$("academyChatRefresh")?.addEventListener("click",loadAcademyChatRooms);
+  $("academyChatForm")?.addEventListener("submit",async e=>{e.preventDefault();const body=$("academyChatInput").value.trim();if(!body||!currentUser||!activeChatRoomId)return;const button=$("academyChatSend");button.disabled=true;$("academyChatStatus").textContent="Sending…";
+    const {error}=await client.from("tuition_chat_messages").insert({room_id:activeChatRoomId,sender_id:currentUser.id,sender_name:currentProfile?.full_name||"Academy member",sender_role:currentProfile?.role||"learner",body});button.disabled=false;
+    if(error){$("academyChatStatus").textContent="Message not sent: "+error.message;return;}$("academyChatInput").value="";$("academyChatStatus").textContent="Message sent.";await loadAcademyChatMessages(activeChatRoomId);
+  });
   async function handleSession(session) {
     currentUser = session?.user || null;
     if (!currentUser) {
+      if (academyChatChannel) { client.removeChannel(academyChatChannel); academyChatChannel = null; }
+      activeChatRoomId = null;
       currentProfile = null;
+      setAcademyLocked(true);
       $("portalUserLabel").textContent = "Guest preview";
       $("portalRoleLabel").textContent = "Not signed in";
       $("portalAvatar").textContent = "J";
@@ -1547,12 +1596,28 @@ function addAiTutorMessage(role, message) {
       setRoleNavigation("learner");
       applyGradeAccess();
       await loadLearnerProgress();
+      showPage("enrolment");
+      setAuthTab("signup");
       return;
     }
     const profile = await loadProfile(currentUser);
     fillProfile(currentUser, profile);
+    if (!hasAcademyAccess()) {
+      setAcademyLocked(true);
+      $("portalUserLabel").textContent = profile?.full_name || currentUser.email || "Account setup";
+      $("portalRoleLabel").textContent = "Enrolment incomplete";
+      $("portalSignOut").hidden = false;
+      $("portalSignIn").hidden = true;
+      $("portalRegister").hidden = true;
+      showPage("enrolment");
+      setAuthTab("signup");
+      say("Your account is signed in, but your learner enrolment is incomplete. A valid Grade 1–12 profile is required before the Academy can be opened.", true);
+      return;
+    }
+    setAcademyLocked(false);
     const savedGrade=Number(String(profile?.grade||'').replace(/[^0-9]/g,''));
     if(savedGrade>=1&&savedGrade<=12)selectGrade(savedGrade);
+    showPage("dashboard");
     $("portalSignIn").hidden = true;
     $("portalRegister").hidden = true;
     $("aiTutorGuestActions").hidden = true;
@@ -1577,6 +1642,7 @@ function addAiTutorMessage(role, message) {
   // Role-based page guard: changing the URL or clicking a hidden menu does not grant access.
   const originalShowPage = window.showPage;
   window.showPage = function (id) {
+    if (!hasAcademyAccess() && id !== "enrolment") { setAcademyLocked(true); originalShowPage("enrolment"); setAuthTab("signup"); say(currentUser ? "Complete your learner enrolment with a valid Grade 1–12 profile before accessing Academy pages." : "Please enrol or sign in before accessing the AI Virtual Academy.", true); return false; }
     if (id === "teacher" && !["teacher","admin"].includes(currentProfile?.role)) {
       alert("Teacher workspace access is restricted to authorised teacher accounts.");
       id = currentUser ? "dashboard" : "enrolment";
@@ -1588,6 +1654,7 @@ function addAiTutorMessage(role, message) {
     const shown = originalShowPage(id);
     if (id === "teacher") { loadTeacherAssessments(); loadTeacherClassSessions(); loadTeacherAssignmentManager(); }
     if (id === "classroom") loadClassSessions();
+    if (id === "academyChat") loadAcademyChatRooms();
     if (id === "assessments") loadUnifiedPractice();
     if (id === "results") loadLearnerProgress();
     return shown;
