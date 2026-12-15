@@ -122,7 +122,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
   <button data-page="dashboard" class="active">⌂ Home</button><button data-page="timetable">▦ Timetable</button><button data-page="classroom">🎥 Classes</button><button data-page="studyTools">🧰 Study tools</button><button data-page="aiTutor">✦ AI Tutor</button><button data-page="assessments">✎ Practice</button><button data-page="assignments">▧ Assignments</button><button data-page="results">▥ Progress</button><button data-page="profile">♙ Profile</button>
  </nav>
  <div class="content">
-  <section class="page active" id="academyChat">
+  <section class="page" id="academyChat">
    <div class="welcome"><div><div class="eyebrow">ACADEMY COMMUNITY</div><h1>Learning chat rooms</h1><p>Ask questions, discuss lessons and receive guidance from authorised teachers.</p></div><span class="pill">🔒 Members only</span></div>
    <div class="notice">Keep conversations respectful and focused on learning. Never share passwords, home addresses or private contact details. Messages are visible to authorised room members and academy moderators.</div>
    <div class="panel"><div class="controls"><label class="field" style="flex:1;min-width:220px;margin:0"><span>Choose a discussion room</span><select id="academyChatRoom"><option value="">Loading your rooms…</option></select></label><button class="btn secondary" id="academyChatRefresh" type="button">Refresh</button></div><div id="academyChatRoomInfo" class="muted" aria-live="polite">Choose a room to view its discussion.</div><div id="academyChatMessages" class="ai-chat" aria-live="polite"><div class="empty">Your authorised learning discussions will appear here.</div></div><form id="academyChatForm" class="ai-compose"><div class="field"><label for="academyChatInput">Your message</label><textarea id="academyChatInput" maxlength="2000" rows="3" placeholder="Ask a learning question or contribute to the discussion…" required></textarea></div><div class="ai-compose-footer"><span class="muted">Be kind. Keep it educational. Maximum 2,000 characters.</span><button class="btn" id="academyChatSend" type="submit">Send message →</button></div><p id="academyChatStatus" class="muted" role="status" aria-live="polite"></p></form></div>
@@ -391,7 +391,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
    <div class="panel"><h3>Live administration data</h3><p class="muted">No learner totals or registration records are displayed here until they are connected to verified database queries. This avoids showing invented sample figures.</p></div>
   </section>
 
-  <section class="page" id="enrolment">
+  <section class="page active" id="enrolment">
    <div class="enrolment-hero">
     <div class="enrolment-hero-copy">
      <div class="enrolment-kicker">🎓 JUNIOR SCHOOL LEARNING HUB · AI VIRTUAL ACADEMY</div>
