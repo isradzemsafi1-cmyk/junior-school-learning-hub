@@ -89,6 +89,8 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 @media(max-width:900px){#enrolment .enrolment-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}#enrolment .enrolment-layout{grid-template-columns:1fr}#enrolment .enrolment-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#enrolment .enrolment-section-label{grid-column:1/-1}#enrolment .enrolment-step{margin-top:4px}#enrolment .enrolment-free-note{grid-column:1/-1;margin-top:3px}}
 @media(max-width:600px){#enrolment .enrolment-hero{min-height:0;padding:24px 20px}#enrolment .enrolment-hero-art{display:none}#enrolment .enrolment-hero h1{font-size:31px}#enrolment .enrolment-benefits{gap:8px}#enrolment .enrolment-benefit{padding:10px;align-items:flex-start}#enrolment .enrolment-benefit>span{width:29px;height:29px;font-size:15px}#enrolment .enrolment-benefit small{font-size:9px}#enrolment .enrolment-steps{display:block;padding:16px}#enrolment .enrolment-step{margin-top:14px}#enrolment .enrolment-free-note{margin-top:17px}#enrolment .enrolment-auth-card{padding:15px}#enrolment .auth-tabs{gap:4px}#enrolment .auth-tab{padding:9px 6px;font-size:10px}#enrolment .enrolment-form-grid{grid-template-columns:1fr;gap:0}}
 
+/* Enrolment-only view: hide academy navigation until the account is enrolled. */
+body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sidebar,body.academy-locked .mobile-nav{display:none!important}
 </style></head>
 <body>
 <div class="layout">
@@ -788,6 +790,14 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   window.tuitionSupabase = client;
   let currentUser = null;
   let currentProfile = null;
+  function hasAcademyAccess() {
+    if (!currentUser || !currentProfile) return false;
+    const role = currentProfile.role || "learner";
+    if (role === "admin" || role === "teacher") return true;
+    const grade = String(currentProfile.grade || "").trim();
+    return role === "learner" && /^Grade (?:[1-9]|1[0-2])$/.test(grade) && Boolean(String(currentProfile.full_name || "").trim());
+  }
+  function setAcademyLocked(locked) { document.body.classList.toggle("academy-locked", Boolean(locked)); }
 
   const $ = id => document.getElementById(id);
   const say = (message, isError=false) => {
@@ -1574,6 +1584,7 @@ function addAiTutorMessage(role, message) {
       if (academyChatChannel) { client.removeChannel(academyChatChannel); academyChatChannel = null; }
       activeChatRoomId = null;
       currentProfile = null;
+      setAcademyLocked(true);
       $("portalUserLabel").textContent = "Guest preview";
       $("portalRoleLabel").textContent = "Not signed in";
       $("portalAvatar").textContent = "J";
@@ -1591,6 +1602,19 @@ function addAiTutorMessage(role, message) {
     }
     const profile = await loadProfile(currentUser);
     fillProfile(currentUser, profile);
+    if (!hasAcademyAccess()) {
+      setAcademyLocked(true);
+      $("portalUserLabel").textContent = profile?.full_name || currentUser.email || "Account setup";
+      $("portalRoleLabel").textContent = "Enrolment incomplete";
+      $("portalSignOut").hidden = false;
+      $("portalSignIn").hidden = true;
+      $("portalRegister").hidden = true;
+      showPage("enrolment");
+      setAuthTab("signup");
+      say("Your account is signed in, but your learner enrolment is incomplete. A valid Grade 1–12 profile is required before the Academy can be opened.", true);
+      return;
+    }
+    setAcademyLocked(false);
     const savedGrade=Number(String(profile?.grade||'').replace(/[^0-9]/g,''));
     if(savedGrade>=1&&savedGrade<=12)selectGrade(savedGrade);
     showPage("dashboard");
@@ -1618,7 +1642,7 @@ function addAiTutorMessage(role, message) {
   // Role-based page guard: changing the URL or clicking a hidden menu does not grant access.
   const originalShowPage = window.showPage;
   window.showPage = function (id) {
-    if (!currentUser && !["enrolment","support"].includes(id)) { originalShowPage("enrolment"); setAuthTab("signup"); say("Please enrol or sign in to access the AI Virtual Academy.", true); return false; }
+    if (!hasAcademyAccess() && id !== "enrolment") { setAcademyLocked(true); originalShowPage("enrolment"); setAuthTab(currentUser ? "signup" : "signup"); say(currentUser ? "Complete your learner enrolment with a valid Grade 1–12 profile before accessing Academy pages." : "Please enrol or sign in before accessing the AI Virtual Academy.", true); return false; }
     if (id === "teacher" && !["teacher","admin"].includes(currentProfile?.role)) {
       alert("Teacher workspace access is restricted to authorised teacher accounts.");
       id = currentUser ? "dashboard" : "enrolment";
