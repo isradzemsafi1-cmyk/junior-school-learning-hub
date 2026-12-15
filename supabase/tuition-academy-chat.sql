@@ -140,7 +140,7 @@ using (exists(select 1 from public.tuition_profiles p where p.id=auth.uid() and 
 create or replace function public.set_tuition_chat_sender()
 returns trigger
 language plpgsql
-security definer
+security invoker
 set search_path = public
 as $$
 declare
