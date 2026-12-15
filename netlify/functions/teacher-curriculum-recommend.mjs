@@ -12,7 +12,6 @@ export default async (request) => {
     const auth=await fetch(supabaseUrl+"/auth/v1/user",{headers:{apikey:supabaseKey,Authorization:"Bearer "+token}});
     if(!auth.ok)return reply(401,{error:"Your session has expired. Sign in again."});
     const user=await auth.json();if(!user?.id)return reply(401,{error:"A valid teacher sign-in is required."});
-    const user=await auth.json();if(!user?.id)return reply(401,{error:"A valid teacher sign-in is required."});
     const teacherCheck=await fetch(supabaseUrl+"/rest/v1/rpc/is_tuition_teacher",{method:"POST",headers:{apikey:supabaseKey,Authorization:"Bearer "+token,"Content-Type":"application/json"},body:"{}"});
     if(!teacherCheck.ok||(await teacherCheck.json())!==true)return reply(403,{error:"This tool is restricted to authorised teachers and administrators."});
     const input=await request.json();
