@@ -3028,12 +3028,14 @@ buildQuiz();
         }
       });
       if (error) throw error;
-
-      if (data.session) {
+      if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        throw new Error("This full-name username is already registered. Sign in with that username, or contact support if you cannot access the account.");
+      }
+      if (data.session && data.user) {
         showDashboard(data.user);
         showMessage("Your account is ready. Welcome to the Learning Hub!");
       } else {
-        showMessage("Account created. If you are asked to confirm an email, contact the site administrator because email confirmation should be switched off.");
+        showMessage("Registration needs administrator attention: this learner username uses a generated address and cannot receive an email confirmation. Please contact support before trying again.", true);
       }
     } catch (error) {
       const messageText = /already registered|already exists|unique/i.test(error.message || "")
