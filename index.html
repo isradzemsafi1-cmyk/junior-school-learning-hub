@@ -2938,13 +2938,25 @@ buildQuiz();
     if (!user?.id) return;
     try {
       const { data: existing, error: lookupError } = await supabaseClient
-        .from("tuition_profiles").select("id").eq("id", user.id).maybeSingle();
+        .from("tuition_profiles").select("id,full_name,grade,role").eq("id", user.id).maybeSingle();
       if (lookupError) { console.warn("Academy profile check:", lookupError.message); return; }
-      if (existing) return; // Never overwrite an existing teacher/admin role or profile.
       const meta = user.user_metadata || {};
       const fullName = String(meta.full_name || meta.name || user.email || "Learner").trim().replace(/\s+/g, " ");
       const rawGrade = String(meta.grade || meta.school_grade || "").trim();
       const grade = /^Grade (?:[1-9]|1[0-2])$/.test(rawGrade) ? rawGrade : null;
+      if (existing) {
+        // Repair incomplete learner profiles without ever modifying staff roles.
+        if (existing.role === "learner") {
+          const patch = {};
+          if (!existing.full_name && fullName) patch.full_name = fullName;
+          if (!existing.grade && grade) patch.grade = grade;
+          if (Object.keys(patch).length) {
+            const { error } = await supabaseClient.from("tuition_profiles").update(patch).eq("id", user.id);
+            if (error) console.warn("Academy profile repair:", error.message);
+          }
+        }
+        return;
+      }
       const { error } = await supabaseClient.from("tuition_profiles").insert({
         id: user.id, full_name: fullName, grade, role: "learner"
       });
