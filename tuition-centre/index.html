@@ -1488,7 +1488,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       const response = await fetch("https://hqbqhnhgrgfxpedjzmnm.supabase.co/functions/v1/soma-ai-chat", {
         method: "POST",
         headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization": "Bearer " + token },
-        body: JSON.stringify({ message: question, history: previous, audience: ["learner","teacher","admin"].includes(currentProfile?.role) ? (currentProfile.role === "admin" ? "teacher" : currentProfile.role) : "visitor", grade, subject, language, portal: true })
+        body: JSON.stringify({ message: question, history: previous, audience: ["learner","teacher","admin"].includes(currentProfile?.role || "learner") ? ((currentProfile?.role || "learner") === "admin" ? "teacher" : (currentProfile?.role || "learner")) : "visitor", grade, subject, language, portal: true })
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "SOMA AI could not answer just now. Please try again.");
@@ -1544,6 +1544,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       if (academyChatChannel) { client.removeChannel(academyChatChannel); academyChatChannel = null; }
       activeChatRoomId = null;
       currentProfile = null;
+      resetSomaPortalChat();
       setAcademyLocked(true);
       $("portalUserLabel").textContent = "Guest preview";
       $("portalRoleLabel").textContent = "Not signed in";
