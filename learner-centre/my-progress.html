@@ -83,5 +83,6 @@ $('signOut').addEventListener('click',async()=>{await db.auth.signOut();location
 db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT')location.href='/access/?next=%2Flearner-centre%2Fmy-progress.html'});
 boot();
 </script>
+  <script src="/assets/js/soma-ai-chat.js" defer></script>
 </body>
 </html>

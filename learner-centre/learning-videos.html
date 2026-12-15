@@ -108,4 +108,5 @@
 <script>
 (()=>{const level=document.getElementById('level'),subject=document.getElementById('subject'),search=document.getElementById('search'),cards=[...document.querySelectorAll('.card[data-level]')],empty=document.getElementById('empty');function apply(){let shown=0;const l=level.value,s=subject.value,q=search.value.trim().toLowerCase();cards.forEach(c=>{const okLevel=l==='all'||c.dataset.level==='alllevels'||c.dataset.level===l;const okSubject=s==='all'||c.dataset.subject==='General'||c.dataset.subject===s;const okText=!q||c.innerText.toLowerCase().includes(q);const show=okLevel&&okSubject&&okText;c.hidden=!show;if(show)shown++});empty.style.display=shown?'none':'block'}[level,subject,search].forEach(el=>el.addEventListener('input',apply));apply()})();
 </script>
+  <script src="/assets/js/soma-ai-chat.js" defer></script>
 </body></html>

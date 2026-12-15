@@ -27,4 +27,5 @@ function mark(){if(!current)return;let score=0;current.mcq.forEach((q,i)=>{const
 function reset(){if(!current)return;document.querySelectorAll('#mcqs input').forEach(i=>i.checked=false);document.querySelectorAll(".fb").forEach(f=>f.textContent="");$("score").textContent="";document.querySelectorAll(".model").forEach(m=>m.classList.remove("show"));}
 $("mark").addEventListener("click",mark);$("reset").addEventListener("click",reset);$("subjectSelect").addEventListener("change",e=>e.target.value&&show(e.target.value));$("structured").addEventListener("click",e=>{const b=e.target.closest("[data-reveal]");if(b)$("model"+b.dataset.reveal).classList.toggle("show");});$("search").addEventListener("input",e=>{const v=e.target.value.toLowerCase();document.querySelectorAll(".subject").forEach(b=>b.classList.toggle("hidden",!b.textContent.toLowerCase().includes(v)));});
 fetch(bankUrl).then(r=>{if(!r.ok)throw Error("Could not load revision questions");return r.json();}).then(data=>{bank=data;init();}).catch(()=>{$("subjects").innerHTML="<p>Revision questions are temporarily unavailable. Please refresh later.</p>";});
-</script></body></html>
+</script>  <script src="/assets/js/soma-ai-chat.js" defer></script>
+</body></html>
