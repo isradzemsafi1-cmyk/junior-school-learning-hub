@@ -173,7 +173,17 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
     <div><div class="eyebrow">PERSONALISED CBC LEARNING</div><h1>SOMA AI Learning Assistant</h1><p>Your Grade 1–12 learning companion for explanations, revision, worked examples and guided practice.</p></div>
     <span class="pill">✦ SOMA AI · Gemini-powered</span>
    </div>
-   <div class="panel">
+
+      <div class="panel" id="voiceTutorPanel" style="margin-bottom:15px">
+    <div class="panelhead"><div><div class="eyebrow">SPEAK · LISTEN · LEARN</div><h3 style="margin-top:5px">SOMA AI Voice Tutor</h3></div><span class="tag">Voice learning</span></div>
+    <p class="muted">Have a spoken learning conversation with the SOMA AI Voice Tutor. Your learner account and grade are checked securely before a voice session can start.</p>
+    <div class="notice" style="margin:12px 0"><b>Privacy notice for learners</b><br>Your voice is processed live to provide the conversation. Voice recording storage is disabled in the tutor settings. Conversation transcripts may be retained for up to 30 days. Do not share passwords, phone numbers, home addresses or other private information. Learners under 18 should use the tutor with parent or guardian knowledge and follow school guidance. Read the <a href="/privacy-policy.html" target="_blank" rel="noopener">SOMA CBE Learning Hub Privacy Policy</a>.</div>
+    <label class="check"><input type="checkbox" id="voiceTutorConsent"><span>I have read this notice and understand how the SOMA AI Voice Tutor processes conversations. If I am under 18, I will use it with parent or guardian knowledge.</span></label>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" type="button" id="voiceTutorStart" disabled>Start SOMA AI Voice Tutor</button><span class="muted" id="voiceTutorStatus" role="status" aria-live="polite">Sign in with an eligible learner account to begin.</span></div>
+    <div id="voiceTutorWidgetHost" style="min-height:10px;margin-top:12px"></div>
+   </div>
+<div class="grid two">
+    <div class="panel">
     <div class="panelhead"><div><div class="eyebrow">YOUR STUDY COMPANION</div><h3 style="margin-top:5px">Chat with SOMA AI</h3></div><span class="tag green">CBC learning support</span></div>
     <div id="somaPortalGuestNotice" class="notice" hidden><b>Sign in to use SOMA AI.</b><br>Your learner account and registered grade are checked before a portal chat can begin. <button class="btn" id="somaPortalSignIn" type="button" style="margin:8px 6px 0 0">Sign in</button><button class="btn secondary" id="somaPortalRegister" type="button" style="margin-top:8px">Create an account</button></div>
     <div class="notice">SOMA AI supports learners, teachers and parents across the Kenyan CBC/CBE curriculum. Do not share passwords, phone numbers, home addresses or private learner details. Chat messages are kept only in this page session and are not saved to your academic record. Google may process prompts under its Gemini API free-tier terms; see the <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</div>
@@ -776,6 +786,7 @@ function closeModal(id){document.getElementById(id).classList.remove('show')}
 function demoSubmit(){alert('Please sign in and select an assignment before submitting.');closeModal('submitModal')}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
 <script>
 (() => {
   const SUPABASE_URL = "https://hqbqhnhgrgfxpedjzmnm.supabase.co";
@@ -1423,6 +1434,57 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       gradeSelect.disabled = false;
     }
   }
+  let voiceTutorEligible = false;
+  function updateVoiceTutorAccess() {
+    const button = $("voiceTutorStart"), consent = $("voiceTutorConsent"), status = $("voiceTutorStatus");
+    if (!button || !consent || !status) return;
+    const grade = Number(String(currentProfile?.grade || "").replace(/[^0-9]/g, ""));
+    voiceTutorEligible = Boolean(currentUser && (currentProfile?.role || "learner") === "learner" && grade >= 1 && grade <= 12);
+    button.disabled = !voiceTutorEligible || !consent.checked;
+    if (!currentUser) status.textContent = "Please sign in with your learner account to use SOMA AI voice tutoring.";
+    else if ((currentProfile?.role || "learner") !== "learner") status.textContent = "SOMA AI Voice tutoring is currently available to learner accounts only. The text tutor remains available where authorised.";
+    else if (grade < 1 || grade > 12) status.textContent = "Your learner profile needs a valid Grade 1–12 assignment. Contact the academy administrator.";
+    else status.textContent = consent.checked ? "Your learner account is eligible. Select Start SOMA AI Voice Tutor." : "Read the privacy notice and tick the acknowledgement to continue.";
+  }
+  $("voiceTutorConsent")?.addEventListener("change", updateVoiceTutorAccess);
+  $("voiceTutorStart")?.addEventListener("click", async () => {
+    const button = $("voiceTutorStart"), status = $("voiceTutorStatus"), host = $("voiceTutorWidgetHost");
+    if (!voiceTutorEligible || !$("voiceTutorConsent")?.checked) { updateVoiceTutorAccess(); return; }
+    button.disabled = true;
+    status.textContent = "Verifying your learner session and preparing a secure voice connection…";
+    try {
+      const { data: sessionData } = await client.auth.getSession();
+      const token = sessionData?.session?.access_token;
+      if (!token) throw new Error("Your sign-in session has expired. Please sign in again.");
+      const response = await fetch("/.netlify/functions/elevenlabs-signed-url", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({})
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "The SOMA AI Voice Tutor is temporarily unavailable.");
+      if (!result.signed_url || typeof result.signed_url !== "string") throw new Error("A secure voice session could not be created. Please use the text tutor.");
+      if (!window.customElements?.whenDefined) throw new Error("This browser does not support the voice tutor. Please use the text tutor.");
+      await window.customElements.whenDefined("elevenlabs-convai");
+      host.replaceChildren();
+      const widget = document.createElement("elevenlabs-convai");
+      widget.setAttribute("signed-url", result.signed_url);
+      host.appendChild(widget);
+      status.textContent = "Your secure voice tutor is ready. Open the tutor control and allow microphone access when prompted.";
+    } catch (error) {
+      status.textContent = error?.message || "The voice session could not be started. Please use the text tutor.";
+    } finally {
+      updateVoiceTutorAccess();
+    }
+  });
+  function clearVoiceTutorSession() {
+    $("voiceTutorConsent").checked = false;
+    $("voiceTutorWidgetHost")?.replaceChildren();
+    const status = $("voiceTutorStatus");
+    if (status) status.textContent = "Sign in with an eligible learner account to begin.";
+    updateVoiceTutorAccess();
+  }
+
   const somaPortalHistory = [];
   function addSomaPortalMessage(role, message) {
     const area = $("somaPortalMessages");
@@ -1545,6 +1607,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       activeChatRoomId = null;
       currentProfile = null;
       resetSomaPortalChat();
+      clearVoiceTutorSession();
       setAcademyLocked(true);
       $("portalUserLabel").textContent = "Guest preview";
       $("portalRoleLabel").textContent = "Not signed in";
@@ -1562,6 +1625,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const profile = await loadProfile(currentUser);
     fillProfile(currentUser, profile);
     if (!hasAcademyAccess()) {
+      updateVoiceTutorAccess();
       setAcademyLocked(true);
       $("portalUserLabel").textContent = profile?.full_name || currentUser.email || "Account setup";
       $("portalRoleLabel").textContent = "Enrolment incomplete";
@@ -1580,6 +1644,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     $("portalSignIn").hidden = true;
     $("portalRegister").hidden = true;
     syncSomaPortalGrade();
+    updateVoiceTutorAccess();
     applyGradeAccess();
     await loadAssignments();
     await loadLearnerProgress();
