@@ -450,19 +450,10 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
      <div class="enrolment-auth-heading"><div class="enrolment-section-label">JOIN THE LEARNING COMMUNITY</div><h2>Become an academy learner</h2><p>New here? Enrol for free. Already have an account?</p><p class="enrolment-switch-note"><button type="button" class="enrolment-text-button" id="tuitionHeadingSignIn" onclick="document.getElementById('tuitionLoginPane').hidden=false;document.getElementById('tuitionSignupPane').hidden=true;document.getElementById('tuitionLoginTab').classList.add('active');document.getElementById('tuitionSignupTab').classList.remove('active')">Already have an account? Sign in here</button></p></div>
      <div class="auth-tabs"><button class="auth-tab active" id="tuitionSignupTab" type="button">＋ Enrol free</button><button class="auth-tab" id="tuitionLoginTab" type="button" onclick="document.getElementById('tuitionLoginPane').hidden=false;document.getElementById('tuitionSignupPane').hidden=true;this.classList.add('active');document.getElementById('tuitionSignupTab').classList.remove('active')">Already have an account? Sign in</button></div>
      <div id="tuitionSignupPane">
-      <h3>Create your learner account</h3><p class="muted">Registration is free. Use a valid email address that you can access.</p>
-      <div class="grid enrolment-form-grid">
-       <div class="field"><label>Learner's full name *</label><input id="tuitionFullName" autocomplete="name" placeholder="Enter learner's full name" required></div>
-       <div class="field"><label>Grade *</label><select id="tuitionGrade" required><option value="">Select grade</option><option value="Grade 1">Grade 1</option><option value="Grade 2">Grade 2</option><option value="Grade 3">Grade 3</option><option value="Grade 4">Grade 4</option><option value="Grade 5">Grade 5</option><option value="Grade 6">Grade 6</option><option value="Grade 7">Grade 7</option><option value="Grade 8">Grade 8</option><option value="Grade 9">Grade 9</option><option value="Grade 10">Grade 10</option><option value="Grade 11">Grade 11</option><option value="Grade 12">Grade 12</option></select></div>
-       <div class="field"><label>Email address *</label><input id="tuitionEmail" type="email" autocomplete="email" placeholder="name@example.com" required></div>
-       <div class="field"><label>Learner phone number *</label><input id="tuitionPhone" type="tel" autocomplete="tel" placeholder="07XX XXX XXX" required></div>
-       <div class="field"><label>Parent / guardian name</label><input id="tuitionGuardianName" placeholder="Parent or guardian full name"></div>
-       <div class="field"><label>Parent / guardian phone</label><input id="tuitionGuardianPhone" type="tel" placeholder="07XX XXX XXX"></div>
-       <div class="field"><label>Create password *</label><input id="tuitionPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"></div>
-       <div class="field"><label>Confirm password *</label><input id="tuitionPasswordConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter password"></div>
-      </div>
-      <label class="check"><input id="tuitionConsent" type="checkbox"><span>I confirm the information is correct. If the learner is under 18, a parent or guardian has been informed and agrees to registration and learning-related communication.</span></label>
-      <button class="btn enrolment-submit" id="tuitionSignupButton" type="button">ENROL NOW — IT'S FREE <span>→</span></button>
+      <h3>Create your learner account</h3>
+      <p class="muted">SOMA CBE uses one shared account across the main Learning Hub and the AI Virtual Academy. This avoids separate usernames and passwords.</p>
+      <p class="muted">Create your account on the main website using the learner's full name, grade and password. No email address is required for the learner username.</p>
+      <button class="btn enrolment-submit" id="tuitionSignupButton" type="button">CREATE ACCOUNT ON LEARNING HUB <span>→</span></button>
      </div>
      <div id="tuitionLoginPane" hidden>
       <h3>Welcome back</h3><p class="muted">Sign in using your existing Junior School Learning Hub learner account.</p>
@@ -1273,57 +1264,8 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     if(error){alert("Could not update assignment: "+error.message);return;}
     await loadTeacherAssignmentManager();await loadAssignments();
   };
-  $("tuitionSignupButton").addEventListener("click", async function () {
-    // Use the single canonical learner-registration flow on the main Learning Hub.
-    // This prevents separate email-based Academy accounts from diverging from full-name usernames.
+  $("tuitionSignupButton").addEventListener("click", () => {
     window.location.href = "/#learner-account";
-    return;
-    const button = this;
-    const fullName = $("tuitionFullName").value.trim();
-    const grade = $("tuitionGrade").value;
-    const email = $("tuitionEmail").value.trim();
-    const phone = $("tuitionPhone").value.trim();
-    const guardianName = $("tuitionGuardianName").value.trim();
-    const guardianPhone = $("tuitionGuardianPhone").value.trim();
-    const password = $("tuitionPassword").value;
-    const confirm = $("tuitionPasswordConfirm").value;
-    if (!fullName || !grade || !email || !phone || !password) return say("Complete all required fields.", true);
-    if (password.length < 8) return say("Use a password with at least 8 characters.", true);
-    if (password !== confirm) return say("The passwords do not match.", true);
-    if (!$("tuitionConsent").checked) return say("Please confirm the parent/guardian consent statement.", true);
-    button.disabled = true;
-    say("Creating your free learner account…");
-    try {
-      const { data, error } = await client.auth.signUp({
-        email, password,
-        options: { emailRedirectTo: window.location.origin + "/tuition-centre/", data: {
-          full_name: fullName, grade, phone, guardian_name: guardianName, guardian_phone: guardianPhone,
-          registration_source: "online_tuition_centre"
-        }}
-      });
-      if (error) throw error;
-      if (data.session && data.user) {
-        await handleSession(data.session);
-        if (hasAcademyAccess()) {
-          say("Your learner account is ready. Welcome to the AI Virtual Academy!");
-          showPage("dashboard");
-        } else {
-          showPage("enrolment");
-          setAuthTab("login");
-          say("Your account was created, but your learner profile is incomplete. Please sign in again or contact academy support.", true);
-        }
-      } else {
-        $("tuitionLoginEmail").value = email;
-        $("tuitionLoginPassword").value = "";
-        setAuthTab("login");
-        say("Your account has been created. Check your email and open the verification link first. Then sign in here using the same email and password.");
-        $("tuitionLoginEmail").focus();
-      }
-    } catch (error) {
-      say(error?.message || "We could not complete registration. Please try again.", true);
-    } finally {
-      button.disabled = false;
-    }
   });
 
   $("tuitionCompleteProfileButton").addEventListener("click", async function () {
