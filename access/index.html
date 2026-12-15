@@ -23,7 +23,14 @@
   <button class="btn" id="submitBtn">Sign In &amp; Open Centre →</button>
  </form>
  <div class="msg" id="message" role="status" aria-live="polite"></div>
- <div class="links"><a href="/#learner-account">Create a learner account</a><a href="/">Back to homepage</a></div>
+ <div class="links"><a href="#" id="forgotPasswordLink">Forgot password?</a><a href="/#learner-account">Create a learner account</a><a href="/">Back to homepage</a></div>
+ <section id="resetPanel" hidden>
+  <div class="hint">Password recovery is available for accounts registered with a real email address. Learner accounts created with a generated full-name username do not have a recovery inbox; contact the Learning Hub administrator for assistance.</div>
+  <form id="resetForm"><div class="field"><label for="resetEmail">Registered email address</label><input id="resetEmail" type="email" autocomplete="email" required></div><button class="btn" id="resetButton">Send password reset link</button></form>
+ </section>
+ <section id="newPasswordPanel" hidden>
+  <form id="newPasswordForm"><div class="field"><label for="newPassword">New password (at least 8 characters)</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div><button class="btn" id="savePasswordButton">Update password</button></form>
+ </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -53,7 +60,38 @@
  const label=labels.find(x=>next.startsWith(x[0]))?.[1]||"your selected centre";
  destination.textContent="Sign in to open the "+label+".";
  function usernameToEmail(name){return String(name||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,".").replace(/^\.+|\.+$/g,"")+"@learners.juniorschoollearninghub.co.ke";}
- client.auth.getSession().then(({data})=>{if(data.session)location.replace(next);});
+ const resetPanel=document.getElementById("resetPanel");
+ const newPasswordPanel=document.getElementById("newPasswordPanel");
+ const mode=params.get("mode");
+ function showRecoveryForm(){resetPanel.hidden=false;newPasswordPanel.hidden=true;document.getElementById("loginForm").hidden=true;destination.textContent="Recover access to your account.";}
+ function showNewPasswordForm(){resetPanel.hidden=true;newPasswordPanel.hidden=false;document.getElementById("loginForm").hidden=true;destination.textContent="Choose a new password for your account.";}
+ document.getElementById("forgotPasswordLink").addEventListener("click",event=>{event.preventDefault();showRecoveryForm();});
+ client.auth.getSession().then(({data})=>{
+  if(mode==="reset"&&data.session){showNewPasswordForm();return;}
+  if(data.session)location.replace(next);
+ });
+ client.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"&&session)showNewPasswordForm();});
+ document.getElementById("resetForm").addEventListener("submit",async event=>{
+  event.preventDefault();const email=document.getElementById("resetEmail").value.trim();const button=document.getElementById("resetButton");
+  button.disabled=true;message.style.color="#526080";message.textContent="Requesting password recovery…";
+  try{
+   const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/access/?mode=reset"});
+   if(error)throw error;
+   message.style.color="#147a45";message.textContent="If this email is registered, a password reset link has been sent. Check your inbox and spam folder.";
+  }catch(error){message.style.color="#b42318";message.textContent="We could not send the reset link. Check the email address or contact support.";}
+  finally{button.disabled=false;}
+ });
+ document.getElementById("newPasswordForm").addEventListener("submit",async event=>{
+  event.preventDefault();const password=document.getElementById("newPassword").value;const button=document.getElementById("savePasswordButton");
+  if(password.length<8){message.textContent="Use at least 8 characters.";return;}
+  button.disabled=true;message.style.color="#526080";message.textContent="Updating your password…";
+  try{
+   const {error}=await client.auth.updateUser({password});if(error)throw error;
+   message.style.color="#147a45";message.textContent="Your password has been updated. You can now continue to your centre.";
+   setTimeout(()=>location.replace(next),900);
+  }catch(error){message.style.color="#b42318";message.textContent="We could not update your password. The recovery link may have expired; request a new one.";}
+  finally{button.disabled=false;}
+ });
  document.getElementById("loginForm").addEventListener("submit",async function(event){
   event.preventDefault();
   const identifier=document.getElementById("identifier").value.trim();
