@@ -43,7 +43,8 @@
  const allowedCentrePrefixes=[
   "/learner-centre/","/grade7-teacher-resources/","/grade8-teacher-resources/",
   "/grade9-teacher-resources/","/teacher-document-studio/","/digital-school-centre/",
-  "/career-guidance-centre/","/tuition-centre/","/admin/"
+  "/career-guidance-centre/","/tuition-centre/","/admin/",
+  "/mathquest-plus/","/edugames-world/"
  ];
  let next="/";
  try {
@@ -56,7 +57,7 @@
  } catch {}
  const message=document.getElementById("message");
  const destination=document.getElementById("destination");
- const labels=[["/learner-centre","Learner Centre"],["/grade7-teacher-resources","Teacher Centre"],["/grade8-teacher-resources","Teacher Centre"],["/grade9-teacher-resources","Teacher Centre"],["/teacher-document-studio","Teacher Centre"],["/digital-school-centre","Digital School Centre"],["/career-guidance-centre","Career & Excellence Centre"],["/tuition-centre","Online Tuition Centre"],["/admin","Administration Centre"]];
+ const labels=[["/learner-centre","Learner Centre"],["/grade7-teacher-resources","Teacher Centre"],["/grade8-teacher-resources","Teacher Centre"],["/grade9-teacher-resources","Teacher Centre"],["/teacher-document-studio","Teacher Centre"],["/digital-school-centre","Digital School Centre"],["/career-guidance-centre","Career & Excellence Centre"],["/tuition-centre","Online Tuition Centre"],["/admin","Administration Centre"],["/mathquest-plus","MathQuest+"],["/edugames-world","EduGames World"]];
  const label=labels.find(x=>next.startsWith(x[0]))?.[1]||"your selected centre";
  destination.textContent="Sign in to open the "+label+".";
  function usernameToEmail(name){return String(name||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,".").replace(/^\.+|\.+$/g,"")+"@learners.juniorschoollearninghub.co.ke";}

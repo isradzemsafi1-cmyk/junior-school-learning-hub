@@ -99,7 +99,7 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
 .soma-output-table tbody tr:nth-child(even){background:#f5f8fc}
 .ai-message-bubble>.soma-table-wrap{color:#1b2940}
 /* Public dashboard remains the landing page; account access is offered from the header. */
-.nav button[hidden],.mobile-nav button[hidden],.role-section-teacher[hidden],.role-section-admin[hidden]{display:none!important}
+.nav button[hidden],.mobile-nav button[hidden],.role-section-teacher[hidden],.role-section-admin[hidden],#teacherResourceStudio[hidden]{display:none!important}
 #tuitionSignupPane,.auth-tabs{display:none!important}
 </style></head>
 <body>
@@ -198,7 +198,7 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
     <div class="panel">
     <div class="panelhead"><div><div class="eyebrow">YOUR STUDY COMPANION</div><h3 style="margin-top:5px">Chat with SOMA AI</h3></div><span class="tag green">CBC learning support</span></div>
     <div id="somaPortalGuestNotice" class="notice" hidden><b>Sign in to use SOMA AI.</b><br>Your learner account and registered grade are checked before a portal chat can begin. <button class="btn" id="somaPortalSignIn" type="button" style="margin:8px 6px 0 0">Sign in</button><button class="btn secondary" id="somaPortalRegister" type="button" style="margin-top:8px">Create an account</button></div>
-    <div class="notice"><b>Open learning — no sign-in required.</b> Anyone can chat with SOMA AI, choose a grade from 1–12, select a learning area and ask questions in English or Kiswahili. Do not share passwords, phone numbers, home addresses or private learner details. Chat messages stay in this page session and are not saved to an academic record. Google may process prompts under its Gemini API terms; see the <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</div>
+    <div class="notice"><b>Signed-in Academy members only.</b> SOMA AI checks your Academy account and registered grade before answering. Learners chat at their registered grade; choose a learning area and ask questions in English or Kiswahili. Do not share passwords, phone numbers, home addresses or private learner details. Chat messages stay in this page session and are not saved to an academic record. Google may process prompts under its Gemini API terms; see the <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</div>
     <div class="controls">
      <label class="field" style="flex:1;min-width:130px;margin:0"><span>Grade</span><select id="somaPortalGrade" aria-label="Learning grade"></select></label>
      <label class="field" style="flex:1;min-width:160px;margin:0"><span>Learning area</span><select id="somaPortalSubject" aria-label="Learning area"></select></label>
@@ -210,11 +210,11 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
     <form id="somaPortalForm" class="ai-compose">
      <label class="field"><span>What would you like help with?</span><textarea id="somaPortalQuestion" maxlength="3000" rows="3" required placeholder="For example: Explain photosynthesis in simple steps."></textarea></label>
      <div class="ai-compose-footer"><small class="muted">Check important information with your teacher and approved learning materials.</small><button class="btn" id="somaPortalSend" type="submit">Ask SOMA AI →</button></div>
-     <p id="somaPortalStatus" class="muted" role="status" aria-live="polite">Ready. Ask SOMA AI a question — no account is needed.</p>
+     <p id="somaPortalStatus" class="muted" role="status" aria-live="polite">Sign in with your Academy account to chat with SOMA AI.</p>
     </form>
    </div>
    <div class="grid two">
-    <div class="panel">
+    <div class="panel" id="teacherResourceStudio" hidden>
      <div class="panelhead"><div><div class="eyebrow">TEACHER RESOURCE STUDIO</div><h3 style="margin-top:5px">Create CBC teaching resources</h3></div><span class="tag">For teachers</span></div>
      <p class="muted">SOMA AI can draft schemes of work, lesson plans, learner notes, assessments with marking schemes, records of work, worksheets, rubrics and revision materials. Select a starting point, then tell SOMA AI the grade, learning area, term and topic.</p>
      <button class="ai-prompt" type="button" data-soma-prompt="Create a KICD-aligned CBC/CBE Scheme of Work using these columns: WEEK, LESSON, STRAND, SUB-STRAND, SPECIFIC LEARNING OUTCOMES (separate Knowledge, Skills and Attitudes), KEY INQUIRY QUESTIONS, LEARNING EXPERIENCES, LEARNING RESOURCES and ASSESSMENT METHODS. The explicit learning area, grade, term and topic I state in my message override any dropdown defaults. Ask only for an essential detail that is genuinely missing; otherwise generate the resource immediately.">📅 Generate a Scheme of Work</button>
@@ -830,14 +830,28 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   window.tuitionSupabase = client;
   let currentUser = null;
   let currentProfile = null;
+  // Accepts 7, "7", "Grade 7", "grade 7", "GRADE 07", "Grade-7", "Gr. 7", "G7", "Grade Seven"; returns "Grade N" or "".
+  const GRADE_WORDS = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12};
   function normaliseAcademyGrade(value) {
-    const match = String(value || "").trim().match(/^(?:Grade\\s*)?(1[0-2]|[1-9])$/i);
-    const n = Number(match?.[1] || 0);
+    const text = String(value ?? "").trim().replace(/\s+/g, " ");
+    const match = text.match(/^(?:(?:grade|gr|g)\.?[\s\-_:]*)?(?:0*(1[0-2]|[1-9])|(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve))$/i);
+    const n = match ? Number(match[1] || GRADE_WORDS[String(match[2]).toLowerCase()] || 0) : 0;
     return n >= 1 && n <= 12 ? "Grade " + n : "";
+  }
+  window.normaliseAcademyGrade = normaliseAcademyGrade;
+  // Canonical role for UI decisions only (never written). Missing/learner aliases => "learner".
+  function normaliseAcademyRole(value) {
+    const role = String(value ?? "").trim().toLowerCase();
+    if (!role || role === "student" || role === "pupil") return "learner";
+    return role;
+  }
+  function firstValidGrade(...values) {
+    for (const value of values) { const grade = normaliseAcademyGrade(value); if (grade) return grade; }
+    return "";
   }
   function hasAcademyAccess() {
     if (!currentUser || !currentProfile) return false;
-    const role = currentProfile.role || "learner";
+    const role = normaliseAcademyRole(currentProfile.role);
     if (role === "admin" || role === "teacher") return true;
     const grade = normaliseAcademyGrade(currentProfile.grade);
     return role === "learner" && Boolean(grade) && Boolean(String(currentProfile.full_name || "").trim());
@@ -906,27 +920,52 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   $("portalSignIn").addEventListener("click", openAcademySignIn);
   $("portalRegister").addEventListener("click", () => { window.location.href = "/#learner-account"; });
 
+  // Profile fields the browser may write. Role is deliberately excluded: it is
+  // assigned by the database default / trusted server code and never by the client.
   async function loadProfile(user) {
     const meta = user.user_metadata || {};
     const { data: existing, error } = await client.from("tuition_profiles").select("*").eq("id", user.id).maybeSingle();
     if (error && error.code !== "PGRST116") console.warn("Tuition profile lookup:", error.message);
-    const profile = {
-      id: user.id,
-      full_name: existing?.full_name || meta.full_name || meta.name || meta.display_name || user.email || "Learner",
-      grade: normaliseAcademyGrade(existing?.grade || meta.grade || meta.school_grade || meta.class) || null,
-      phone: existing?.phone || meta.phone || meta.phone_number || null,
-      guardian_name: existing?.guardian_name || meta.guardian_name || null,
-      guardian_phone: existing?.guardian_phone || meta.guardian_phone || null,
-      role: existing?.role || "learner"
-    };
-    if (!existing || !existing.grade || !existing.full_name) {
-      const saved = await client.from("tuition_profiles").upsert(profile, { onConflict: "id" }).select("*").maybeSingle();
-      if (!saved.error && saved.data) Object.assign(profile, saved.data);
-      else if (saved.error) console.warn("Tuition profile setup:", saved.error.message);
-    } else Object.assign(profile, existing);
-    profile.grade = normaliseAcademyGrade(profile.grade) || null;
-    currentProfile = profile;
-    return profile;
+    const metaName = String(meta.full_name || meta.name || meta.display_name || "").trim();
+    const metaGrade = firstValidGrade(meta.grade, meta.school_grade, meta.class);
+    if (error && error.code !== "PGRST116") {
+      // Lookup failed (network/RLS): do not write anything that could clobber a saved profile.
+      currentProfile = { id: user.id, full_name: metaName || user.email || "Learner", grade: metaGrade || null, role: "learner" };
+      return currentProfile;
+    }
+    if (!existing) {
+      const fresh = {
+        id: user.id,
+        full_name: metaName || null,
+        grade: metaGrade || null,
+        phone: meta.phone || meta.phone_number || null,
+        guardian_name: meta.guardian_name || null,
+        guardian_phone: meta.guardian_phone || null
+      };
+      const saved = await client.from("tuition_profiles").insert(fresh).select("*").maybeSingle();
+      if (!saved.error && saved.data) currentProfile = saved.data;
+      else {
+        if (saved.error) console.warn("Tuition profile setup:", saved.error.message);
+        currentProfile = { ...fresh, role: "learner" };
+      }
+    } else {
+      // Only fill blanks with valid values; never replace a saved name/grade with null or blank.
+      const patch = {};
+      const existingGrade = normaliseAcademyGrade(existing.grade);
+      if (!String(existing.full_name || "").trim() && metaName) patch.full_name = metaName;
+      if (!existingGrade && metaGrade) patch.grade = metaGrade;
+      currentProfile = { ...existing };
+      if (Object.keys(patch).length) {
+        const saved = await client.from("tuition_profiles").update(patch).eq("id", user.id).select("*").maybeSingle();
+        if (!saved.error && saved.data) currentProfile = saved.data;
+        else if (saved.error) console.warn("Tuition profile repair:", saved.error.message);
+      }
+    }
+    if (!String(currentProfile.full_name || "").trim()) currentProfile.full_name = metaName || "";
+    // In-memory only: a saved-but-unrecognised grade value is never overwritten in the database.
+    currentProfile.grade = normaliseAcademyGrade(currentProfile.grade) || metaGrade || null;
+    currentProfile.role = normaliseAcademyRole(currentProfile.role);
+    return currentProfile;
   }
 
   function setRoleNavigation(role) {
@@ -1276,14 +1315,18 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     button.disabled = true;
     say("Saving your learner profile…");
     try {
-      const { data, error } = await client.from("tuition_profiles").upsert({
-        id: currentUser.id, full_name, grade,
-        phone: currentProfile?.phone || currentUser.user_metadata?.phone || null,
-        guardian_name: currentProfile?.guardian_name || currentUser.user_metadata?.guardian_name || null,
-        guardian_phone: currentProfile?.guardian_phone || currentUser.user_metadata?.guardian_phone || null,
-        role: currentProfile?.role || "learner"
-      }, { onConflict: "id" }).select("*").single();
+      // Update the learner's own row (name + grade only). Role is never sent from the browser.
+      let { data, error } = await client.from("tuition_profiles").update({ full_name, grade }).eq("id", currentUser.id).select("*").maybeSingle();
+      if (!error && !data) {
+        ({ data, error } = await client.from("tuition_profiles").insert({
+          id: currentUser.id, full_name, grade,
+          phone: currentProfile?.phone || currentUser.user_metadata?.phone || null,
+          guardian_name: currentProfile?.guardian_name || currentUser.user_metadata?.guardian_name || null,
+          guardian_phone: currentProfile?.guardian_phone || currentUser.user_metadata?.guardian_phone || null
+        }).select("*").maybeSingle());
+      }
       if (error) throw error;
+      if (!data || normaliseAcademyGrade(data.grade) !== grade) throw new Error("Your grade could not be saved. Please try again or contact the academy administrator.");
       currentProfile = data;
       $("tuitionProfileCompletion").hidden = true;
       closeAcademyProfile();
@@ -1534,6 +1577,18 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       field.disabled = isLearner;
     });
   }
+  function updateSomaPortalAccess() {
+    const allowed = Boolean(currentUser && hasAcademyAccess());
+    const notice = $("somaPortalGuestNotice"), send = $("somaPortalSend"), status = $("somaPortalStatus");
+    if (notice) notice.hidden = allowed;
+    if (send) send.disabled = !allowed;
+    // UI-only gating: the studio is shown to teacher/admin profiles. A missing role is treated as learner.
+    // SOMA AI still derives the caller's role server-side from the verified profile.
+    const studio = $("teacherResourceStudio");
+    const staffRole = String(currentProfile?.role || "learner").toLowerCase();
+    if (studio) studio.hidden = !(allowed && (staffRole === "teacher" || staffRole === "admin"));
+    if (status) status.textContent = allowed ? "Ready. Ask SOMA AI a question." : (currentUser ? "Complete your learner profile (name and Grade 1–12) to use SOMA AI." : "Sign in with your Academy account to chat with SOMA AI.");
+  }
   function syncSomaPortalGrade() {
     const gradeSelect = $("somaPortalGrade");
     if (!gradeSelect) return;
@@ -1602,13 +1657,14 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
 
   function renderSomaMessage(container, message) {
     container.replaceChildren();
-    const lines = String(message || "").replace(/\\r/g, "").split("\\n");
-    const isTableSeparator = line => /^\\s*\\|?\\s*:?-{3,}:?\\s*(\\|\\s*:?-{3,}:?\\s*)+\\|?\\s*$/.test(line);
+    const lines = String(message || "").replace(/\r/g, "").split("\n");
+    const isTableSeparator = line => /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line);
     const cells = line => {
       let value = line.trim();
       if (value.startsWith("|")) value = value.slice(1);
       if (value.endsWith("|")) value = value.slice(0, -1);
-      return value.split("|").map(cell => cell.trim().replace(/\\\\\\|/g, "|"));
+      // Keep escaped pipes (\|) inside a cell instead of splitting on them.
+      return value.replace(/\\\|/g, "\u0000").split("|").map(cell => cell.trim().replace(/\u0000/g, "|"));
     };
     let i = 0;
     while (i < lines.length) {
@@ -1627,12 +1683,12 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
         table.className = "soma-output-table";
         const thead = document.createElement("thead");
         const headRow = document.createElement("tr");
-        headers.forEach(value => { const th = document.createElement("th"); th.textContent = value.replace(/\\*\\*/g, ""); headRow.appendChild(th); });
+        headers.forEach(value => { const th = document.createElement("th"); th.textContent = value.replace(/\*\*/g, ""); headRow.appendChild(th); });
         thead.appendChild(headRow);
         const tbody = document.createElement("tbody");
         rows.forEach(row => {
           const tr = document.createElement("tr");
-          row.forEach(value => { const td = document.createElement("td"); td.textContent = value.replace(/\\*\\*/g, ""); tr.appendChild(td); });
+          row.forEach(value => { const td = document.createElement("td"); td.textContent = value.replace(/\*\*/g, ""); tr.appendChild(td); });
           tbody.appendChild(tr);
         });
         table.append(thead, tbody); wrap.appendChild(table); container.appendChild(wrap);
@@ -1641,7 +1697,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       const line = lines[i++];
       if (!line.trim()) continue;
       const paragraph = document.createElement("p");
-      paragraph.textContent = line.replace(/^\\s{0,3}#{1,6}\\s*/, "").replace(/\\*\\*/g, "");
+      paragraph.textContent = line.replace(/^\s{0,3}#{1,6}\s*/, "").replace(/\*\*/g, "");
       paragraph.style.whiteSpace = "pre-wrap";
       container.appendChild(paragraph);
     }
@@ -1687,7 +1743,19 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const status = $("somaPortalStatus");
     const send = $("somaPortalSend");
     if (!question || !send || send.disabled) return;
-    const signedInLearner = Boolean(currentUser && hasAcademyAccess() && currentProfile?.role === "learner");
+    if (!currentUser || !hasAcademyAccess()) {
+      status.textContent = currentUser ? "Complete your learner profile (name and Grade 1–12) to use SOMA AI." : "Please sign in with your Academy account to use SOMA AI.";
+      if (currentUser) openAcademyProfile(); else openAcademySignIn();
+      return;
+    }
+    const { data: somaSession } = await client.auth.getSession();
+    const somaToken = somaSession?.session?.access_token;
+    if (!somaToken) {
+      status.textContent = "Your sign-in session has expired. Please sign in again to use SOMA AI.";
+      openAcademySignIn();
+      return;
+    }
+    const signedInLearner = Boolean(currentUser && hasAcademyAccess() && (currentProfile?.role || "learner") === "learner");
     const learnerGrade = Number(String(currentProfile?.grade || "").replace(/[^0-9]/g, ""));
     if (signedInLearner && learnerGrade !== Number(String(grade).replace(/[^0-9]/g, ""))) {
       status.textContent = "Your selected grade does not match your registered learner profile.";
@@ -1702,12 +1770,15 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const previous = somaPortalHistory.slice(-8);
     somaPortalHistory.push({ role: "user", text: question });
     try {
-      const response = await fetch("https://hqbqhnhgrgfxpedjzmnm.supabase.co/functions/v1/soma-ai-chat", {
+      const response = await fetch(SUPABASE_URL + "/functions/v1/soma-ai-chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLISHABLE_KEY },
-        body: JSON.stringify({ message: question, history: previous, audience: signedInLearner ? "learner" : (currentUser && ["teacher","admin"].includes(currentProfile?.role) ? "teacher" : "visitor"), grade, subject, language, portal: true })
-      });
+        headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization": "Bearer " + somaToken },
+        // Role and learner grade are derived server-side from the verified profile; these are hints only.
+        body: JSON.stringify({ message: question, history: previous, grade, subject, language, portal: true })
+      }).catch(networkError => { networkError.somaBlocked = true; throw networkError; });
       const result = await response.json().catch(() => ({}));
+      if (response.status === 401) throw new Error(result.error || "Your sign-in session is invalid or expired. Please sign in again.");
+      if (response.status === 403) throw new Error(result.error || "Your Academy profile is not eligible for SOMA AI. Check that your profile has a valid Grade 1–12, or contact the academy administrator.");
       if (!response.ok) throw new Error(result.error || "SOMA AI could not answer just now. Please try again.");
       const answer = typeof result.answer === "string" ? result.answer : "Please try asking in another way.";
       if (pending) renderSomaMessage(pending.querySelector(".ai-message-bubble"), answer);
@@ -1715,7 +1786,11 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       if (somaPortalHistory.length > 16) somaPortalHistory.splice(0, somaPortalHistory.length - 16);
       status.textContent = "Explanation ready. Ask a follow-up or try a practice question.";
     } catch (error) {
-      if (pending) renderSomaMessage(pending.querySelector(".ai-message-bubble"), error.message || "Something went wrong. Please try again.");
+      // fetch() rejects with a TypeError ("Failed to fetch") when the browser blocks the request,
+      // e.g. a CORS preflight refusal or a network outage, before any HTTP status is available.
+      const blocked = Boolean(error?.somaBlocked);
+      const text = blocked ? "SOMA AI could not be reached from this page. Check your connection and try again; if it continues, the SOMA AI service may not yet allow this website address." : (error.message || "Something went wrong. Please try again.");
+      if (pending) renderSomaMessage(pending.querySelector(".ai-message-bubble"), text);
       if (somaPortalHistory.at(-1)?.role === "user") somaPortalHistory.pop();
       status.textContent = "Your question was not completed. Please try again in a moment.";
     } finally {
@@ -1755,13 +1830,24 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const {error}=await client.from("tuition_chat_messages").insert({room_id:activeChatRoomId,sender_id:currentUser.id,sender_name:currentProfile?.full_name||"Academy member",sender_role:currentProfile?.role||"learner",body});button.disabled=false;
     if(error){$("academyChatStatus").textContent="Message not sent: "+error.message;return;}$("academyChatInput").value="";$("academyChatStatus").textContent="Message sent.";await loadAcademyChatMessages(activeChatRoomId);
   });
-  async function handleSession(session) {
+  // Session handling is serialised so the sign-in button, auth events and the initial
+  // session check cannot hydrate (or insert) the profile concurrently and out of order.
+  let sessionChain = Promise.resolve();
+  let queuedUserId;
+  function handleSession(session) {
+    queuedUserId = session?.user?.id || null;
+    const run = sessionChain.then(() => runSession(session));
+    sessionChain = run.catch(error => console.warn("Academy session setup:", error?.message || error));
+    return run;
+  }
+  async function runSession(session) {
     currentUser = session?.user || null;
     if (!currentUser) {
       if (academyChatChannel) { client.removeChannel(academyChatChannel); academyChatChannel = null; }
       activeChatRoomId = null;
       currentProfile = null;
       resetSomaPortalChat();
+      updateSomaPortalAccess();
       clearVoiceTutorSession();
       setAcademyLocked(false);
       $("portalUserLabel").textContent = "";
@@ -1780,6 +1866,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     fillProfile(currentUser, profile);
     if (!hasAcademyAccess()) {
       updateVoiceTutorAccess();
+      updateSomaPortalAccess();
       setAcademyLocked(false);
       $("portalUserLabel").textContent = profile?.full_name || currentUser.email || "Account setup";
       $("portalRoleLabel").textContent = "Enrolment incomplete";
@@ -1802,6 +1889,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     $("portalSignIn").hidden = true;
     $("portalRegister").hidden = true;
     syncSomaPortalGrade();
+    updateSomaPortalAccess();
     updateVoiceTutorAccess();
     applyGradeAccess();
     await loadAssignments();
@@ -1813,9 +1901,15 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       setRoleNavigation(role);
     }
   }
-  client.auth.onAuthStateChange((_event, session) => {
+  client.auth.onAuthStateChange((event, session) => {
+    // Token refreshes and the initial session (handled by getSession below) need no re-hydration.
+    if (event === "TOKEN_REFRESHED" || event === "INITIAL_SESSION") return;
     // Defer DB calls out of the auth callback to avoid locking the auth client.
-    setTimeout(() => handleSession(session), 0);
+    setTimeout(() => {
+      const uid = session?.user?.id || null;
+      if (event === "SIGNED_IN" && uid && uid === queuedUserId) return;
+      handleSession(session);
+    }, 0);
   });
   client.auth.getSession().then(({ data }) => handleSession(data.session));
 
@@ -1824,11 +1918,11 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   window.showPage = function (id) {
     const publicGuestPages = ["dashboard","timetable","resources","studyTools","support","enrolment"];
     if (!hasAcademyAccess() && !publicGuestPages.includes(id)) { setAcademyLocked(false); alert("Please sign in with your existing Junior School Learning Hub account to open this section."); originalShowPage("dashboard"); if (currentUser) openAcademyProfile(); else openAcademySignIn(); return false; }
-    if (id === "teacher" && !["teacher","admin"].includes(currentProfile?.role)) {
+    if (id === "teacher" && !["teacher","admin"].includes(normaliseAcademyRole(currentProfile?.role))) {
       alert("Teacher workspace access is restricted to authorised teacher accounts.");
       id = "dashboard";
     }
-    if (id === "admin" && currentProfile?.role !== "admin") {
+    if (id === "admin" && normaliseAcademyRole(currentProfile?.role) !== "admin") {
       alert("Administrator access is restricted.");
       id = "dashboard";
     }

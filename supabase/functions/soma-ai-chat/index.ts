@@ -1,14 +1,85 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
+// Exact-match browser origins only (no wildcards or pattern matching).
+// SOMA_EXTRA_ALLOWED_ORIGINS may list further exact https origins (comma-separated),
+// e.g. a new Netlify deploy preview, without a code change.
 const ALLOWED_ORIGINS = new Set([
   "https://juniorschoollearninghub.co.ke",
   "https://www.juniorschoollearninghub.co.ke",
+  // Active Netlify deploy preview for the Academy auth/AI repair.
+  "https://agent-6b21abf00387945--chimerical-tapioca-a28280.netlify.app",
   "http://localhost:8888",
-  "http://127.0.0.1:8888"
+  "http://127.0.0.1:8888",
+  ...(Deno.env.get("SOMA_EXTRA_ALLOWED_ORIGINS") || "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter((value) => /^https:\/\/[a-z0-9.-]+$/i.test(value) && !value.includes("*"))
 ]);
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 10;
 const buckets = new Map<string, number[]>();
+// Accepts 7, "7", "Grade 7", "grade 7", "GRADE 07", "Grade-7", "G7" and returns the canonical "Grade N" (or "").
+function normaliseGrade(value: unknown): string {
+  const match = String(value ?? "").trim().replace(/\s+/g, " ").match(/^(?:(?:grade|gr|g)\.?[\s\-_:]*)?0*(1[0-2]|[1-9])$/i);
+  return match ? `Grade ${Number(match[1])}` : "";
+}
+const STAFF_ROLES = new Set(["teacher", "admin"]);
+
+type CallerProfile = { userId: string; role: "learner" | "teacher" | "admin"; grade: string };
+type AuthResult = { ok: true; profile: CallerProfile } | { ok: false; status: 401 | 403 | 503; error: string };
+
+// Verifies the caller's Supabase session and loads their own tuition_profiles row with
+// their token (so RLS applies). Role and grade come only from that profile, never the request body.
+async function authenticateCaller(request: Request): Promise<AuthResult> {
+  const authorization = request.headers.get("authorization") || "";
+  const token = /^Bearer\s+(.+)$/i.exec(authorization)?.[1]?.trim() || "";
+  if (!token) return { ok: false, status: 401, error: "Please sign in to your Academy account to use SOMA AI." };
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const supabaseKey = Deno.env.get("SUPABASE_ANON_KEY") || request.headers.get("apikey") || "";
+  if (!supabaseUrl || !supabaseKey) {
+    return { ok: false, status: 503, error: "SOMA AI sign-in checks are being configured. Please try again shortly." };
+  }
+  // A bare publishable/anon key is not a user session.
+  if (token === supabaseKey) return { ok: false, status: 401, error: "Please sign in to your Academy account to use SOMA AI." };
+
+  try {
+    const authResponse = await fetch(`${supabaseUrl}/auth/v1/user`, {
+      headers: { apikey: supabaseKey, Authorization: `Bearer ${token}` }
+    });
+    if (!authResponse.ok) return { ok: false, status: 401, error: "Your sign-in session is invalid or expired. Please sign in again." };
+    const user = await authResponse.json().catch(() => null);
+    const userId = typeof user?.id === "string" ? user.id : "";
+    if (!userId) return { ok: false, status: 401, error: "Your sign-in session is invalid or expired. Please sign in again." };
+
+    const profileUrl = new URL(`${supabaseUrl}/rest/v1/tuition_profiles`);
+    profileUrl.searchParams.set("id", `eq.${userId}`);
+    profileUrl.searchParams.set("select", "id,role,grade");
+    profileUrl.searchParams.set("limit", "1");
+    const profileResponse = await fetch(profileUrl, {
+      headers: { apikey: supabaseKey, Authorization: `Bearer ${token}`, Accept: "application/json" }
+    });
+    if (!profileResponse.ok) return { ok: false, status: 403, error: "Your Academy profile could not be verified." };
+    const rows = await profileResponse.json().catch(() => []);
+    const row = Array.isArray(rows) ? rows[0] : null;
+    if (!row) return { ok: false, status: 403, error: "Complete your Academy learner profile before using SOMA AI." };
+
+    // A missing role is the unprivileged learner default; any unknown role is refused.
+    const trimmedRole = typeof row.role === "string" ? row.role.trim().toLowerCase() : "";
+    const rawRole = !trimmedRole || trimmedRole === "student" || trimmedRole === "pupil" ? "learner" : trimmedRole;
+    if (STAFF_ROLES.has(rawRole)) {
+      return { ok: true, profile: { userId, role: rawRole as "teacher" | "admin", grade: "" } };
+    }
+    if (rawRole !== "learner") return { ok: false, status: 403, error: "Your account role is not permitted to use SOMA AI." };
+    const grade = normaliseGrade(row.grade);
+    if (!grade) {
+      return { ok: false, status: 403, error: "Your learner profile needs a valid Grade 1–12 before you can use SOMA AI." };
+    }
+    return { ok: true, profile: { userId, role: "learner", grade } };
+  } catch {
+    return { ok: false, status: 503, error: "SOMA AI could not verify your account just now. Please try again." };
+  }
+}
 
 function response(status: number, body: unknown, origin: string | null) {
   const headers = new Headers({
@@ -74,6 +145,13 @@ Deno.serve(async (request: Request) => {
     return response(429, { error: "You have sent several messages. Please wait a minute and try again." }, origin);
   }
 
+  const auth = await authenticateCaller(request);
+  if (!auth.ok) return response(auth.status, { error: auth.error }, origin);
+  const caller = auth.profile;
+  if (rateLimited(`user:${caller.userId}`)) {
+    return response(429, { error: "You have sent several messages. Please wait a minute and try again." }, origin);
+  }
+
   let payload: Record<string, unknown>;
   try {
     const raw = await request.text();
@@ -87,10 +165,11 @@ Deno.serve(async (request: Request) => {
   if (message.length < 2 || message.length > 3000) {
     return response(400, { error: "Please enter a message between 2 and 3,000 characters." }, origin);
   }
-  const audience = ["learner", "teacher", "parent", "visitor"].includes(String(payload.audience))
-    ? String(payload.audience) : "visitor";
-  const grade = typeof payload.grade === "string" && /^Grade (?:[1-9]|1[0-2])$/.test(payload.grade)
-    ? payload.grade : "";
+  // Audience and learner grade are derived from the verified profile, not the request body.
+  // Teachers/admins may choose any Grade 1–12 to prepare resources for.
+  const audience = caller.role === "learner" ? "learner" : "teacher";
+  const requestedGrade = normaliseGrade(payload.grade);
+  const grade = caller.role === "learner" ? caller.grade : requestedGrade;
   const language = ["English", "Kiswahili", "Auto"].includes(String(payload.language))
     ? String(payload.language) : "Auto";
 

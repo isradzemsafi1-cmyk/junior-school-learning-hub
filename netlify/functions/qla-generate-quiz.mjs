@@ -1,13 +1,14 @@
 // Authenticated AI quiz generation against the server-verified QLA curriculum register.
-const headers={"Content-Type":"application/json"};
-const reply=(statusCode,body)=>({statusCode,headers,body:JSON.stringify(body)});
-exports.handler=async(event)=>{
- if(event.httpMethod!=="POST")return reply(405,{error:"Method not allowed."});
+// v2 function: Netlify AI Gateway injects OPENAI_API_KEY / OPENAI_BASE_URL only into the modern runtime.
+const reply=(status,body)=>new Response(JSON.stringify(body),{status,headers:{"Content-Type":"application/json"}});
+export default async(req)=>{
+ if(req.method!=="POST")return reply(405,{error:"Method not allowed."});
  const apiKey=process.env.OPENAI_API_KEY,supabaseUrl=process.env.SUPABASE_URL,supabaseAnonKey=process.env.SUPABASE_ANON_KEY||process.env.SUPABASE_PUBLISHABLE_KEY;
- if(!apiKey||!supabaseUrl||!supabaseAnonKey)return reply(503,{error:"AI quiz generation is not configured. Check the server environment variables."});
- const token=(event.headers.authorization||event.headers.Authorization||"").replace(/^Bearer\s+/i,"");
+ const openaiBase=(process.env.OPENAI_BASE_URL||"https://api.openai.com/v1").replace(/\/$/,"");
+ if(!supabaseUrl||!supabaseAnonKey)return reply(503,{error:"AI quiz generation is not configured. Check the server environment variables."});
+ const token=(req.headers.get("authorization")||"").replace(/^Bearer\s+/i,"");
  if(!token)return reply(401,{error:"Sign in before creating an AI quiz."});
- let input;try{input=JSON.parse(event.body||"{}");}catch{return reply(400,{error:"Invalid request body."});}
+ let input;try{input=JSON.parse((await req.text())||"{}");}catch{return reply(400,{error:"Invalid request body."});}
  if(!String(input.grade||"").trim()||!String(input.learningArea||"").trim())return reply(400,{error:"Choose a grade and learning area."});
  if(!["Grade 7","Grade 8","Grade 9"].includes(input.grade))return reply(400,{error:"This Learner Centre supports CBC/CBE junior school Grades 7–9 only."});
  const count=Math.max(5,Math.min(30,Number(input.questionCount)||20));
@@ -20,7 +21,7 @@ exports.handler=async(event)=>{
   const focus=String(input.focusTopic||"").trim().slice(0,180);
   const schema={type:"object",additionalProperties:false,required:["questions"],properties:{questions:{type:"array",minItems:count,maxItems:count,items:{type:"object",additionalProperties:false,required:["type","question","options","correct_index","accepted_answers","explanation"],properties:{type:{type:"string",enum:["mcq","tf","typed"]},question:{type:"string"},options:{type:"array",items:{type:"string"},maxItems:4},correct_index:{type:["integer","null"],minimum:0,maximum:3},accepted_answers:{type:"array",items:{type:"string"}},explanation:{type:"string"}}}}}};
   const prompt="Create exactly "+count+" original, high-quality, age-appropriate learning game questions for Kenyan learners. Selected grade: "+input.grade+"; learning area: "+input.learningArea+"; optional topic/focus: "+(focus||"Choose a suitable foundational topic for this grade and learning area")+". Academic context: "+String(input.academicYear||"2027")+"; "+String(input.term||"Full Year")+". Difficulty: "+difficulty+". Question format: "+(format==="mcq"?"all four-option multiple choice (mcq).":"mixed formats, approximately 70% mcq, 15% true/false (tf), 15% typed-answer (typed). For tf use options [True,False] and correct_index 0 or 1. For typed use empty options, null correct_index and one or more accepted_answers.")+". Use your subject knowledge to create a balanced practice set appropriate to the selected grade and Kenyan CBC/CBE learning context. Cover a sensible range of concepts within the learning area; do not claim that generated topic labels or questions are copied from or officially verified against a KICD design. Avoid advanced content beyond the selected grade. Include clear, unambiguous questions, four distinct options for MCQ, one defensible correct answer, and concise teaching explanations. For mathematics/science, ensure calculations and units are correct. For languages, assess age-appropriate grammar, vocabulary, comprehension or communication skills. For social sciences and CRE, use respectful, balanced age-appropriate content.";
-  const ai=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+apiKey},body:JSON.stringify({model:process.env.OPENAI_MODEL||"gpt-4.1-mini",input:[{role:"system",content:"You are an expert Kenyan CBC/CBE assessment writer. Produce accurate, age-appropriate practice questions from your subject knowledge. Never falsely claim official source verification."},{role:"user",content:prompt}],text:{format:{type:"json_schema",name:"qla_questions",strict:true,schema}},max_output_tokens:9000})});
+  const ai=await fetch(openaiBase+"/responses",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+apiKey},body:JSON.stringify({model:process.env.OPENAI_MODEL||"gpt-4.1-mini",input:[{role:"system",content:"You are an expert Kenyan CBC/CBE assessment writer. Produce accurate, age-appropriate practice questions from your subject knowledge. Never falsely claim official source verification."},{role:"user",content:prompt}],text:{format:{type:"json_schema",name:"qla_questions",strict:true,schema}},max_output_tokens:9000})});
   const payload=await ai.json();if(!ai.ok)return reply(502,{error:payload.error?.message||"AI generation failed."});
   const output=payload.output_text||((payload.output||[]).flatMap(x=>x.content||[]).filter(x=>x.type==="output_text").map(x=>x.text).join(""));
   if(!output)return reply(502,{error:"The AI returned no quiz content."});
