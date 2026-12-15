@@ -91,6 +91,13 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 
 /* Enrolment-only view: hide academy navigation until the account is enrolled. */
 body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sidebar,body.academy-locked .mobile-nav{display:none!important}
+
+.soma-table-wrap{width:100%;overflow-x:auto;margin:10px 0 14px;border:1px solid #dbe4ef;border-radius:9px;background:#fff}
+.soma-output-table{border-collapse:collapse;width:100%;min-width:760px;font-size:12px;line-height:1.5;text-align:left}
+.soma-output-table th{background:#102b55;color:#fff;font-weight:800;vertical-align:top;padding:10px;border:1px solid #dbe4ef}
+.soma-output-table td{padding:10px;vertical-align:top;border:1px solid #dbe4ef;white-space:pre-wrap;min-width:115px}
+.soma-output-table tbody tr:nth-child(even){background:#f5f8fc}
+.ai-message-bubble>.soma-table-wrap{color:#1b2940}
 </style></head>
 <body class="academy-locked">
 <div class="layout">
@@ -1498,6 +1505,52 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     updateVoiceTutorAccess();
   }
 
+  function renderSomaMessage(container, message) {
+    container.replaceChildren();
+    const lines = String(message || "").replace(/\\r/g, "").split("\\n");
+    const isTableSeparator = line => /^\\s*\\|?\\s*:?-{3,}:?\\s*(\\|\\s*:?-{3,}:?\\s*)+\\|?\\s*$/.test(line);
+    const cells = line => {
+      let value = line.trim();
+      if (value.startsWith("|")) value = value.slice(1);
+      if (value.endsWith("|")) value = value.slice(0, -1);
+      return value.split("|").map(cell => cell.trim().replace(/\\\\\\|/g, "|"));
+    };
+    let i = 0;
+    while (i < lines.length) {
+      if (lines[i].includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+        const headers = cells(lines[i]);
+        const rows = [];
+        i += 2;
+        while (i < lines.length && lines[i].includes("|") && lines[i].trim()) {
+          const row = cells(lines[i]);
+          if (row.length === headers.length) rows.push(row);
+          i++;
+        }
+        const wrap = document.createElement("div");
+        wrap.className = "soma-table-wrap";
+        const table = document.createElement("table");
+        table.className = "soma-output-table";
+        const thead = document.createElement("thead");
+        const headRow = document.createElement("tr");
+        headers.forEach(value => { const th = document.createElement("th"); th.textContent = value.replace(/\\*\\*/g, ""); headRow.appendChild(th); });
+        thead.appendChild(headRow);
+        const tbody = document.createElement("tbody");
+        rows.forEach(row => {
+          const tr = document.createElement("tr");
+          row.forEach(value => { const td = document.createElement("td"); td.textContent = value.replace(/\\*\\*/g, ""); tr.appendChild(td); });
+          tbody.appendChild(tr);
+        });
+        table.append(thead, tbody); wrap.appendChild(table); container.appendChild(wrap);
+        continue;
+      }
+      const line = lines[i++];
+      if (!line.trim()) continue;
+      const paragraph = document.createElement("p");
+      paragraph.textContent = line.replace(/^\\s{0,3}#{1,6}\\s*/, "").replace(/\\*\\*/g, "");
+      paragraph.style.whiteSpace = "pre-wrap";
+      container.appendChild(paragraph);
+    }
+  }
   const somaPortalHistory = [];
   function addSomaPortalMessage(role, message) {
     const area = $("somaPortalMessages");
@@ -1509,7 +1562,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     label.textContent = role === "user" ? "YOU" : "SOMA AI";
     const bubble = document.createElement("div");
     bubble.className = "ai-message-bubble";
-    bubble.textContent = message;
+    renderSomaMessage(bubble, message);
     item.append(label, bubble);
     area.append(item);
     area.scrollTop = area.scrollHeight;
@@ -1568,12 +1621,12 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "SOMA AI could not answer just now. Please try again.");
       const answer = typeof result.answer === "string" ? result.answer : "Please try asking in another way.";
-      if (pending) pending.querySelector(".ai-message-bubble").textContent = answer;
+      if (pending) renderSomaMessage(pending.querySelector(".ai-message-bubble"), answer);
       somaPortalHistory.push({ role: "model", text: answer });
       if (somaPortalHistory.length > 16) somaPortalHistory.splice(0, somaPortalHistory.length - 16);
       status.textContent = "Explanation ready. Ask a follow-up or try a practice question.";
     } catch (error) {
-      if (pending) pending.querySelector(".ai-message-bubble").textContent = error.message || "Something went wrong. Please try again.";
+      if (pending) renderSomaMessage(pending.querySelector(".ai-message-bubble"), error.message || "Something went wrong. Please try again.");
       if (somaPortalHistory.at(-1)?.role === "user") somaPortalHistory.pop();
       status.textContent = "Your question was not completed. Please try again in a moment.";
     } finally {
