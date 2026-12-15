@@ -441,8 +441,8 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
      <div class="enrolment-free-note"><b>Registration fee: KES 0</b><small>Creating your learner account is free.</small></div>
     </div>
     <div class="panel enrolment-auth-card">
-     <div class="enrolment-auth-heading"><div class="enrolment-section-label">JOIN THE LEARNING COMMUNITY</div><h2>Become an academy learner</h2><p>New here? Create your account. Already enrolled? Sign in.</p></div>
-     <div class="auth-tabs"><button class="auth-tab active" id="tuitionSignupTab" type="button">＋ Enrol free</button><button class="auth-tab" id="tuitionLoginTab" type="button">Returning learner · Sign in</button></div>
+     <div class="enrolment-auth-heading"><div class="enrolment-section-label">JOIN THE LEARNING COMMUNITY</div><h2>Become an academy learner</h2><p>New here? Enrol for free. Already have an account?</p><p class="enrolment-switch-note"><button type="button" class="enrolment-text-button" id="tuitionHeadingSignIn">Already have an account? Sign in here</button></p></div>
+     <div class="auth-tabs"><button class="auth-tab active" id="tuitionSignupTab" type="button">＋ Enrol free</button><button class="auth-tab" id="tuitionLoginTab" type="button">Already have an account? Sign in</button></div>
      <div id="tuitionSignupPane">
       <h3>Create your learner account</h3><p class="muted">Registration is free. Use a valid email address that you can access.</p>
       <div class="grid enrolment-form-grid">
@@ -835,6 +835,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     say("");
   }
   $("tuitionLoginTab").addEventListener("click", () => setAuthTab("login"));
+  $("tuitionHeadingSignIn")?.addEventListener("click", () => setAuthTab("login"));
   $("tuitionSignupTab").addEventListener("click", () => setAuthTab("signup"));
   function openTuitionAuth(which) { showPage("enrolment"); setAuthTab(which); }
   $("portalSignIn").addEventListener("click", () => openTuitionAuth("login"));
@@ -1197,6 +1198,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     await loadTeacherAssignmentManager();await loadAssignments();
   };
   $("tuitionSignupButton").addEventListener("click", async function () {
+    const button = this;
     const fullName = $("tuitionFullName").value.trim();
     const grade = $("tuitionGrade").value;
     const email = $("tuitionEmail").value.trim();
@@ -1209,37 +1211,64 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     if (password.length < 8) return say("Use a password with at least 8 characters.", true);
     if (password !== confirm) return say("The passwords do not match.", true);
     if (!$("tuitionConsent").checked) return say("Please confirm the parent/guardian consent statement.", true);
-    this.disabled = true; say("Creating your free learner account…");
-    const { data, error } = await client.auth.signUp({
-      email, password,
-      options: { emailRedirectTo: window.location.origin, data: {
-        full_name: fullName, grade, phone, guardian_name: guardianName, guardian_phone: guardianPhone,
-        registration_source: "online_tuition_centre"
-      }}
-    });
-    this.disabled = false;
-    if (error) return say(error.message, true);
-    if (data.session && data.user) {
-      await handleSession(data.session);
-      say("Your free learner account has been created. Welcome to the Tuition Centre!");
-      showPage("dashboard");
-    } else {
-      say("Registration received. Please check your email for the verification link, then return here to sign in.");
-      setAuthTab("login");
+    button.disabled = true;
+    say("Creating your free learner account…");
+    try {
+      const { data, error } = await client.auth.signUp({
+        email, password,
+        options: { emailRedirectTo: window.location.origin + "/tuition-centre/", data: {
+          full_name: fullName, grade, phone, guardian_name: guardianName, guardian_phone: guardianPhone,
+          registration_source: "online_tuition_centre"
+        }}
+      });
+      if (error) throw error;
+      if (data.session && data.user) {
+        await handleSession(data.session);
+        if (hasAcademyAccess()) {
+          say("Your learner account is ready. Welcome to the AI Virtual Academy!");
+          showPage("dashboard");
+        } else {
+          showPage("enrolment");
+          setAuthTab("login");
+          say("Your account was created, but your learner profile is incomplete. Please sign in again or contact academy support.", true);
+        }
+      } else {
+        $("tuitionLoginEmail").value = email;
+        $("tuitionLoginPassword").value = "";
+        setAuthTab("login");
+        say("Your account has been created. Check your email and open the verification link first. Then sign in here using the same email and password.");
+        $("tuitionLoginEmail").focus();
+      }
+    } catch (error) {
+      say(error?.message || "We could not complete registration. Please try again.", true);
+    } finally {
+      button.disabled = false;
     }
   });
 
   $("tuitionLoginButton").addEventListener("click", async function () {
+    const button = this;
     const email = $("tuitionLoginEmail").value.trim();
     const password = $("tuitionLoginPassword").value;
     if (!email || !password) return say("Enter your email address and password.", true);
-    this.disabled = true; say("Signing in…");
-    const { data, error } = await client.auth.signInWithPassword({ email, password });
-    this.disabled = false;
-    if (error) return say(error.message, true);
-    await handleSession(data.session);
-    say("Welcome back. You are signed in.");
-    showPage("dashboard");
+    button.disabled = true;
+    say("Signing in…");
+    try {
+      const { data, error } = await client.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      await handleSession(data.session);
+      if (hasAcademyAccess()) {
+        say("Welcome back. Your Academy dashboard is ready.");
+        showPage("dashboard");
+      } else {
+        showPage("enrolment");
+        say("You are signed in, but your learner profile needs a valid Grade 1–12 selection. Please contact academy support.", true);
+      }
+    } catch (error) {
+      say(error?.message || "Sign in failed. Check your email and password, then try again.", true);
+    } finally {
+      button.disabled = false;
+    }
   });
 
   $("portalSignOut").addEventListener("click", async () => {
