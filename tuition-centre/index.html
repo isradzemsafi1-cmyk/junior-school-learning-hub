@@ -100,14 +100,16 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
 .ai-message-bubble>.soma-table-wrap{color:#1b2940}
 /* Temporary guest access: public learning pages stay open; account and enrolment UI is hidden. */
 body.guest-access-mode .sidebar,body.guest-access-mode .mobile-nav{display:flex!important}
-body.guest-access-mode #enrolment,body.guest-access-mode [data-page="enrolment"]{display:none!important}
-body.guest-access-mode #portalSignIn,body.guest-access-mode #portalRegister,body.guest-access-mode #portalSignOut{display:none!important}
+body.guest-access-mode [data-page="enrolment"]{display:none!important}
+body.guest-access-mode #portalRegister{display:none!important}
+.nav button[hidden],.mobile-nav button[hidden]{display:none!important}
+#tuitionSignupPane,.auth-tabs{display:none!important}
 </style></head>
 <body class="guest-access-mode">
 <div class="layout">
 <aside class="sidebar">
  <div class="brand"><div class="brandicon">🎓</div><div>Junior School<br>Learning Hub<small>AI VIRTUAL ACADEMY</small></div></div>
- <div><div class="navlabel">ACADEMY TOOLS</div><nav class="nav">
+ <div><div class="navlabel">LEARNER SPACE</div><nav class="nav">
   <button class="active" data-page="dashboard"><span class="sym">⌂</span> Dashboard</button>
   <button data-page="timetable"><span class="sym">▦</span> Timetable</button>
   <button data-page="classroom" class="member-only-nav"><span class="sym">▣</span> Virtual classrooms</button>
@@ -119,7 +121,12 @@ body.guest-access-mode #portalSignIn,body.guest-access-mode #portalRegister,body
   <button data-page="academyChat" class="member-only-nav"><span class="sym">💬</span> Learning chat rooms</button>
   <button data-page="results" class="member-only-nav"><span class="sym">▥</span> Results & progress</button>
   <button data-page="profile" class="member-only-nav"><span class="sym">♙</span> My profile</button>
-  <button data-page="teacher" class="member-only-nav"><span class="sym">♟</span> Teacher workspace</button>
+ </nav></div>
+ <div><div class="navlabel">TEACHER WORKSPACE</div><nav class="nav">
+  <button data-page="teacher" class="role-teacher" hidden><span class="sym">♟</span> Teacher portal</button>
+ </nav></div>
+ <div><div class="navlabel">ADMINISTRATION</div><nav class="nav">
+  <button data-page="admin" class="role-admin" hidden><span class="sym">⚙</span> Admin portal</button>
  </nav></div>
  <div><div class="navlabel">COMMUNITY & SUPPORT</div><nav class="nav">
   <button data-page="support"><span class="sym">♡</span> Help & support</button>
@@ -127,9 +134,9 @@ body.guest-access-mode #portalSignIn,body.guest-access-mode #portalRegister,body
  <div class="sidebottom">CBC-aligned learning · Grades 1–12<br><b style="color:#fff">Learn today. Lead tomorrow.</b><br><br>Junior School Learning Hub · Preview</div>
 </aside>
 <main class="main">
- <header class="topbar"><div class="mobilebrand">🎓 JSLH · AI VIRTUAL ACADEMY</div><div class="crumb">Portal / <b id="crumb">Dashboard</b></div><div class="topright"><span class="muted" id="portalUserLabel">Guest access</span><span class="tag gray" id="portalRoleLabel">Open learning</span><button class="btn secondary small" id="portalSignIn" hidden type="button" onclick="document.getElementById('enrolment').classList.add('active');document.getElementById('tuitionLoginPane').hidden=false;document.getElementById('tuitionSignupPane').hidden=true;document.getElementById('tuitionLoginTab').classList.add('active');document.getElementById('tuitionSignupTab').classList.remove('active')">Sign in</button><button class="btn small" id="portalRegister" type="button" hidden>Create account</button><button class="btn secondary small" id="portalSignOut" type="button" hidden>Sign out</button><div class="avatar" id="portalAvatar">J</div></div></header>
+ <header class="topbar"><div class="mobilebrand">🎓 JSLH · AI VIRTUAL ACADEMY</div><div class="crumb">Portal / <b id="crumb">Dashboard</b></div><div class="topright"><span class="muted" id="portalUserLabel">Guest access</span><span class="tag gray" id="portalRoleLabel">Open learning</span><button class="btn secondary small" id="portalSignIn" hidden type="button" onclick="showPage('enrolment');document.getElementById('tuitionLoginPane').hidden=false;document.getElementById('tuitionSignupPane').hidden=true">Sign in</button><button class="btn small" id="portalRegister" type="button" hidden>Create account</button><button class="btn secondary small" id="portalSignOut" type="button" hidden>Sign out</button><div class="avatar" id="portalAvatar">J</div></div></header>
  <nav class="mobile-nav" aria-label="Academy navigation">
-  <button data-page="dashboard" class="active">⌂ Home</button><button data-page="timetable">▦ Timetable</button><button data-page="classroom">▣ Classrooms</button><button data-page="aiTutor">✦ SOMA AI</button><button data-page="resources">▤ Learning areas</button><button data-page="studyTools">🧰 Study tools</button><button data-page="assessments">✎ Assessments</button><button data-page="assignments">▧ Assignments</button><button data-page="academyChat">💬 Chat rooms</button><button data-page="results">▥ Results</button><button data-page="teacher">♙ Teacher</button><button data-page="support">♡ Help</button>
+  <button data-page="dashboard" class="active">⌂ Home</button><button data-page="timetable">▦ Timetable</button><button data-page="classroom">▣ Classrooms</button><button data-page="aiTutor">✦ SOMA AI</button><button data-page="resources">▤ Learning areas</button><button data-page="studyTools">🧰 Study tools</button><button data-page="assessments">✎ Assessments</button><button data-page="assignments">▧ Assignments</button><button data-page="academyChat">💬 Chat rooms</button><button data-page="results">▥ Results</button><button data-page="profile">♙ My profile</button><button data-page="teacher" class="role-teacher" hidden>♟ Teacher</button><button data-page="admin" class="role-admin" hidden>⚙ Admin</button><button data-page="support">♡ Help</button>
  </nav>
  <div class="content">
   <section class="page" id="academyChat">
@@ -461,10 +468,10 @@ body.guest-access-mode #portalSignIn,body.guest-access-mode #portalRegister,body
      </div>
      <div id="tuitionLoginPane" hidden>
       <h3>Welcome back</h3><p class="muted">Sign in using your existing Junior School Learning Hub learner account.</p>
-      <div class="field"><label>Email address</label><input id="tuitionLoginEmail" type="email" autocomplete="email" placeholder="Enter your registered email"></div>
+      <div class="field"><label>Username (your registered full name) or email</label><input id="tuitionLoginEmail" type="text" autocomplete="username" placeholder="Enter the same full name username used on the website"></div>
       <div class="field"><label>Password</label><input id="tuitionLoginPassword" type="password" autocomplete="current-password" placeholder="Enter your password"></div>
       <button class="btn enrolment-submit" id="tuitionLoginButton" type="button">Sign in to AI Virtual Academy →</button>
-      <p class="enrolment-switch-note">New to the Academy? <button type="button" class="enrolment-text-button" onclick="document.getElementById('tuitionSignupTab').click()">Create your free learner account</button></p>
+      <p class="enrolment-switch-note">New to Junior School Learning Hub? <a href="/#learner-account">Create your account on the main website</a>, then return here and use the same username and password.</p>
      </div>
      <div id="tuitionProfileCompletion" class="panel" hidden style="margin-top:16px">
       <h3>Complete your learner profile</h3>
@@ -878,10 +885,10 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   }
 
   function setRoleNavigation(role) {
-    const teacherButton = document.querySelector('[data-page="teacher"]');
-    const adminButton = document.querySelector('[data-page="admin"]');
-    if (teacherButton) teacherButton.hidden = !["teacher","admin"].includes(role);
-    if (adminButton) adminButton.hidden = role !== "admin";
+    const isTeacher = ["teacher","admin"].includes(String(role || "").toLowerCase());
+    const isAdmin = String(role || "").toLowerCase() === "admin";
+    document.querySelectorAll('[data-page="teacher"]').forEach(button => { button.hidden = !isTeacher; });
+    document.querySelectorAll('[data-page="admin"]').forEach(button => { button.hidden = !isAdmin; });
   }
 
   function fillProfile(user, profile) {
@@ -1283,26 +1290,35 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     } finally { button.disabled = false; }
   });
 
+  function academyUsernameToAuthEmail(value) {
+    const username = String(value || "").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "")
+      .toLowerCase().trim().replace(/[^a-z0-9]+/g, ".").replace(/^\\.+|\\.+$/g, "");
+    return username ? username + "@learners.juniorschoollearninghub.co.ke" : "";
+  }
+
   $("tuitionLoginButton").addEventListener("click", async function () {
     const button = this;
-    const email = $("tuitionLoginEmail").value.trim();
+    const usernameOrEmail = $("tuitionLoginEmail").value.trim();
     const password = $("tuitionLoginPassword").value;
-    if (!email || !password) return say("Enter your email address and password.", true);
+    if (!usernameOrEmail || !password) return say("Enter the same full-name username and password you use on the main website.", true);
+    const email = usernameOrEmail.includes("@") ? usernameOrEmail : academyUsernameToAuthEmail(usernameOrEmail);
+    if (!email) return say("Enter a valid full-name username or registered email address.", true);
     button.disabled = true;
-    say("Signing in…");
+    say("Checking your Junior School Learning Hub account…");
     try {
       const { data, error } = await client.auth.signInWithPassword({ email, password });
       if (error) throw error;
       await handleSession(data.session);
-      if (hasAcademyAccess()) {
-        say("Welcome back. Your Academy dashboard is ready.");
-        showPage("dashboard");
-      } else {
+      if (!hasAcademyAccess()) {
         showPage("enrolment");
-        say("You are signed in, but your learner profile needs a valid Grade 1–12 selection. Please contact academy support.", true);
+        say("Your website account is recognised, but the Academy profile needs a valid Grade 1–12 selection. Please contact support.", true);
+      } else {
+        const role = String(currentProfile?.role || "learner").toLowerCase();
+        say("Welcome back. You are signed in to the " + role + " workspace.");
+        showPage(role === "admin" ? "admin" : role === "teacher" ? "teacher" : "dashboard");
       }
     } catch (error) {
-      say(error?.message || "Sign in failed. Check your email and password, then try again.", true);
+      say("Sign-in failed. Use the same full-name username and password as the main website. Existing email-based accounts can still use their email address.", true);
     } finally {
       button.disabled = false;
     }
@@ -1317,6 +1333,8 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     $("portalAvatar").textContent = "J";
     $("portalSignOut").hidden = true;
     setRoleNavigation("learner");
+    $("portalSignIn").hidden = false;
+    $("portalRegister").hidden = true;
     applyGradeAccess();
     showPage("enrolment"); setAuthTab("login");
     say("You have signed out.");
@@ -1746,8 +1764,10 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       $("portalAvatar").textContent = "J";
       $("portalSignOut").hidden = true;
       $("portalSignIn").hidden = false;
-      $("portalRegister").hidden = false;
+      $("portalRegister").hidden = true;
       setRoleNavigation("learner");
+      $("portalSignIn").hidden = false;
+      $("portalRegister").hidden = true;
       applyGradeAccess();
       showPage("dashboard");
       return;
@@ -1798,8 +1818,8 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   // Role-based page guard: changing the URL or clicking a hidden menu does not grant access.
   const originalShowPage = window.showPage;
   window.showPage = function (id) {
-    const publicGuestPages = ["dashboard","timetable","resources","studyTools","support"];
-    if (!hasAcademyAccess() && !publicGuestPages.includes(id)) { setAcademyLocked(false); alert("This section is listed in the Academy menu but is not active in guest preview. Learner sign-in and enrolment will be restored when account access is fixed."); originalShowPage("dashboard"); return false; }
+    const publicGuestPages = ["dashboard","timetable","resources","studyTools","support","enrolment"];
+    if (!hasAcademyAccess() && !publicGuestPages.includes(id)) { setAcademyLocked(false); alert("Please sign in with your existing Junior School Learning Hub account to open this section."); originalShowPage("enrolment"); setAuthTab("login"); return false; }
     if (id === "teacher" && !["teacher","admin"].includes(currentProfile?.role)) {
       alert("Teacher workspace access is restricted to authorised teacher accounts.");
       id = currentUser ? "dashboard" : "enrolment";
