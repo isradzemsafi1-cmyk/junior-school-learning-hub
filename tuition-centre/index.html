@@ -1274,6 +1274,10 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     await loadTeacherAssignmentManager();await loadAssignments();
   };
   $("tuitionSignupButton").addEventListener("click", async function () {
+    // Use the single canonical learner-registration flow on the main Learning Hub.
+    // This prevents separate email-based Academy accounts from diverging from full-name usernames.
+    window.location.href = "/#learner-account";
+    return;
     const button = this;
     const fullName = $("tuitionFullName").value.trim();
     const grade = $("tuitionGrade").value;
@@ -1377,7 +1381,12 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
         showPage(role === "admin" ? "admin" : role === "teacher" ? "teacher" : "dashboard");
       }
     } catch (error) {
-      say("Sign-in failed. Use the same full-name username and password as the main website. Existing email-based accounts can still use their email address.", true);
+      const raw = String(error?.message || "").toLowerCase();
+      const friendly = raw.includes("invalid login credentials") ? "The account details do not match. Use the same full-name username and password created on the main Learning Hub, or your registered email address."
+        : raw.includes("email not confirmed") ? "This account needs email confirmation before sign-in. Check the registered email or contact support."
+        : raw.includes("too many requests") ? "Too many sign-in attempts. Wait a few minutes before trying again."
+        : "We could not sign you in. Check your connection and account details, then try again.";
+      say(friendly, true);
     } finally {
       button.disabled = false;
     }
