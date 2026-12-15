@@ -1,7 +1,7 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  command = "echo 'Static SOMA CBE site: no frontend build step required.'"
+  command = "npm run build"
   publish = "."
 
 [functions]
