@@ -80,4 +80,5 @@ document.getElementById('subject').addEventListener('change',render);document.ge
 const refreshBtn=document.createElement('button');refreshBtn.className='secondary';refreshBtn.textContent='Refresh access';refreshBtn.onclick=()=>refresh().then(()=>msg('Access refreshed.')).catch(e=>msg(e.message));document.querySelector('.filters').appendChild(refreshBtn);
 load();
 </script><script src="/assets/js/site-activity-tracker.js" defer></script>
+  <script src="/assets/js/soma-ai-chat.js" defer></script>
 </body></html>
