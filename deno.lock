@@ -1,0 +1,11 @@
+{
+  "version": "5",
+  "specifiers": {
+    "jsr:@supabase/functions-js@*": "2.120.1"
+  },
+  "jsr": {
+    "@supabase/functions-js@2.120.1": {
+      "integrity": "ea7bb0bafcae6a3cc1cfab17d14bfbe4926e67816030c0e359c16766a28f6392"
+    }
+  }
+}

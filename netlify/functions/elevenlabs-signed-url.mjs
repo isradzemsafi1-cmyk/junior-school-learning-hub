@@ -3,7 +3,16 @@ const json = (status, body) => new Response(JSON.stringify(body), {
   headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
 });
 const AGENT_ID = "agent_2101m9rcqq3nej6a9yt317x3tya3";
-const VALID_GRADES = new Set(Array.from({ length: 12 }, (_, index) => "Grade " + (index + 1)));
+// Accepts 7, "7", "Grade 7", "grade 7", "GRADE 07", "Grade-7", "G7" and returns the canonical "Grade N" (or "").
+export function normaliseGrade(value) {
+  const match = String(value ?? "").trim().replace(/\s+/g, " ").match(/^(?:(?:grade|gr|g)\.?[\s\-_:]*)?0*(1[0-2]|[1-9])$/i);
+  return match ? "Grade " + Number(match[1]) : "";
+}
+// Missing role is the unprivileged learner default (same rule as the Academy page and SOMA AI text chat).
+export function normaliseRole(value) {
+  const role = String(value ?? "").trim().toLowerCase();
+  return !role || role === "student" || role === "pupil" ? "learner" : role;
+}
 
 export default async (request) => {
   if (request.method !== "POST") return json(405, { error: "Only POST requests are allowed." });
@@ -34,9 +43,10 @@ export default async (request) => {
     const profiles = await profileResponse.json();
     const profile = profiles?.[0];
     if (!profile) return json(403, { error: "Complete your learner profile before using voice tutoring." });
-    const role = profile.role;
+    const role = normaliseRole(profile.role);
     if (role !== "learner") return json(403, { error: "Voice tutoring is currently available to learner accounts only." });
-    if (!VALID_GRADES.has(profile.grade)) return json(403, { error: "Your learner profile must have a valid Grade 1–12 assignment." });
+    const grade = normaliseGrade(profile.grade);
+    if (!grade) return json(403, { error: "Your learner profile must have a valid Grade 1–12 assignment." });
 
     const elevenLabsKey = Netlify.env.get("ELEVENLABS_API_KEY");
     if (!elevenLabsKey) return json(503, { error: "Voice tutoring is not configured yet. Please use the text tutor while the academy administrator completes setup." });
@@ -53,7 +63,7 @@ export default async (request) => {
     }
     const payload = await signedUrlResponse.json();
     if (!payload?.signed_url || typeof payload.signed_url !== "string") return json(502, { error: "A secure voice session could not be created. Please use the text tutor." });
-    return json(200, { signed_url: payload.signed_url, grade: profile.grade });
+    return json(200, { signed_url: payload.signed_url, grade });
   } catch (error) {
     console.error("Voice tutor signed URL function failed:", error?.message || "unknown_error");
     return json(500, { error: "The Voice AI Tutor could not start. Please use the text tutor." });

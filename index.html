@@ -2942,14 +2942,20 @@ buildQuiz();
       if (lookupError) { console.warn("Academy profile check:", lookupError.message); return; }
       const meta = user.user_metadata || {};
       const fullName = String(meta.full_name || meta.name || user.email || "Learner").trim().replace(/\s+/g, " ");
-      const rawGrade = String(meta.grade || meta.school_grade || "").trim();
-      const grade = /^Grade (?:[1-9]|1[0-2])$/.test(rawGrade) ? rawGrade : null;
+      // Same rules as the Academy: 7, "Grade 7", "grade 7", "Grade 10" -> "Grade N"; anything else is not a grade.
+      const toGrade = value => {
+        const m = String(value ?? "").trim().replace(/\s+/g, " ").match(/^(?:(?:grade|gr|g)\.?[\s\-_:]*)?0*(1[0-2]|[1-9])$/i);
+        return m ? "Grade " + Number(m[1]) : null;
+      };
+      const grade = toGrade(meta.grade) || toGrade(meta.school_grade) || null;
       if (existing) {
         // Repair incomplete learner profiles without ever modifying staff roles.
-        if (existing.role === "learner") {
+        const existingRole = String(existing.role || "").trim().toLowerCase();
+        if (!existingRole || existingRole === "learner" || existingRole === "student") {
           const patch = {};
           if (!existing.full_name && fullName) patch.full_name = fullName;
-          if (!existing.grade && grade) patch.grade = grade;
+          // Only fill a missing/unrecognisable grade; a valid saved grade is never replaced.
+          if (!toGrade(existing.grade) && grade) patch.grade = grade;
           if (Object.keys(patch).length) {
             const { error } = await supabaseClient.from("tuition_profiles").update(patch).eq("id", user.id);
             if (error) console.warn("Academy profile repair:", error.message);
@@ -2957,8 +2963,9 @@ buildQuiz();
         }
         return;
       }
+      // Role is never written from the browser; the database assigns the learner default.
       const { error } = await supabaseClient.from("tuition_profiles").insert({
-        id: user.id, full_name: fullName, grade, role: "learner"
+        id: user.id, full_name: fullName, grade
       });
       if (error && error.code !== "23505") console.warn("Academy profile setup:", error.message);
     } catch (error) {
@@ -3325,13 +3332,17 @@ buildQuiz();
  const loginBtn=document.getElementById('entry-login-button');
  function usernameEmail(name){return String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'')+'@learners.juniorschoollearninghub.co.ke';}
  function showGate(session){gate.hidden=!!session;document.body.style.overflow=session?'':'hidden';if(session)document.documentElement.classList.add('jslh-authenticated');else document.documentElement.classList.remove('jslh-authenticated');}
- client.auth.getSession().then(({data,error})=>{if(error){showGate(null);msg.textContent='Please sign in to continue.';return;}showGate(data.session);});
- client.auth.onAuthStateChange((event,session)=>{showGate(session);if(event==='SIGNED_IN'&&session)setTimeout(()=>location.reload(),250);});
+ // Reload once only when a guest signs in. Supabase can emit SIGNED_IN again for an
+ // existing session (tab focus, token recovery), which must not trigger reload loops.
+ let hadSession=null,reloadQueued=false;
+ function reloadOnce(){if(reloadQueued)return;reloadQueued=true;setTimeout(()=>location.reload(),250);}
+ client.auth.getSession().then(({data,error})=>{if(error){hadSession=false;showGate(null);msg.textContent='Please sign in to continue.';return;}hadSession=!!data.session;showGate(data.session);});
+ client.auth.onAuthStateChange((event,session)=>{showGate(session);if(event==='SIGNED_IN'&&session&&hadSession===false)reloadOnce();hadSession=!!session;});
  login.addEventListener('submit',async e=>{
   e.preventDefault();const identity=document.getElementById('entry-username').value.trim();const password=document.getElementById('entry-password').value;
   if(!identity||!password)return;
   loginBtn.disabled=true;msg.style.color='#526080';msg.textContent='Signing in securely…';
-  try{const email=identity.includes('@')?identity:usernameEmail(identity);const {error}=await client.auth.signInWithPassword({email,password});if(error)throw error;msg.style.color='#147a45';msg.textContent='Welcome back! Opening your Learning Hub…';setTimeout(()=>location.reload(),250);}
+  try{const email=identity.includes('@')?identity:usernameEmail(identity);const {error}=await client.auth.signInWithPassword({email,password});if(error)throw error;msg.style.color='#147a45';msg.textContent='Welcome back! Opening your Learning Hub…';reloadOnce();}
   catch(err){msg.style.color='#b42318';msg.textContent='Sign-in failed. Check your full name/email and password.';loginBtn.disabled=false;}
  });
  function openRegistration(){const opener=document.getElementById('homepage-account-open');if(opener)opener.click();const tab=document.getElementById('signup-tab');if(tab)setTimeout(()=>tab.click(),80);}
