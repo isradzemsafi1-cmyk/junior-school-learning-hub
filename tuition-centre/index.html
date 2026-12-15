@@ -1393,7 +1393,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     $("portalSignOut").hidden = true;
     setRoleNavigation("learner");
     $("portalSignIn").hidden = false;
-    $("portalRegister").hidden = true;
+    $("portalRegister").hidden = false;
     applyGradeAccess();
     showPage("dashboard");
     say("You have signed out.");
@@ -1824,7 +1824,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       $("portalAvatar").textContent = "J";
       $("portalSignOut").hidden = true;
       $("portalSignIn").hidden = false;
-      $("portalRegister").hidden = true;
+      $("portalRegister").hidden = false;
       setRoleNavigation("learner");
       applyGradeAccess();
       showPage("dashboard");
@@ -1834,7 +1834,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     fillProfile(currentUser, profile);
     if (!hasAcademyAccess()) {
       updateVoiceTutorAccess();
-      setAcademyLocked(true);
+      setAcademyLocked(false);
       $("portalUserLabel").textContent = profile?.full_name || currentUser.email || "Account setup";
       $("portalRoleLabel").textContent = "Enrolment incomplete";
       $("portalSignOut").hidden = false;
