@@ -2934,8 +2934,29 @@ buildQuiz();
     }
   });
 
+  async function ensureAcademyProfile(user) {
+    if (!user?.id) return;
+    try {
+      const { data: existing, error: lookupError } = await supabaseClient
+        .from("tuition_profiles").select("id").eq("id", user.id).maybeSingle();
+      if (lookupError) { console.warn("Academy profile check:", lookupError.message); return; }
+      if (existing) return; // Never overwrite an existing teacher/admin role or profile.
+      const meta = user.user_metadata || {};
+      const fullName = String(meta.full_name || meta.name || user.email || "Learner").trim().replace(/\s+/g, " ");
+      const rawGrade = String(meta.grade || meta.school_grade || "").trim();
+      const grade = /^Grade (?:[1-9]|1[0-2])$/.test(rawGrade) ? rawGrade : null;
+      const { error } = await supabaseClient.from("tuition_profiles").insert({
+        id: user.id, full_name: fullName, grade, role: "learner"
+      });
+      if (error && error.code !== "23505") console.warn("Academy profile setup:", error.message);
+    } catch (error) {
+      console.warn("Academy profile setup did not complete:", error?.message || error);
+    }
+  }
+
   function showDashboard(user) {
     activeUser = user || null;
+    if (user) void ensureAcademyProfile(user);
     updateHomepageAccount(activeUser);
     if (!user) {
       dashboard.hidden = true;
@@ -3037,7 +3058,12 @@ buildQuiz();
       showDashboard(data.user);
       showMessage("Login successful. Welcome back!");
     } catch (error) {
-      showMessage("Sign-in failed. Check your full name username and password. Existing learners may also use their registered email address.", true);
+      const raw = String(error?.message || "").toLowerCase();
+      const friendly = raw.includes("invalid login credentials") ? "The username/email or password is incorrect. Use the same full name entered when you created the account, or your registered email address."
+        : raw.includes("email not confirmed") ? "This account still requires email confirmation. Open the confirmation message or contact support if you used a generated learner username."
+        : raw.includes("too many requests") ? "Too many sign-in attempts. Wait a few minutes and try again."
+        : "We could not sign you in. Check your connection and account details, then try again.";
+      showMessage(friendly, true);
     } finally {
       this.disabled = false;
     }
