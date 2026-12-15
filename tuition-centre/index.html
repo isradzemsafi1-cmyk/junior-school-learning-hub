@@ -100,39 +100,36 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
 .ai-message-bubble>.soma-table-wrap{color:#1b2940}
 /* Temporary guest access: public learning pages stay open; account and enrolment UI is hidden. */
 body.guest-access-mode .sidebar,body.guest-access-mode .mobile-nav{display:flex!important}
-body.guest-access-mode #enrolment,body.guest-access-mode [data-page="enrolment"],body.guest-access-mode .member-only-nav{display:none!important}
+body.guest-access-mode #enrolment,body.guest-access-mode [data-page="enrolment"]{display:none!important}
 body.guest-access-mode #portalSignIn,body.guest-access-mode #portalRegister,body.guest-access-mode #portalSignOut{display:none!important}
 </style></head>
 <body class="guest-access-mode">
 <div class="layout">
 <aside class="sidebar">
  <div class="brand"><div class="brandicon">🎓</div><div>Junior School<br>Learning Hub<small>AI VIRTUAL ACADEMY</small></div></div>
- <div><div class="navlabel">LEARNING SPACE</div><nav class="nav">
+ <div><div class="navlabel">ACADEMY TOOLS</div><nav class="nav">
   <button class="active" data-page="dashboard"><span class="sym">⌂</span> Dashboard</button>
   <button data-page="timetable"><span class="sym">▦</span> Timetable</button>
   <button data-page="classroom" class="member-only-nav"><span class="sym">▣</span> Virtual classrooms</button>
-  <button data-page="aiTutor" class="member-only-nav"><span class="sym">✦</span> SOMA AI</button>
+  <button data-page="aiTutor" class="member-only-nav"><span class="sym">✦</span> SOMA AI Tutor</button>
   <button data-page="resources"><span class="sym">▤</span> Learning areas</button>
   <button data-page="studyTools"><span class="sym">🧰</span> Free study tools</button>
   <button data-page="assessments" class="member-only-nav"><span class="sym">✎</span> Practice assessment</button>
- </nav></div>
- <div><div class="navlabel">COMMUNITY & SUPPORT</div><nav class="nav">
-  <button data-page="enrolment" hidden><span class="sym">＋</span> Enrolment</button>
-  <button data-page="teacher" class="member-only-nav"><span class="sym">♙</span> Teacher workspace</button>
-  <button data-page="academyChat" class="member-only-nav"><span class="sym">💬</span> Learning chat rooms</button>
-  <button data-page="support"><span class="sym">♡</span> Help & support</button>
- </nav></div>
- <div><div class="navlabel">MY ACADEMIC SPACE</div><nav class="nav">
   <button data-page="assignments" class="member-only-nav"><span class="sym">▧</span> Assignments</button>
+  <button data-page="academyChat" class="member-only-nav"><span class="sym">💬</span> Learning chat rooms</button>
   <button data-page="results" class="member-only-nav"><span class="sym">▥</span> Results & progress</button>
   <button data-page="profile" class="member-only-nav"><span class="sym">♙</span> My profile</button>
+  <button data-page="teacher" class="member-only-nav"><span class="sym">♟</span> Teacher workspace</button>
+ </nav></div>
+ <div><div class="navlabel">COMMUNITY & SUPPORT</div><nav class="nav">
+  <button data-page="support"><span class="sym">♡</span> Help & support</button>
  </nav></div>
  <div class="sidebottom">CBC-aligned learning · Grades 1–12<br><b style="color:#fff">Learn today. Lead tomorrow.</b><br><br>Junior School Learning Hub · Preview</div>
 </aside>
 <main class="main">
  <header class="topbar"><div class="mobilebrand">🎓 JSLH · AI VIRTUAL ACADEMY</div><div class="crumb">Portal / <b id="crumb">Dashboard</b></div><div class="topright"><span class="muted" id="portalUserLabel">Guest access</span><span class="tag gray" id="portalRoleLabel">Open learning</span><button class="btn secondary small" id="portalSignIn" hidden type="button" onclick="document.getElementById('enrolment').classList.add('active');document.getElementById('tuitionLoginPane').hidden=false;document.getElementById('tuitionSignupPane').hidden=true;document.getElementById('tuitionLoginTab').classList.add('active');document.getElementById('tuitionSignupTab').classList.remove('active')">Sign in</button><button class="btn small" id="portalRegister" type="button" hidden>Create account</button><button class="btn secondary small" id="portalSignOut" type="button" hidden>Sign out</button><div class="avatar" id="portalAvatar">J</div></div></header>
  <nav class="mobile-nav" aria-label="Academy navigation">
-  <button data-page="dashboard" class="active">⌂ Home</button><button data-page="timetable">▦ Timetable</button><button data-page="studyTools">🧰 Study tools</button><button data-page="resources">▤ Learning areas</button><button data-page="support">♡ Help</button>
+  <button data-page="dashboard" class="active">⌂ Home</button><button data-page="timetable">▦ Timetable</button><button data-page="classroom">▣ Classrooms</button><button data-page="aiTutor">✦ SOMA AI</button><button data-page="resources">▤ Learning areas</button><button data-page="studyTools">🧰 Study tools</button><button data-page="assessments">✎ Assessments</button><button data-page="assignments">▧ Assignments</button><button data-page="academyChat">💬 Chat rooms</button><button data-page="results">▥ Results</button><button data-page="teacher">♙ Teacher</button><button data-page="support">♡ Help</button>
  </nav>
  <div class="content">
   <section class="page" id="academyChat">
@@ -1802,7 +1799,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   const originalShowPage = window.showPage;
   window.showPage = function (id) {
     const publicGuestPages = ["dashboard","timetable","resources","studyTools","support"];
-    if (!hasAcademyAccess() && !publicGuestPages.includes(id)) { setAcademyLocked(false); originalShowPage("dashboard"); return false; }
+    if (!hasAcademyAccess() && !publicGuestPages.includes(id)) { setAcademyLocked(false); alert("This section is listed in the Academy menu but is not active in guest preview. Learner sign-in and enrolment will be restored when account access is fixed."); originalShowPage("dashboard"); return false; }
     if (id === "teacher" && !["teacher","admin"].includes(currentProfile?.role)) {
       alert("Teacher workspace access is restricted to authorised teacher accounts.");
       id = currentUser ? "dashboard" : "enrolment";
