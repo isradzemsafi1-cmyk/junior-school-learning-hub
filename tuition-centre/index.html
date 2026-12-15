@@ -98,14 +98,11 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
 .soma-output-table td{padding:10px;vertical-align:top;border:1px solid #dbe4ef;white-space:pre-wrap;min-width:115px}
 .soma-output-table tbody tr:nth-child(even){background:#f5f8fc}
 .ai-message-bubble>.soma-table-wrap{color:#1b2940}
-/* Temporary guest access: public learning pages stay open; account and enrolment UI is hidden. */
-body.guest-access-mode .sidebar,body.guest-access-mode .mobile-nav{display:flex!important}
-body.guest-access-mode [data-page="enrolment"]{display:none!important}
-body.guest-access-mode #portalRegister{display:none!important}
+/* Public dashboard remains the landing page; account access is offered from the header. */
 .nav button[hidden],.mobile-nav button[hidden],.role-section-teacher[hidden],.role-section-admin[hidden]{display:none!important}
 #tuitionSignupPane,.auth-tabs{display:none!important}
 </style></head>
-<body class="guest-access-mode">
+<body>
 <div class="layout">
 <aside class="sidebar">
  <div class="brand"><div class="brandicon">🎓</div><div>Junior School<br>Learning Hub<small>AI VIRTUAL ACADEMY</small></div></div>
@@ -134,7 +131,7 @@ body.guest-access-mode #portalRegister{display:none!important}
  <div class="sidebottom">CBC-aligned learning · Grades 1–12<br><b style="color:#fff">Learn today. Lead tomorrow.</b><br><br>Junior School Learning Hub · Preview</div>
 </aside>
 <main class="main">
- <header class="topbar"><div class="mobilebrand">🎓 JSLH · AI VIRTUAL ACADEMY</div><div class="crumb">Portal / <b id="crumb">Dashboard</b></div><div class="topright"><span class="muted" id="portalUserLabel"></span><span class="tag gray" id="portalRoleLabel" hidden></span><button class="btn secondary small" id="portalSignIn" type="button" aria-label="Sign in with your website username and password" onclick="showPage('enrolment');document.getElementById('tuitionLoginPane').hidden=false;document.getElementById('tuitionSignupPane').hidden=true">Sign in</button><button class="btn small" id="portalRegister" type="button" hidden>Create account</button><button class="btn secondary small" id="portalSignOut" type="button" hidden>Sign out</button><div class="avatar" id="portalAvatar">J</div></div></header>
+ <header class="topbar"><div class="mobilebrand">🎓 JSLH · AI VIRTUAL ACADEMY</div><div class="crumb">Portal / <b id="crumb">Dashboard</b></div><div class="topright"><span class="muted" id="portalUserLabel"></span><span class="tag gray" id="portalRoleLabel" hidden></span><button class="btn secondary small" id="portalSignIn" type="button" aria-label="Sign in with your website username and password" onclick="openAcademySignIn()">Sign in</button><button class="btn small" id="portalRegister" type="button" hidden>Create account</button><button class="btn secondary small" id="portalSignOut" type="button" hidden>Sign out</button><div class="avatar" id="portalAvatar">J</div></div></header>
  <nav class="mobile-nav" aria-label="Academy navigation">
   <button data-page="dashboard" class="active">⌂ Home</button><button data-page="timetable">▦ Timetable</button><button data-page="classroom">▣ Classrooms</button><button data-page="aiTutor">✦ SOMA AI</button><button data-page="resources">▤ Learning areas</button><button data-page="studyTools">🧰 Study tools</button><button data-page="assessments">✎ Assessments</button><button data-page="assignments">▧ Assignments</button><button data-page="academyChat">💬 Chat rooms</button><button data-page="results">▥ Results</button><button data-page="profile">♙ My profile</button><button data-page="teacher" class="role-teacher" hidden>♟ Teacher</button><button data-page="admin" class="role-admin" hidden>⚙ Admin</button><button data-page="support">♡ Help</button>
  </nav>
@@ -448,7 +445,7 @@ body.guest-access-mode #portalRegister{display:none!important}
      <div class="enrolment-step"><span>3</span><div><b>Sign in and start learning</b><small>Open your AI Virtual Academy learning space.</small></div></div>
      <div class="enrolment-free-note"><b>Registration fee: KES 0</b><small>Creating your learner account is free.</small></div>
     </div>
-    <div class="panel enrolment-auth-card">
+    <div class="panel enrolment-auth-card" id="tuitionEnrolmentAuthCard">
      <div class="enrolment-auth-heading"><div class="enrolment-section-label">JOIN THE LEARNING COMMUNITY</div><h2>Become an academy learner</h2><p>New here? Enrol for free. Already have an account?</p><p class="enrolment-switch-note"><button type="button" class="enrolment-text-button" id="tuitionHeadingSignIn" onclick="document.getElementById('tuitionLoginPane').hidden=false;document.getElementById('tuitionSignupPane').hidden=true;document.getElementById('tuitionLoginTab').classList.add('active');document.getElementById('tuitionSignupTab').classList.remove('active')">Already have an account? Sign in here</button></p></div>
      <div class="auth-tabs"><button class="auth-tab active" id="tuitionSignupTab" type="button">＋ Enrol free</button><button class="auth-tab" id="tuitionLoginTab" type="button" onclick="document.getElementById('tuitionLoginPane').hidden=false;document.getElementById('tuitionSignupPane').hidden=true;this.classList.add('active');document.getElementById('tuitionSignupTab').classList.remove('active')">Already have an account? Sign in</button></div>
      <div id="tuitionSignupPane">
@@ -482,7 +479,7 @@ body.guest-access-mode #portalRegister{display:none!important}
      </div>
      <p id="tuitionAuthMessage" class="muted" role="status" aria-live="polite" style="margin-top:14px"></p>
      <div class="notice enrolment-privacy">🔒 Learner contact details are private and are collected for learning-related communication. Only authorised staff should access them. Parent/guardian contact is recommended for learners under 18.</div>
-     <p class="privacy-note">Your password is handled by Supabase Authentication. Existing main-site learner accounts can sign in here.</p>
+     <p class="privacy-note">Your password is handled by Supabase Authentication. Existing main-site learner accounts can sign in here.</p><div id="tuitionEnrolmentAuthHost" hidden></div>
     </div>
    </div>
   </section>
@@ -817,6 +814,16 @@ function openMark(){document.getElementById('markModal').classList.add('show')}
 function closeModal(id){document.getElementById(id).classList.remove('show')}
 function demoSubmit(){alert('Please sign in and select an assignment before submitting.');closeModal('submitModal')}
 </script>
+<div class="modalback" id="academySignInModal" role="dialog" aria-modal="true" aria-labelledby="academySignInTitle" onclick="if(event.target===this)closeAcademySignIn()">
+ <div class="modal">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+   <div><div class="eyebrow">JUNIOR SCHOOL LEARNING HUB</div><h3 id="academySignInTitle">Sign in to your Academy</h3></div>
+   <button class="btn ghost small" type="button" onclick="closeAcademySignIn()" aria-label="Close sign in">✕</button>
+  </div>
+  <p>Use the same username (your registered full name) and password as the main website.</p>
+  <div id="academySignInBody"></div>
+ </div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
 <script>
@@ -857,8 +864,34 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   $("tuitionLoginTab").addEventListener("click", () => setAuthTab("login"));
   $("tuitionHeadingSignIn")?.addEventListener("click", () => setAuthTab("login"));
   $("tuitionSignupTab").addEventListener("click", () => setAuthTab("signup"));
-  function openTuitionAuth(which) { showPage("enrolment"); setAuthTab(which); }
-  $("portalSignIn").addEventListener("click", () => openTuitionAuth("login"));
+  function openAcademySignIn() {
+    const modal = $("academySignInModal");
+    const pane = $("tuitionLoginPane");
+    const message = $("tuitionAuthMessage");
+    if (!modal || !pane) { showPage("enrolment"); setAuthTab("login"); return; }
+    $("academySignInBody").append(pane);
+    if (message) $("academySignInBody").append(message);
+    pane.hidden = false;
+    $("tuitionSignupPane").hidden = true;
+    modal.classList.add("show");
+    $("tuitionLoginEmail").focus();
+  }
+  function closeAcademySignIn() {
+    const modal = $("academySignInModal");
+    const pane = $("tuitionLoginPane");
+    const message = $("tuitionAuthMessage");
+    $("tuitionEnrolmentAuthHost")?.append(pane);
+    $("tuitionEnrolmentAuthHost")?.append(message);
+    pane.hidden = true;
+    modal?.classList.remove("show");
+  }
+  window.openAcademySignIn = openAcademySignIn;
+  window.closeAcademySignIn = closeAcademySignIn;
+  function openTuitionAuth(which) {
+    if (which === "login") { openAcademySignIn(); return; }
+    showPage("enrolment"); setAuthTab(which);
+  }
+  $("portalSignIn").addEventListener("click", openAcademySignIn);
   $("portalRegister").addEventListener("click", () => openTuitionAuth("signup"));
 
   async function loadProfile(user) {
@@ -1312,6 +1345,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       const { data, error } = await client.auth.signInWithPassword({ email, password });
       if (error) throw error;
       await handleSession(data.session);
+      closeAcademySignIn();
       if (!hasAcademyAccess()) {
         showPage("enrolment");
         say("Your website account is recognised, but the Academy profile needs a valid Grade 1–12 selection. Please contact support.", true);
@@ -1340,7 +1374,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     $("portalSignIn").hidden = false;
     $("portalRegister").hidden = true;
     applyGradeAccess();
-    showPage("enrolment"); setAuthTab("login");
+    showPage("dashboard");
     say("You have signed out.");
   });
 
