@@ -92,7 +92,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;colo
 /* Enrolment-only view: hide academy navigation until the account is enrolled. */
 body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sidebar,body.academy-locked .mobile-nav{display:none!important}
 </style></head>
-<body>
+<body class="academy-locked">
 <div class="layout">
 <aside class="sidebar">
  <div class="brand"><div class="brandicon">🎓</div><div>Junior School<br>Learning Hub<small>AI VIRTUAL ACADEMY</small></div></div>
@@ -1642,7 +1642,7 @@ function addAiTutorMessage(role, message) {
   // Role-based page guard: changing the URL or clicking a hidden menu does not grant access.
   const originalShowPage = window.showPage;
   window.showPage = function (id) {
-    if (!hasAcademyAccess() && id !== "enrolment") { setAcademyLocked(true); originalShowPage("enrolment"); setAuthTab(currentUser ? "signup" : "signup"); say(currentUser ? "Complete your learner enrolment with a valid Grade 1–12 profile before accessing Academy pages." : "Please enrol or sign in before accessing the AI Virtual Academy.", true); return false; }
+    if (!hasAcademyAccess() && id !== "enrolment") { setAcademyLocked(true); originalShowPage("enrolment"); setAuthTab("signup"); say(currentUser ? "Complete your learner enrolment with a valid Grade 1–12 profile before accessing Academy pages." : "Please enrol or sign in before accessing the AI Virtual Academy.", true); return false; }
     if (id === "teacher" && !["teacher","admin"].includes(currentProfile?.role)) {
       alert("Teacher workspace access is restricted to authorised teacher accounts.");
       id = currentUser ? "dashboard" : "enrolment";
