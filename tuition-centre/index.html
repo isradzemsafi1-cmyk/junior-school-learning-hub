@@ -1571,6 +1571,8 @@ function addAiTutorMessage(role, message) {
   async function handleSession(session) {
     currentUser = session?.user || null;
     if (!currentUser) {
+      if (academyChatChannel) { client.removeChannel(academyChatChannel); academyChatChannel = null; }
+      activeChatRoomId = null;
       currentProfile = null;
       $("portalUserLabel").textContent = "Guest preview";
       $("portalRoleLabel").textContent = "Not signed in";
