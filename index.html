@@ -2659,7 +2659,7 @@ buildQuiz();
     <p class="auth-help">Register once to save quiz scores and track your learning progress.</p>
     <input id="learner-name" type="text" placeholder="Learner's full name" autocomplete="name" aria-label="Learner's full name" required>
     <select id="learner-grade" required aria-label="Choose your grade">
-     <option value="">Choose your grade</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+     <option value="">Choose your grade</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
     </select>
     <p class="auth-help">Use your full name as your username. No email address is required.</p>
     <div class="auth-password-wrap">
@@ -2970,6 +2970,15 @@ buildQuiz();
     window.currentLearnerGrade = grade;
     document.getElementById("learner-title").textContent = "Welcome back, " + name + "! 👋";
     document.getElementById("learner-welcome").textContent = grade + " · Your learning adventure continues here.";
+    // Prefer the Academy profile as the canonical source for the learner's saved name and grade.
+    void supabaseClient.from("tuition_profiles").select("full_name,grade").eq("id", user.id).maybeSingle().then(({data,error}) => {
+      if (error || !data || activeUser?.id !== user.id) return;
+      const savedName = data.full_name || name;
+      const savedGrade = data.grade || grade;
+      document.getElementById("learner-title").textContent = "Welcome back, " + savedName + "! 👋";
+      document.getElementById("learner-welcome").textContent = savedGrade + " · Your learning adventure continues here.";
+      window.currentLearnerGrade = savedGrade;
+    }).catch(error => console.warn("Could not load saved learner profile:", error?.message || error));
     refreshLearnerStats();
     refreshLearnerLeaderboard();
   }
