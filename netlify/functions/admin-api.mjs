@@ -70,7 +70,7 @@ export default async request => {
       const role=safeText(body.role,20),email=safeText(body.email,254).toLowerCase(),password=typeof body.password==="string"?body.password:"",full_name=safeText(body.full_name,140);
       const grade=safeText(body.grade,30),phone=safeText(body.phone,40);
       if(!validRole(role)||!email||!full_name||password.length<8) return json(400,{error:"Enter a valid role, name, email and password of at least 8 characters."});
-      if(role==="learner"&&!["Grade 7","Grade 8","Grade 9"].includes(grade)) return json(400,{error:"Choose Grade 7, Grade 8 or Grade 9."});
+      if(role==="learner"&&!/^Grade (?:[1-9]|1[0-2])$/.test(grade)) return json(400,{error:"Choose a grade from Grade 1 to Grade 12."});
       const created=await authAdmin("users",{method:"POST",body:JSON.stringify({email,password,email_confirm:true,user_metadata:{full_name}})});
       const u=await created.json();
       if(!created.ok) return json(created.status,{error:u.msg||u.message||u.error_description||"Account could not be created."});
