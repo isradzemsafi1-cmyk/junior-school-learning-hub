@@ -98,37 +98,41 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
 .soma-output-table td{padding:10px;vertical-align:top;border:1px solid #dbe4ef;white-space:pre-wrap;min-width:115px}
 .soma-output-table tbody tr:nth-child(even){background:#f5f8fc}
 .ai-message-bubble>.soma-table-wrap{color:#1b2940}
+/* Temporary guest access: public learning pages stay open; account and enrolment UI is hidden. */
+body.guest-access-mode .sidebar,body.guest-access-mode .mobile-nav{display:flex!important}
+body.guest-access-mode #enrolment,body.guest-access-mode [data-page="enrolment"],body.guest-access-mode .member-only-nav{display:none!important}
+body.guest-access-mode #portalSignIn,body.guest-access-mode #portalRegister,body.guest-access-mode #portalSignOut{display:none!important}
 </style></head>
-<body class="academy-locked">
+<body class="guest-access-mode">
 <div class="layout">
 <aside class="sidebar">
  <div class="brand"><div class="brandicon">🎓</div><div>Junior School<br>Learning Hub<small>AI VIRTUAL ACADEMY</small></div></div>
  <div><div class="navlabel">LEARNING SPACE</div><nav class="nav">
   <button class="active" data-page="dashboard"><span class="sym">⌂</span> Dashboard</button>
   <button data-page="timetable"><span class="sym">▦</span> Timetable</button>
-  <button data-page="classroom"><span class="sym">▣</span> Virtual classrooms</button>
-  <button data-page="aiTutor"><span class="sym">✦</span> SOMA AI</button>
+  <button data-page="classroom" class="member-only-nav"><span class="sym">▣</span> Virtual classrooms</button>
+  <button data-page="aiTutor" class="member-only-nav"><span class="sym">✦</span> SOMA AI</button>
   <button data-page="resources"><span class="sym">▤</span> Learning areas</button>
   <button data-page="studyTools"><span class="sym">🧰</span> Free study tools</button>
-  <button data-page="assessments"><span class="sym">✎</span> Practice assessment</button>
+  <button data-page="assessments" class="member-only-nav"><span class="sym">✎</span> Practice assessment</button>
  </nav></div>
  <div><div class="navlabel">COMMUNITY & SUPPORT</div><nav class="nav">
-  <button data-page="enrolment"><span class="sym">＋</span> Enrolment</button>
-  <button data-page="teacher"><span class="sym">♙</span> Teacher workspace</button>
-  <button data-page="academyChat"><span class="sym">💬</span> Learning chat rooms</button>
+  <button data-page="enrolment" hidden><span class="sym">＋</span> Enrolment</button>
+  <button data-page="teacher" class="member-only-nav"><span class="sym">♙</span> Teacher workspace</button>
+  <button data-page="academyChat" class="member-only-nav"><span class="sym">💬</span> Learning chat rooms</button>
   <button data-page="support"><span class="sym">♡</span> Help & support</button>
  </nav></div>
  <div><div class="navlabel">MY ACADEMIC SPACE</div><nav class="nav">
-  <button data-page="assignments"><span class="sym">▧</span> Assignments</button>
-  <button data-page="results"><span class="sym">▥</span> Results & progress</button>
-  <button data-page="profile"><span class="sym">♙</span> My profile</button>
+  <button data-page="assignments" class="member-only-nav"><span class="sym">▧</span> Assignments</button>
+  <button data-page="results" class="member-only-nav"><span class="sym">▥</span> Results & progress</button>
+  <button data-page="profile" class="member-only-nav"><span class="sym">♙</span> My profile</button>
  </nav></div>
  <div class="sidebottom">CBC-aligned learning · Grades 1–12<br><b style="color:#fff">Learn today. Lead tomorrow.</b><br><br>Junior School Learning Hub · Preview</div>
 </aside>
 <main class="main">
- <header class="topbar"><div class="mobilebrand">🎓 JSLH · AI VIRTUAL ACADEMY</div><div class="crumb">Portal / <b id="crumb">Dashboard</b></div><div class="topright"><span class="muted" id="portalUserLabel">Guest preview</span><span class="tag gray" id="portalRoleLabel">Not signed in</span><button class="btn secondary small" id="portalSignIn" type="button" onclick="document.getElementById('enrolment').classList.add('active');document.getElementById('tuitionLoginPane').hidden=false;document.getElementById('tuitionSignupPane').hidden=true;document.getElementById('tuitionLoginTab').classList.add('active');document.getElementById('tuitionSignupTab').classList.remove('active')">Sign in</button><button class="btn small" id="portalRegister" type="button">Create account</button><button class="btn secondary small" id="portalSignOut" type="button" hidden>Sign out</button><div class="avatar" id="portalAvatar">J</div></div></header>
+ <header class="topbar"><div class="mobilebrand">🎓 JSLH · AI VIRTUAL ACADEMY</div><div class="crumb">Portal / <b id="crumb">Dashboard</b></div><div class="topright"><span class="muted" id="portalUserLabel">Guest access</span><span class="tag gray" id="portalRoleLabel">Open learning</span><button class="btn secondary small" id="portalSignIn" hidden type="button" onclick="document.getElementById('enrolment').classList.add('active');document.getElementById('tuitionLoginPane').hidden=false;document.getElementById('tuitionSignupPane').hidden=true;document.getElementById('tuitionLoginTab').classList.add('active');document.getElementById('tuitionSignupTab').classList.remove('active')">Sign in</button><button class="btn small" id="portalRegister" type="button" hidden>Create account</button><button class="btn secondary small" id="portalSignOut" type="button" hidden>Sign out</button><div class="avatar" id="portalAvatar">J</div></div></header>
  <nav class="mobile-nav" aria-label="Academy navigation">
-  <button data-page="dashboard" class="active">⌂ Home</button><button data-page="timetable">▦ Timetable</button><button data-page="classroom">🎥 Classes</button><button data-page="studyTools">🧰 Study tools</button><button data-page="aiTutor">✦ SOMA AI</button><button data-page="assessments">✎ Practice</button><button data-page="assignments">▧ Assignments</button><button data-page="results">▥ Progress</button><button data-page="profile">♙ Profile</button><button data-page="academyChat">💬 Community</button>
+  <button data-page="dashboard" class="active">⌂ Home</button><button data-page="timetable">▦ Timetable</button><button data-page="studyTools">🧰 Study tools</button><button data-page="resources">▤ Learning areas</button><button data-page="support">♡ Help</button>
  </nav>
  <div class="content">
   <section class="page" id="academyChat">
@@ -136,7 +140,7 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
    <div class="notice">Keep conversations respectful and focused on learning. Never share passwords, home addresses or private contact details. Messages are visible to authorised room members and academy moderators.</div>
    <div class="panel"><div class="controls"><label class="field" style="flex:1;min-width:220px;margin:0"><span>Choose a discussion room</span><select id="academyChatRoom"><option value="">Loading your rooms…</option></select></label><button class="btn secondary" id="academyChatRefresh" type="button">Refresh</button></div><div id="academyChatRoomInfo" class="muted" aria-live="polite">Choose a room to view its discussion.</div><div id="academyChatMessages" class="ai-chat" aria-live="polite"><div class="empty">Your authorised learning discussions will appear here.</div></div><form id="academyChatForm" class="ai-compose"><div class="field"><label for="academyChatInput">Your message</label><textarea id="academyChatInput" maxlength="2000" rows="3" placeholder="Ask a learning question or contribute to the discussion…" required></textarea></div><div class="ai-compose-footer"><span class="muted">Be kind. Keep it educational. Maximum 2,000 characters.</span><button class="btn" id="academyChatSend" type="submit">Send message →</button></div><p id="academyChatStatus" class="muted" role="status" aria-live="polite"></p></form></div>
   </section>
-  <section class="page" id="dashboard">
+  <section class="page active" id="dashboard">
    <div class="hero">
     <div class="hero-copy"><div class="eyebrow" style="color:#c7e4ff">WELCOME TO YOUR LEARNING SPACE</div>
      <h1>Learn. Practise. Shine.</h1>
@@ -415,7 +419,7 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
    <div class="panel"><h3>Live administration data</h3><p class="muted">No learner totals or registration records are displayed here until they are connected to verified database queries. This avoids showing invented sample figures.</p></div>
   </section>
 
-  <section class="page active" id="enrolment">
+  <section class="page" id="enrolment">
    <div class="enrolment-hero">
     <div class="enrolment-hero-copy">
      <div class="enrolment-kicker">🎓 JUNIOR SCHOOL LEARNING HUB · AI VIRTUAL ACADEMY</div>
@@ -1739,18 +1743,16 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       currentProfile = null;
       resetSomaPortalChat();
       clearVoiceTutorSession();
-      setAcademyLocked(true);
-      $("portalUserLabel").textContent = "Guest preview";
-      $("portalRoleLabel").textContent = "Not signed in";
+      setAcademyLocked(false);
+      $("portalUserLabel").textContent = "Guest access";
+      $("portalRoleLabel").textContent = "Open learning";
       $("portalAvatar").textContent = "J";
       $("portalSignOut").hidden = true;
       $("portalSignIn").hidden = false;
       $("portalRegister").hidden = false;
       setRoleNavigation("learner");
       applyGradeAccess();
-      await loadLearnerProgress();
-      showPage("enrolment");
-      setAuthTab("signup");
+      showPage("dashboard");
       return;
     }
     const profile = await loadProfile(currentUser);
@@ -1799,7 +1801,8 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   // Role-based page guard: changing the URL or clicking a hidden menu does not grant access.
   const originalShowPage = window.showPage;
   window.showPage = function (id) {
-    if (!hasAcademyAccess() && id !== "enrolment") { setAcademyLocked(true); originalShowPage("enrolment"); setAuthTab("signup"); say(currentUser ? "Complete your learner enrolment with a valid Grade 1–12 profile before accessing Academy pages." : "Please enrol or sign in before accessing the AI Virtual Academy.", true); return false; }
+    const publicGuestPages = ["dashboard","timetable","resources","studyTools","support"];
+    if (!hasAcademyAccess() && !publicGuestPages.includes(id)) { setAcademyLocked(false); originalShowPage("dashboard"); return false; }
     if (id === "teacher" && !["teacher","admin"].includes(currentProfile?.role)) {
       alert("Teacher workspace access is restricted to authorised teacher accounts.");
       id = currentUser ? "dashboard" : "enrolment";
