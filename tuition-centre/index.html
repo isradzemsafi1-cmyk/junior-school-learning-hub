@@ -100,7 +100,7 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
   <button class="active" data-page="dashboard"><span class="sym">⌂</span> Dashboard</button>
   <button data-page="timetable"><span class="sym">▦</span> Timetable</button>
   <button data-page="classroom"><span class="sym">▣</span> Virtual classrooms</button>
-  <button data-page="aiTutor"><span class="sym">✦</span> AI Tutor</button>
+  <button data-page="aiTutor"><span class="sym">✦</span> SOMA AI</button>
   <button data-page="resources"><span class="sym">▤</span> Learning areas</button>
   <button data-page="studyTools"><span class="sym">🧰</span> Free study tools</button>
   <button data-page="assessments"><span class="sym">✎</span> Practice assessment</button>
@@ -121,7 +121,7 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
 <main class="main">
  <header class="topbar"><div class="mobilebrand">🎓 JSLH · AI VIRTUAL ACADEMY</div><div class="crumb">Portal / <b id="crumb">Dashboard</b></div><div class="topright"><span class="muted" id="portalUserLabel">Guest preview</span><span class="tag gray" id="portalRoleLabel">Not signed in</span><button class="btn secondary small" id="portalSignIn" type="button">Sign in</button><button class="btn small" id="portalRegister" type="button">Create account</button><button class="btn secondary small" id="portalSignOut" type="button" hidden>Sign out</button><div class="avatar" id="portalAvatar">J</div></div></header>
  <nav class="mobile-nav" aria-label="Academy navigation">
-  <button data-page="dashboard" class="active">⌂ Home</button><button data-page="timetable">▦ Timetable</button><button data-page="classroom">🎥 Classes</button><button data-page="studyTools">🧰 Study tools</button><button data-page="aiTutor">✦ AI Tutor</button><button data-page="assessments">✎ Practice</button><button data-page="assignments">▧ Assignments</button><button data-page="results">▥ Progress</button><button data-page="profile">♙ Profile</button><button data-page="academyChat">💬 Community</button>
+  <button data-page="dashboard" class="active">⌂ Home</button><button data-page="timetable">▦ Timetable</button><button data-page="classroom">🎥 Classes</button><button data-page="studyTools">🧰 Study tools</button><button data-page="aiTutor">✦ SOMA AI</button><button data-page="assessments">✎ Practice</button><button data-page="assignments">▧ Assignments</button><button data-page="results">▥ Progress</button><button data-page="profile">♙ Profile</button><button data-page="academyChat">💬 Community</button>
  </nav>
  <div class="content">
   <section class="page" id="academyChat">
@@ -158,7 +158,7 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
      <div class="lesson"><div class="time">7:20–8:20 PM</div><div style="flex:1"><b id="dashboardPeriod3">Integrated Science</b><small>Sample timetable · Monday</small></div></div>
     </div>
     <div class="panel"><div class="panelhead"><div><div class="eyebrow">CONTINUE LEARNING</div><h3 style="margin-top:5px">Your learning tools</h3></div></div>
-     <div class="toolrow" onclick="showPage('aiTutor')"><div class="toolicon">✦</div><div><b>AI Tutor</b><small>Get step-by-step explanations, worked examples and guided practice for your grade.</small></div><span>→</span></div>
+     <div class="toolrow" onclick="showPage('aiTutor')"><div class="toolicon">✦</div><div><b>SOMA AI Tutor</b><small>Get step-by-step explanations, worked examples and guided practice for your grade.</small></div><span>→</span></div>
      <div class="toolrow" onclick="showPage('studyTools')"><div class="toolicon">🧰</div><div><b>Free study tools</b><small>Practise with quizzes, make flashcards, save notes and plan revision without paid AI credits.</small></div><span>→</span></div>
      <div class="toolrow" onclick="showPage('classroom')"><div class="toolicon">🎥</div><div><b>Virtual classrooms</b><small>Join teacher-led lessons using approved meeting links or the integrated classroom option when configured.</small></div><span>→</span></div>
      <div class="toolrow" onclick="showPage('assessments')"><div class="toolicon">📝</div><div><b>Practice assessment</b><small>Try a sample quiz and receive instant feedback.</small></div><span>→</span></div>
@@ -170,44 +170,39 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
 
   <section class="page" id="aiTutor">
    <div class="welcome">
-    <div><div class="eyebrow">PERSONALISED CBC LEARNING</div><h1>AI Learning Assistant</h1><p>Ask questions, explore concepts and practise step by step with your Grade 1–12 learning companion.</p></div>
-    <span class="pill">✦ AI-powered study support</span>
+    <div><div class="eyebrow">PERSONALISED CBC LEARNING</div><h1>SOMA AI Learning Assistant</h1><p>Your Grade 1–12 learning companion for explanations, revision, worked examples and guided practice.</p></div>
+    <span class="pill">✦ SOMA AI · Gemini-powered</span>
    </div>
-      <div class="panel" id="voiceTutorPanel" style="margin-bottom:15px">
-    <div class="panelhead"><div><div class="eyebrow">SPEAK · LISTEN · LEARN</div><h3 style="margin-top:5px">Voice AI Tutor</h3></div><span class="tag">Voice learning</span></div>
-    <p class="muted">Have a spoken learning conversation with the JSLH AI Virtual Tutor. Your learner account and grade are checked securely before a voice session can start.</p>
-    <div class="notice" style="margin:12px 0"><b>Privacy notice for learners</b><br>Your voice is processed live to provide the conversation. Voice recording storage is disabled in the tutor settings. Conversation transcripts may be retained for up to 30 days. Do not share passwords, phone numbers, home addresses or other private information. Learners under 18 should use the tutor with parent or guardian knowledge and follow school guidance. Read the <a href="/privacy-policy.html" target="_blank" rel="noopener">JSLH Privacy Policy</a>.</div>
-    <label class="check"><input type="checkbox" id="voiceTutorConsent"><span>I have read this notice and understand how the Voice AI Tutor processes conversations. If I am under 18, I will use it with parent or guardian knowledge.</span></label>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" type="button" id="voiceTutorStart" disabled>Start Voice AI Tutor</button><span class="muted" id="voiceTutorStatus" role="status" aria-live="polite">Sign in with an eligible learner account to begin.</span></div>
-    <div id="voiceTutorWidgetHost" style="min-height:10px;margin-top:12px"></div>
-   </div>
-<div class="grid two">
-    <div class="panel">
-     <div class="panelhead"><div><div class="eyebrow">YOUR STUDY COMPANION</div><h3 style="margin-top:5px">Chat with your AI Tutor</h3></div><span class="tag green">AI study support</span></div>
-     <div id="aiTutorGuestActions" class="notice" style="margin-bottom:14px"><b>Sign in to start learning with your AI Tutor.</b><br>Create a free learner account if you are new to the academy.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" id="aiTutorSignIn" type="button">Sign in</button><button class="btn secondary" id="aiTutorRegister" type="button">Create free learner account</button></div></div>
-     <div id="aiTutorMessages" class="ai-chat" aria-live="polite">
-      <div class="ai-message assistant"><span class="ai-message-label">JSLH AI TUTOR</span><div class="ai-message-bubble">Hello! I can help you understand your lessons. Choose your learning area and ask me a question. I will explain it in simple steps and give you a chance to practise.</div></div>
-     </div>
-     <form id="aiTutorForm" class="ai-compose">
-      <div class="controls">
-       <select id="aiTutorGrade" aria-label="Learning grade"><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
-       <select id="aiTutorSubject" aria-label="Learning area">
-        <option>Mathematics</option><option>English</option><option>Kiswahili</option><option>Integrated Science</option><option>Social Studies</option><option>CRE</option><option>Agriculture</option><option>Pre-Technical Studies</option><option>Creative Arts and Sports</option>
-       </select>
-      </div>
-      <label class="field"><span>What would you like help with?</span><textarea id="aiTutorQuestion" maxlength="1200" rows="3" required placeholder="For example: Explain how fractions are added, step by step."></textarea></label>
-      <div class="ai-compose-footer"><small class="muted">Do not share passwords, phone numbers or private information.</small><button class="btn" id="aiTutorSend" type="submit">Ask AI Tutor →</button></div>
-      <p id="aiTutorStatus" class="muted" role="status" aria-live="polite"></p>
-     </form>
+   <div class="panel">
+    <div class="panelhead"><div><div class="eyebrow">YOUR STUDY COMPANION</div><h3 style="margin-top:5px">Chat with SOMA AI</h3></div><span class="tag green">CBC learning support</span></div>
+    <div id="somaPortalGuestNotice" class="notice" hidden><b>Sign in to use SOMA AI.</b><br>Your learner account and registered grade are checked before a portal chat can begin. <button class="btn" id="somaPortalSignIn" type="button" style="margin:8px 6px 0 0">Sign in</button><button class="btn secondary" id="somaPortalRegister" type="button" style="margin-top:8px">Create an account</button></div>
+    <div class="notice">SOMA AI supports learners, teachers and parents across the Kenyan CBC/CBE curriculum. Do not share passwords, phone numbers, home addresses or private learner details. Chat messages are kept only in this page session and are not saved to your academic record. Google may process prompts under its Gemini API free-tier terms; see the <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</div>
+    <div class="controls">
+     <label class="field" style="flex:1;min-width:130px;margin:0"><span>Grade</span><select id="somaPortalGrade" aria-label="Learning grade"></select></label>
+     <label class="field" style="flex:1;min-width:160px;margin:0"><span>Learning area</span><select id="somaPortalSubject" aria-label="Learning area"></select></label>
+     <label class="field" style="flex:1;min-width:120px;margin:0"><span>Language</span><select id="somaPortalLanguage" aria-label="Response language"><option value="Auto">Automatic</option><option value="English">English</option><option value="Kiswahili">Kiswahili</option></select></label>
     </div>
+    <div id="somaPortalMessages" class="ai-chat" aria-live="polite" aria-label="SOMA AI conversation">
+     <div class="ai-message assistant"><span class="ai-message-label">SOMA AI</span><div class="ai-message-bubble">Hello! 👋 I am SOMA AI. Choose your learning area and ask me a question. I will explain it step by step and help you practise.</div></div>
+    </div>
+    <form id="somaPortalForm" class="ai-compose">
+     <label class="field"><span>What would you like help with?</span><textarea id="somaPortalQuestion" maxlength="3000" rows="3" required placeholder="For example: Explain photosynthesis in simple steps."></textarea></label>
+     <div class="ai-compose-footer"><small class="muted">Check important information with your teacher and approved learning materials.</small><button class="btn" id="somaPortalSend" type="submit">Ask SOMA AI →</button></div>
+     <p id="somaPortalStatus" class="muted" role="status" aria-live="polite">Sign in to start a learning conversation.</p>
+    </form>
+   </div>
+   <div class="grid two">
     <div class="panel">
      <div class="panelhead"><div><div class="eyebrow">LEARNING TOOLS</div><h3 style="margin-top:5px">Try a study prompt</h3></div></div>
-     <button class="ai-prompt" type="button" data-ai-prompt="Explain this topic in simple language and give me one worked example.">📘 Explain a difficult topic</button>
-     <button class="ai-prompt" type="button" data-ai-prompt="Give me five practice questions on this learning area, starting easy and becoming more challenging. Do not show the answers until I try.">✍️ Give me practice questions</button>
-     <button class="ai-prompt" type="button" data-ai-prompt="Help me revise this learning area. Make a short revision plan and test my understanding one question at a time.">🧠 Help me revise</button>
-     <button class="ai-prompt" type="button" data-ai-prompt="Show me a practical activity or simple experiment that helps me understand this topic safely.">🔬 Show me a practical activity</button>
-     <div class="notice" style="margin-top:16px"><b>How the AI Tutor helps</b><br>It explains concepts, provides examples and supports independent practice. Your teacher remains responsible for instruction, assessment and final academic decisions.</div>
-     <div class="muted">AI responses may occasionally be incorrect. Check important learning information with your teacher and approved learning materials.</div>
+     <button class="ai-prompt" type="button" data-soma-prompt="Explain a difficult topic in simple language and give me one worked example.">📘 Explain a difficult topic</button>
+     <button class="ai-prompt" type="button" data-soma-prompt="Give me five practice questions on this learning area, starting easy and becoming more challenging. Do not show the answers until I try.">✍️ Give me practice questions</button>
+     <button class="ai-prompt" type="button" data-soma-prompt="Help me revise this learning area. Make a short revision plan and test my understanding one question at a time.">🧠 Help me revise</button>
+     <button class="ai-prompt" type="button" data-soma-prompt="Show me a practical activity or simple experiment that helps me understand this topic safely.">🔬 Show me a practical activity</button>
+    </div>
+    <div class="panel">
+     <div class="panelhead"><div><div class="eyebrow">LEARNING WITH CONFIDENCE</div><h3 style="margin-top:5px">How SOMA AI helps</h3></div></div>
+     <p class="muted">SOMA AI explains concepts, provides examples and supports independent practice in English or Kiswahili. It supports Grades 1–12 and can assist learners, teachers and parents.</p>
+     <div class="notice"><b>Important</b><br>AI responses may occasionally be incorrect or incomplete. Your teacher remains responsible for instruction, assessment and final academic decisions. Verify curriculum, examination and official policy information with the relevant authority.</div>
     </div>
    </div>
   </section>
@@ -519,10 +514,10 @@ function renderGradeAreas(){
   host.innerHTML=cards.map(({s,kind})=>'<div class="tile" role="button" tabindex="0" data-area="'+s.replace(/"/g,'&quot;')+'"><div class="tileicon">'+areaIcon(s)+'</div><b>'+s+'</b><span>'+kind+' · Check available published resources</span></div>').join('');
   host.querySelectorAll('[data-area]').forEach(tile=>{const open=()=>{const field=document.getElementById('aSubject');if(field)field.value=tile.dataset.area;showPage('assessments');if(typeof loadQuiz==='function')loadQuiz()};tile.addEventListener('click',open);tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
  }
- ['aiTutorSubject','aSubject','freeQuizSubject','flashSubject','studyNoteSubject','studyTaskSubject','taSubject','tamSubject','csSubject'].forEach(id=>setSelectOptions(id,subjects));
- ['tGrade','aGrade','aiTutorGrade','taGrade','tamGrade','csGrade'].forEach(id=>setGradeSelect(id,selectedGrade));
+ ['somaPortalSubject','aSubject','freeQuizSubject','flashSubject','studyNoteSubject','studyTaskSubject','taSubject','tamSubject','csSubject'].forEach(id=>setSelectOptions(id,subjects));
+ ['tGrade','aGrade','somaPortalGrade','taGrade','tamGrade','csGrade'].forEach(id=>setGradeSelect(id,selectedGrade));
  const quizGrade=document.getElementById('aGrade');if(quizGrade)quizGrade.value='Grade '+selectedGrade;
- const tutorGrade=document.getElementById('aiTutorGrade');if(tutorGrade)tutorGrade.value='Grade '+selectedGrade;
+ const tutorGrade=document.getElementById('somaPortalGrade');if(tutorGrade)tutorGrade.value='Grade '+selectedGrade;
  const timetableGrade=document.getElementById('tGrade');if(timetableGrade)timetableGrade.value='Grade '+selectedGrade;
  const dashboardSubjects=info.core?[...info.core,...info.areas]:info.areas;
  ['dashboardPeriod1','dashboardPeriod2','dashboardPeriod3'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=dashboardSubjects[i%dashboardSubjects.length]||'Learning activity'});
@@ -541,7 +536,7 @@ function buildGradeChoices(){
   host.innerHTML=Array.from({length:12},(_,i)=>{const n=i+1,level=n<=3?'Lower Primary':n<=6?'Upper Primary':n<=9?'Junior School':'Senior School';return '<button type="button" class="grade-choice'+(n===selectedGrade?' active':'')+'" data-grade="'+n+'"><span>GRADE</span><b>'+n+'</b><small>'+level+'</small></button>'}).join('');
   host.querySelectorAll('.grade-choice').forEach(b=>b.addEventListener('click',()=>selectGrade(b.dataset.grade)));
  }
- ['tGrade','aGrade','aiTutorGrade','taGrade','tamGrade','csGrade','tuitionGrade'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',()=>selectGrade(String(el.value).replace(/[^0-9]/g,'')))});
+ ['tGrade','aGrade','somaPortalGrade','taGrade','tamGrade','csGrade','tuitionGrade'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',()=>selectGrade(String(el.value).replace(/[^0-9]/g,'')))});
 }
 const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const timetable={};
@@ -781,7 +776,6 @@ function closeModal(id){document.getElementById(id).classList.remove('show')}
 function demoSubmit(){alert('Please sign in and select an assignment before submitting.');closeModal('submitModal')}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
 <script>
 (() => {
   const SUPABASE_URL = "https://hqbqhnhgrgfxpedjzmnm.supabase.co";
@@ -817,8 +811,6 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   function openTuitionAuth(which) { showPage("enrolment"); setAuthTab(which); }
   $("portalSignIn").addEventListener("click", () => openTuitionAuth("login"));
   $("portalRegister").addEventListener("click", () => openTuitionAuth("signup"));
-  $("aiTutorSignIn").addEventListener("click", () => openTuitionAuth("login"));
-  $("aiTutorRegister").addEventListener("click", () => openTuitionAuth("signup"));
 
   async function loadProfile(user) {
     const meta = user.user_metadata || {};
@@ -1412,84 +1404,34 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     document.querySelectorAll(".grade-choice").forEach(button => {
       button.disabled = isLearner && Number(button.dataset.grade) !== gradeNumber;
     });
-    ["tGrade","aGrade","aiTutorGrade","tuitionGrade"].forEach(id => {
+    ["tGrade","aGrade","somaPortalGrade","tuitionGrade"].forEach(id => {
       const field = $(id);
       if (!field) return;
       if (isLearner) field.value = id === "tuitionGrade" ? "Grade " + gradeNumber : "Grade " + gradeNumber;
       field.disabled = isLearner;
     });
   }
-  function syncAiTutorGrade() {
-    const gradeSelect = $("aiTutorGrade");
+  function syncSomaPortalGrade() {
+    const gradeSelect = $("somaPortalGrade");
     if (!gradeSelect) return;
     const gradeNumber = Number(String(currentProfile?.grade || "").replace(/[^0-9]/g, ""));
     if (gradeNumber >= 1 && gradeNumber <= 12) {
       gradeSelect.value = "Grade " + gradeNumber;
       gradeSelect.disabled = currentProfile?.role === "learner";
     } else {
+      gradeSelect.value = "Grade " + selectedGrade;
       gradeSelect.disabled = false;
     }
   }
-
-    let voiceTutorEligible = false;
-  function updateVoiceTutorAccess() {
-    const button = $("voiceTutorStart"), consent = $("voiceTutorConsent"), status = $("voiceTutorStatus");
-    if (!button || !consent || !status) return;
-    const grade = Number(String(currentProfile?.grade || "").replace(/[^0-9]/g, ""));
-    voiceTutorEligible = Boolean(currentUser && (currentProfile?.role || "learner") === "learner" && grade >= 1 && grade <= 12);
-    button.disabled = !voiceTutorEligible || !consent.checked;
-    if (!currentUser) status.textContent = "Please sign in with your learner account to use voice tutoring.";
-    else if ((currentProfile?.role || "learner") !== "learner") status.textContent = "Voice tutoring is currently available to learner accounts only. The text tutor remains available where authorised.";
-    else if (grade < 1 || grade > 12) status.textContent = "Your learner profile needs a valid Grade 1–12 assignment. Contact the academy administrator.";
-    else status.textContent = consent.checked ? "Your learner account is eligible. Select Start Voice AI Tutor." : "Read the privacy notice and tick the acknowledgement to continue.";
-  }
-  $("voiceTutorConsent")?.addEventListener("change", updateVoiceTutorAccess);
-  $("voiceTutorStart")?.addEventListener("click", async () => {
-    const button = $("voiceTutorStart"), status = $("voiceTutorStatus"), host = $("voiceTutorWidgetHost");
-    if (!voiceTutorEligible || !$("voiceTutorConsent")?.checked) { updateVoiceTutorAccess(); return; }
-    button.disabled = true;
-    status.textContent = "Verifying your learner session and preparing a secure voice connection…";
-    try {
-      const { data: sessionData } = await client.auth.getSession();
-      const token = sessionData?.session?.access_token;
-      if (!token) throw new Error("Your sign-in session has expired. Please sign in again.");
-      const response = await fetch("/.netlify/functions/elevenlabs-signed-url", {
-        method: "POST",
-        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
-        body: JSON.stringify({})
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || "The Voice AI Tutor is temporarily unavailable.");
-      if (!result.signed_url || typeof result.signed_url !== "string") throw new Error("A secure voice session could not be created. Please use the text tutor.");
-      if (!window.customElements?.whenDefined) throw new Error("This browser does not support the voice tutor. Please use the text tutor.");
-      await window.customElements.whenDefined("elevenlabs-convai");
-      host.replaceChildren();
-      const widget = document.createElement("elevenlabs-convai");
-      widget.setAttribute("signed-url", result.signed_url);
-      host.appendChild(widget);
-      status.textContent = "Your secure voice tutor is ready. Open the tutor control and allow microphone access when prompted.";
-    } catch (error) {
-      status.textContent = error?.message || "The voice session could not be started. Please use the text tutor.";
-    } finally {
-      updateVoiceTutorAccess();
-    }
-  });
-  function clearVoiceTutorSession() {
-    $("voiceTutorConsent").checked = false;
-    $("voiceTutorWidgetHost")?.replaceChildren();
-    const status = $("voiceTutorStatus");
-    if (status) status.textContent = "Sign in with an eligible learner account to begin.";
-    updateVoiceTutorAccess();
-  }
-
-function addAiTutorMessage(role, message) {
-    const area = $("aiTutorMessages");
-    if (!area) return;
+  const somaPortalHistory = [];
+  function addSomaPortalMessage(role, message) {
+    const area = $("somaPortalMessages");
+    if (!area) return null;
     const item = document.createElement("div");
     item.className = "ai-message " + role;
     const label = document.createElement("span");
     label.className = "ai-message-label";
-    label.textContent = role === "user" ? "YOU" : "JSLH AI TUTOR";
+    label.textContent = role === "user" ? "YOU" : "SOMA AI";
     const bubble = document.createElement("div");
     bubble.className = "ai-message-bubble";
     bubble.textContent = message;
@@ -1498,53 +1440,71 @@ function addAiTutorMessage(role, message) {
     area.scrollTop = area.scrollHeight;
     return item;
   }
-
-  document.querySelectorAll("[data-ai-prompt]").forEach(button => {
+  function resetSomaPortalChat() {
+    somaPortalHistory.length = 0;
+    const area = $("somaPortalMessages");
+    if (area) area.innerHTML = '<div class="ai-message assistant"><span class="ai-message-label">SOMA AI</span><div class="ai-message-bubble">Hello! 👋 I am SOMA AI. Choose your learning area and ask me a question. I will explain it step by step and help you practise.</div></div>';
+    const question = $("somaPortalQuestion");
+    if (question) question.value = "";
+  }
+  $("somaPortalSignIn")?.addEventListener("click", () => openTuitionAuth("login"));
+  $("somaPortalRegister")?.addEventListener("click", () => openTuitionAuth("signup"));
+  document.querySelectorAll("[data-soma-prompt]").forEach(button => {
     button.addEventListener("click", () => {
-      const input = $("aiTutorQuestion");
-      if (input) { input.value = button.dataset.aiPrompt || ""; input.focus(); }
+      const input = $("somaPortalQuestion");
+      if (input) { input.value = button.dataset.somaPrompt || ""; input.focus(); }
     });
   });
-
-  $("aiTutorForm")?.addEventListener("submit", async event => {
+  $("somaPortalForm")?.addEventListener("submit", async event => {
     event.preventDefault();
-    const question = $("aiTutorQuestion").value.trim();
-    const grade = $("aiTutorGrade").value;
-    const subject = $("aiTutorSubject").value;
-    const status = $("aiTutorStatus");
-    const send = $("aiTutorSend");
-    if (!question) return;
-    if (!currentUser) { status.textContent = "Please sign in to use your AI Tutor."; return; }
-    if (currentProfile?.role === "learner" && Number(String(currentProfile?.grade||"").replace(/[^0-9]/g,"")) !== Number(String(grade||"").replace(/[^0-9]/g,""))) {
-      status.textContent = "Your selected grade does not match your learner profile. Contact the tuition administrator.";
+    const question = $("somaPortalQuestion")?.value.trim() || "";
+    const grade = $("somaPortalGrade")?.value || "";
+    const subject = $("somaPortalSubject")?.value || "";
+    const language = $("somaPortalLanguage")?.value || "Auto";
+    const status = $("somaPortalStatus");
+    const send = $("somaPortalSend");
+    if (!question || !send || send.disabled) return;
+    if (!currentUser || !hasAcademyAccess()) {
+      status.textContent = "Please sign in with an enrolled Academy account before using SOMA AI.";
+      return;
+    }
+    const learnerGrade = Number(String(currentProfile?.grade || "").replace(/[^0-9]/g, ""));
+    if (currentProfile?.role === "learner" && learnerGrade !== Number(String(grade).replace(/[^0-9]/g, ""))) {
+      status.textContent = "Your selected grade does not match your registered learner profile.";
       return;
     }
     const { data: sessionData } = await client.auth.getSession();
     const token = sessionData?.session?.access_token;
-    if (!token) { status.textContent = "Your session has expired. Please sign in again."; return; }
-    addAiTutorMessage("user", question);
-    $("aiTutorQuestion").value = "";
+    if (!token) { status.textContent = "Your sign-in session has expired. Please sign in again."; return; }
+    addSomaPortalMessage("user", question);
+    $("somaPortalQuestion").value = "";
     send.disabled = true;
-    $("aiTutorQuestion").disabled = true;
-    status.textContent = "Your AI Tutor is preparing an explanation…";
-    const pending = addAiTutorMessage("assistant", "Thinking through your question…");
+    $("somaPortalQuestion").disabled = true;
+    status.textContent = "SOMA AI is preparing your explanation…";
+    const pending = addSomaPortalMessage("assistant", "Thinking through your question…");
+    const previous = somaPortalHistory.slice(-8);
+    somaPortalHistory.push({ role: "user", text: question });
     try {
-      const response = await fetch("/.netlify/functions/tuition-ai-tutor", {
+      const response = await fetch("https://hqbqhnhgrgfxpedjzmnm.supabase.co/functions/v1/soma-ai-chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
-        body: JSON.stringify({ question, grade, subject })
+        headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization": "Bearer " + token },
+        body: JSON.stringify({ message: question, history: previous, audience: ["learner","teacher","admin"].includes(currentProfile?.role) ? (currentProfile.role === "admin" ? "teacher" : currentProfile.role) : "visitor", grade, subject, language, portal: true })
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "The AI Tutor could not answer just now.");
-      if (pending) pending.querySelector(".ai-message-bubble").textContent = result.answer;
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "SOMA AI could not answer just now. Please try again.");
+      const answer = typeof result.answer === "string" ? result.answer : "Please try asking in another way.";
+      if (pending) pending.querySelector(".ai-message-bubble").textContent = answer;
+      somaPortalHistory.push({ role: "model", text: answer });
+      if (somaPortalHistory.length > 16) somaPortalHistory.splice(0, somaPortalHistory.length - 16);
       status.textContent = "Explanation ready. Ask a follow-up or try a practice question.";
     } catch (error) {
       if (pending) pending.querySelector(".ai-message-bubble").textContent = error.message || "Something went wrong. Please try again.";
-      status.textContent = /usage or billing limit/i.test(error.message || "") ? "AI Tutor is temporarily unavailable. Continue learning with the free Study tools." : "Your question was not completed. Try the free Study tools while we check the AI service.";
+      if (somaPortalHistory.at(-1)?.role === "user") somaPortalHistory.pop();
+      status.textContent = "Your question was not completed. Please try again in a moment.";
     } finally {
       send.disabled = false;
-      $("aiTutorQuestion").disabled = false;
-      $("aiTutorQuestion").focus();
+      $("somaPortalQuestion").disabled = false;
+      $("somaPortalQuestion").focus();
     }
   });
 
@@ -1591,8 +1551,6 @@ function addAiTutorMessage(role, message) {
       $("portalSignOut").hidden = true;
       $("portalSignIn").hidden = false;
       $("portalRegister").hidden = false;
-      $("aiTutorGuestActions").hidden = false;
-       clearVoiceTutorSession();
       setRoleNavigation("learner");
       applyGradeAccess();
       await loadLearnerProgress();
@@ -1620,9 +1578,7 @@ function addAiTutorMessage(role, message) {
     showPage("dashboard");
     $("portalSignIn").hidden = true;
     $("portalRegister").hidden = true;
-    $("aiTutorGuestActions").hidden = true;
-     updateVoiceTutorAccess();
-    syncAiTutorGrade();
+    syncSomaPortalGrade();
     applyGradeAccess();
     await loadAssignments();
     await loadLearnerProgress();
@@ -1662,5 +1618,6 @@ function addAiTutorMessage(role, message) {
 })();
 </script>
 
-  <script src="/assets/js/soma-ai-chat.js" defer></script>
+  <script>window.SOMA_AI_DISABLE_FLOATING = true;</script>
+<script src="/assets/js/soma-ai-chat.js" defer></script>
 </body></html>
