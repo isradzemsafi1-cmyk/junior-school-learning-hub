@@ -19,9 +19,9 @@ Use the following nine learning areas as the coverage checklist for each of Grad
 ## What the repository inventory currently indicates
 
 - The learner-centre quiz bank has a substantial Grade 7 question-file structure across the nine learning areas.
-- Grade 8 and Grade 9 have subject-organised content folders, but the inspected repository inventory did not show the same `questions.json` file pattern as Grade 7. Inspect their manifests and actual data before declaring quiz coverage complete.
+- Grade 8 and Grade 9 have subject-organised term JSON question banks for all nine learning areas. These files use `term_1.json`, `term_2.json` and `term_3.json` rather than the Grade 7 topic-folder `questions.json` pattern. The schema adapter is intended to normalise the different formats. The existence of files does not prove question quality: sample inspection found generic filler options and explanations in parts of the Grade 8 and Grade 9 banks, so teacher review and quality filtering are essential before broad promotion.
 - A Grade 8 Mathematics learning-library page exists.
-- A Grade 9 learning-library page exists and its visible introduction lists only Mathematics, Integrated Science, Pre-Technical Studies and Agriculture. It explicitly says more topics will be added.
+- The Grade 9 paid learner-library page previously loaded four learning areas. The development branch now extends its server-served, entitlement-protected content to all nine learning areas. The existing login, payment and entitlement function remains unchanged; the expanded content must still be tested in a preview.
 - A detailed Grade 7 learning-library page exists.
 - Grade 7, Grade 8 and Grade 9 teacher-resource folders contain substantial material. File counts are not equivalent to unique, current, curriculum-verified resources.
 - The repository inventory did not show Grade 10, Grade 11 or Grade 12 learning-library directories. Do not advertise these as complete learner libraries until the actual curriculum and resources are built and reviewed.
