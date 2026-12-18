@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
 
+# Do not request indexing of private application and administrative routes.
+# These rules are not access controls; authentication and server-side authorisation remain mandatory.
+Disallow: /admin/
+Disallow: /learner-centre/my-progress
+Disallow: /digital-school-centre/v6/app/
+Disallow: /netlify/functions/
+Disallow: /.netlify/
+
 Sitemap: https://juniorschoollearninghub.co.ke/sitemap.xml
