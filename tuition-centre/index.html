@@ -1640,8 +1640,8 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       host.replaceChildren();
       const widget = document.createElement("elevenlabs-convai");
       widget.setAttribute("signed-url", result.signed_url);
-      const learnerName = String(currentProfile?.full_name || currentUser?.user_metadata?.full_name || "Learner").trim().split(/\s+/)[0] || "Learner";
-      const learnerGrade = String(result.grade || currentProfile?.grade || "your registered grade");
+      const learnerName = String(currentProfile?.full_name || currentUser?.user_metadata?.full_name || "there").trim().split(/\s+/)[0] || "there";
+      const learnerGrade = String(result.grade || currentProfile?.grade || "not specified");
       widget.setAttribute("dynamic-variables", JSON.stringify({ learner_name: learnerName, learner_grade: learnerGrade, user_role: String(result.role || currentProfile?.role || "member") }));
       host.appendChild(widget);
       status.textContent = "Your secure voice tutor is ready. Open the tutor control and allow microphone access when prompted.";
