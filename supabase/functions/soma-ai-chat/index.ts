@@ -23,7 +23,6 @@ function normaliseGrade(value: unknown): string {
   const match = String(value ?? "").trim().replace(/\s+/g, " ").match(/^(?:(?:grade|gr|g)\.?[\s\-_:]*)?0*(1[0-2]|[1-9])$/i);
   return match ? `Grade ${Number(match[1])}` : "";
 }
-const STAFF_ROLES = new Set(["teacher", "admin", "parent"]);
 
 type CallerProfile = { userId: string; role: string; grade: string };
 type AuthResult = { ok: true; profile: CallerProfile } | { ok: false; status: 401 | 403 | 503; error: string };
