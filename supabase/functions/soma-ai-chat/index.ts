@@ -63,7 +63,7 @@ async function authenticateCaller(request: Request): Promise<AuthResult> {
     const row = Array.isArray(rows) ? rows[0] : null;
     if (!row) return { ok: false, status: 403, error: "Complete your Academy learner profile before using SOMA AI." };
 
-    // A missing role is the unprivileged learner default; any unknown role is refused.
+    // A missing role is the unprivileged learner default; all other roles come from the verified profile.
     const trimmedRole = typeof row.role === "string" ? row.role.trim().toLowerCase() : "";
     const rawRole = !trimmedRole || trimmedRole === "student" || trimmedRole === "pupil" ? "learner" : trimmedRole;
     const grade = normaliseGrade(row.grade);
