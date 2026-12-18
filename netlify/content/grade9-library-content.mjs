@@ -4,7 +4,63 @@ export default [
   {
     "subject": "Mathematics",
     "notes": "<h2>Topic: Linear equations and graphs</h2><p><b>Learning outcomes:</b> Solve linear equations in one unknown, determine gradient, interpret coordinates and relate a linear equation to its graph.</p><h3>1. Linear equations</h3><p>A linear equation has a variable whose highest power is one. Solving an equation means finding the value that makes both sides equal. Apply the same operation to both sides to maintain equality.</p><div class=\"example\"><b>Worked example:</b> 3x + 5 = 20<br>Subtract 5 from both sides: 3x = 15. Divide by 3: x = 5. Check: 3(5) + 5 = 20.</div><h3>2. Coordinates</h3><p>A point is written as (x, y). The first value is the horizontal coordinate and the second is the vertical coordinate. Begin at the origin (0,0), move horizontally, then vertically.</p><h3>3. Gradient</h3><p>Gradient measures the steepness and direction of a straight line. It is calculated as change in vertical coordinate divided by change in horizontal coordinate.</p><div class=\"example\"><b>Worked example:</b> For points (1,2) and (3,6), gradient = (6 − 2)/(3 − 1) = 4/2 = 2.</div><h3>4. Interpreting y = mx + c</h3><p>In y = mx + c, m represents the gradient and c is the y-intercept, where the line crosses the vertical axis.</p><h3>Practice</h3><ol><li>Solve 4x − 7 = 13.</li><li>Find the gradient between (2,3) and (4,9).</li><li>State the gradient and y-intercept of y = 3x + 2.</li></ol>",
-    "quiz": []
+    "quiz": [
+      {
+        "q": "Solve 4x − 7 = 13.",
+        "o": [
+          "x = 3",
+          "x = 4",
+          "x = 5",
+          "x = 6"
+        ],
+        "a": 2,
+        "e": "Add 7 to both sides: 4x = 20. Divide by 4 to obtain x = 5."
+      },
+      {
+        "q": "Find the gradient of the line through (2, 3) and (4, 9).",
+        "o": [
+          "2",
+          "3",
+          "4",
+          "6"
+        ],
+        "a": 1,
+        "e": "Gradient = change in y ÷ change in x = (9 − 3) ÷ (4 − 2) = 6 ÷ 2 = 3."
+      },
+      {
+        "q": "In y = 3x + 2, what is the y-intercept?",
+        "o": [
+          "−3",
+          "2",
+          "3",
+          "5"
+        ],
+        "a": 1,
+        "e": "In y = mx + c, c is the y-intercept. Here c = 2."
+      },
+      {
+        "q": "Which ordered pair lies on the line y = 2x + 1?",
+        "o": [
+          "(1, 2)",
+          "(2, 5)",
+          "(3, 5)",
+          "(4, 7)"
+        ],
+        "a": 1,
+        "e": "For x = 2, y = 2(2) + 1 = 5, so (2, 5) lies on the line."
+      },
+      {
+        "q": "A line rises 8 units while moving 4 units to the right. What is its gradient?",
+        "o": [
+          "1/2",
+          "2",
+          "4",
+          "8"
+        ],
+        "a": 1,
+        "e": "Gradient = rise ÷ run = 8 ÷ 4 = 2."
+      }
+    ]
   },
   {
     "subject": "Integrated Science",
