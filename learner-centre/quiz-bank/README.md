@@ -13,3 +13,7 @@ Schema compatibility:
 - Load js/quiz-schema-adapter.js before passing mixed-grade records to a shared quiz interface.
 
 Release caution: this is a working draft. Subject teachers should verify accuracy, answer keys, explanations, curriculum coverage and repeated items before learner release. This repository change does not replace the existing quiz engine, learner login, M-Pesa payment flow, saved attempts, or Arena League.
+
+
+## Quality-control warning (2026-12-18)
+A spot-check of Grade 8 English and Mathematics and Grade 9 English term files found repeated generic answer options and explanations in some records (for example, options that tell learners to ignore context or use an unrelated method). The quiz schema adapter rejects several known filler patterns, but this is not a complete pedagogical quality review. Do not advertise the raw bank as fully teacher-verified. Before learner-facing release, run a full scan for generic distractors, duplicate questions, weak explanations, incorrect answer keys and curriculum mismatch, then have subject teachers review flagged items.
