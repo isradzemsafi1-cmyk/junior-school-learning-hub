@@ -23,9 +23,9 @@ function normaliseGrade(value: unknown): string {
   const match = String(value ?? "").trim().replace(/\s+/g, " ").match(/^(?:(?:grade|gr|g)\.?[\s\-_:]*)?0*(1[0-2]|[1-9])$/i);
   return match ? `Grade ${Number(match[1])}` : "";
 }
-const STAFF_ROLES = new Set(["teacher", "admin"]);
+const STAFF_ROLES = new Set(["teacher", "admin", "parent"]);
 
-type CallerProfile = { userId: string; role: "learner" | "teacher" | "admin"; grade: string };
+type CallerProfile = { userId: string; role: string; grade: string };
 type AuthResult = { ok: true; profile: CallerProfile } | { ok: false; status: 401 | 403 | 503; error: string };
 
 // Verifies the caller's Supabase session and loads their own tuition_profiles row with
@@ -67,15 +67,14 @@ async function authenticateCaller(request: Request): Promise<AuthResult> {
     // A missing role is the unprivileged learner default; any unknown role is refused.
     const trimmedRole = typeof row.role === "string" ? row.role.trim().toLowerCase() : "";
     const rawRole = !trimmedRole || trimmedRole === "student" || trimmedRole === "pupil" ? "learner" : trimmedRole;
-    if (STAFF_ROLES.has(rawRole)) {
-      return { ok: true, profile: { userId, role: rawRole as "teacher" | "admin", grade: "" } };
-    }
-    if (rawRole !== "learner") return { ok: false, status: 403, error: "Your account role is not permitted to use SOMA AI." };
     const grade = normaliseGrade(row.grade);
-    if (!grade) {
+    // Every authenticated Academy profile may use SOMA AI. Learners must have
+    // a valid grade; parents, teachers, administrators and other account roles
+    // may choose a grade for the question or ask general education questions.
+    if (rawRole === "learner" && !grade) {
       return { ok: false, status: 403, error: "Your learner profile needs a valid Grade 1–12 before you can use SOMA AI." };
     }
-    return { ok: true, profile: { userId, role: "learner", grade } };
+    return { ok: true, profile: { userId, role: rawRole, grade } };
   } catch {
     return { ok: false, status: 503, error: "SOMA AI could not verify your account just now. Please try again." };
   }
@@ -167,7 +166,7 @@ Deno.serve(async (request: Request) => {
   }
   // Audience and learner grade are derived from the verified profile, not the request body.
   // Teachers/admins may choose any Grade 1–12 to prepare resources for.
-  const audience = caller.role === "learner" ? "learner" : "teacher";
+  const audience = caller.role;
   const requestedGrade = normaliseGrade(payload.grade);
   const grade = caller.role === "learner" ? caller.grade : requestedGrade;
   const language = ["English", "Kiswahili", "Auto"].includes(String(payload.language))
