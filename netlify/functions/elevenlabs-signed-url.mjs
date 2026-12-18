@@ -44,9 +44,8 @@ export default async (request) => {
     const profile = profiles?.[0];
     if (!profile) return json(403, { error: "Complete your learner profile before using voice tutoring." });
     const role = normaliseRole(profile.role);
-    if (role !== "learner") return json(403, { error: "Voice tutoring is currently available to learner accounts only." });
     const grade = normaliseGrade(profile.grade);
-    if (!grade) return json(403, { error: "Your learner profile must have a valid Grade 1–12 assignment." });
+    if (role === "learner" && !grade) return json(403, { error: "Your learner profile must have a valid Grade 1–12 assignment." });
 
     const elevenLabsKey = Netlify.env.get("ELEVENLABS_API_KEY");
     if (!elevenLabsKey) return json(503, { error: "Voice tutoring is not configured yet. Please use the text tutor while the academy administrator completes setup." });
@@ -63,7 +62,7 @@ export default async (request) => {
     }
     const payload = await signedUrlResponse.json();
     if (!payload?.signed_url || typeof payload.signed_url !== "string") return json(502, { error: "A secure voice session could not be created. Please use the text tutor." });
-    return json(200, { signed_url: payload.signed_url, grade });
+    return json(200, { signed_url: payload.signed_url, grade: grade || "not specified", role });
   } catch (error) {
     console.error("Voice tutor signed URL function failed:", error?.message || "unknown_error");
     return json(500, { error: "The Voice AI Tutor could not start. Please use the text tutor." });
