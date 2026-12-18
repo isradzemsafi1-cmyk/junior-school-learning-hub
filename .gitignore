@@ -1,2 +1,12 @@
-# Local Netlify folder
+# Netlify local state
 .netlify
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Local tooling and operating-system files
+.DS_Store
+Thumbs.db
+*.log
