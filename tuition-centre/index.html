@@ -188,10 +188,10 @@ body.academy-locked .layout{grid-template-columns:1fr}body.academy-locked .sideb
 
       <div class="panel" id="voiceTutorPanel" style="margin-bottom:15px">
     <div class="panelhead"><div><div class="eyebrow">SPEAK · LISTEN · LEARN</div><h3 style="margin-top:5px">SOMA AI Voice Tutor</h3></div><span class="tag">Voice learning</span></div>
-    <p class="muted">Have a spoken learning conversation with the SOMA AI Voice Tutor. Your learner account and grade are checked securely before a voice session can start.</p>
-    <div class="notice" style="margin:12px 0"><b>Privacy notice for learners</b><br>Your voice is processed live to provide the conversation. Voice recording storage is disabled in the tutor settings. Conversation transcripts may be retained for up to 30 days. Do not share passwords, phone numbers, home addresses or other private information. Learners under 18 should use the tutor with parent or guardian knowledge and follow school guidance. Read the <a href="/privacy-policy.html" target="_blank" rel="noopener">SOMA CBE Learning Hub Privacy Policy</a>.</div>
+    <p class="muted">Have a spoken learning conversation with SOMA AI Voice Tutor. Learners, teachers, parents, administrators and other signed-in JSLH account holders can use it.</p>
+    <div class="notice" style="margin:12px 0"><b>Privacy notice</b><br>Your voice is processed live to provide the conversation. Voice recording storage is disabled in the tutor settings. Conversation transcripts may be retained for up to 30 days. Do not share passwords, phone numbers, home addresses or other private information. Users under 18 should use the tutor with parent or guardian knowledge and follow school guidance. Read the <a href="/privacy-policy.html" target="_blank" rel="noopener">SOMA CBE Learning Hub Privacy Policy</a>.</div>
     <label class="check"><input type="checkbox" id="voiceTutorConsent"><span>I have read this notice and understand how the SOMA AI Voice Tutor processes conversations. If I am under 18, I will use it with parent or guardian knowledge.</span></label>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" type="button" id="voiceTutorStart" disabled>Start SOMA AI Voice Tutor</button><span class="muted" id="voiceTutorStatus" role="status" aria-live="polite">Sign in with an eligible learner account to begin.</span></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" type="button" id="voiceTutorStart" disabled>Start SOMA AI Voice Tutor</button><span class="muted" id="voiceTutorStatus" role="status" aria-live="polite">Sign in to your JSLH account to begin.</span></div>
     <div id="voiceTutorWidgetHost" style="min-height:10px;margin-top:12px"></div>
    </div>
 <div class="grid two">
@@ -852,9 +852,11 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
   function hasAcademyAccess() {
     if (!currentUser || !currentProfile) return false;
     const role = normaliseAcademyRole(currentProfile.role);
-    if (role === "admin" || role === "teacher") return true;
-    const grade = normaliseAcademyGrade(currentProfile.grade);
-    return role === "learner" && Boolean(grade) && Boolean(String(currentProfile.full_name || "").trim());
+    if (!String(currentProfile.full_name || "").trim()) return false;
+    if (role === "learner") return Boolean(normaliseAcademyGrade(currentProfile.grade));
+    // Any other authenticated Academy role (parent, teacher, admin or future
+    // account type) may use the learning tutor without needing a learner grade.
+    return true;
   }
   function setAcademyLocked(locked) { document.body.classList.toggle("academy-locked", Boolean(locked)); }
 
@@ -1606,19 +1608,21 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
     const button = $("voiceTutorStart"), consent = $("voiceTutorConsent"), status = $("voiceTutorStatus");
     if (!button || !consent || !status) return;
     const grade = Number(String(currentProfile?.grade || "").replace(/[^0-9]/g, ""));
-    voiceTutorEligible = Boolean(currentUser && (currentProfile?.role || "learner") === "learner" && grade >= 1 && grade <= 12);
+    const role = String(currentProfile?.role || "learner").toLowerCase();
+    const validLearnerGrade = role !== "learner" || (grade >= 1 && grade <= 12);
+    voiceTutorEligible = Boolean(currentUser && currentProfile && validLearnerGrade);
     button.disabled = !voiceTutorEligible || !consent.checked;
-    if (!currentUser) status.textContent = "Please sign in with your learner account to use SOMA AI voice tutoring.";
-    else if ((currentProfile?.role || "learner") !== "learner") status.textContent = "SOMA AI Voice tutoring is currently available to learner accounts only. The text tutor remains available where authorised.";
-    else if (grade < 1 || grade > 12) status.textContent = "Your learner profile needs a valid Grade 1–12 assignment. Contact the academy administrator.";
-    else status.textContent = consent.checked ? "Your learner account is eligible. Select Start SOMA AI Voice Tutor." : "Read the privacy notice and tick the acknowledgement to continue.";
+    if (!currentUser) status.textContent = "Sign in to your JSLH account to use SOMA AI Voice Tutor.";
+    else if (!currentProfile) status.textContent = "Your account profile could not be verified. Please refresh or contact support.";
+    else if (!validLearnerGrade) status.textContent = "Your learner profile needs a valid Grade 1–12 assignment. Contact the academy administrator.";
+    else status.textContent = consent.checked ? "Your account is eligible. Select Start SOMA AI Voice Tutor." : "Read the privacy notice and tick the acknowledgement to continue.";
   }
   $("voiceTutorConsent")?.addEventListener("change", updateVoiceTutorAccess);
   $("voiceTutorStart")?.addEventListener("click", async () => {
     const button = $("voiceTutorStart"), status = $("voiceTutorStatus"), host = $("voiceTutorWidgetHost");
     if (!voiceTutorEligible || !$("voiceTutorConsent")?.checked) { updateVoiceTutorAccess(); return; }
     button.disabled = true;
-    status.textContent = "Verifying your learner session and preparing a secure voice connection…";
+    status.textContent = "Verifying your account and preparing a secure voice connection…";
     try {
       const { data: sessionData } = await client.auth.getSession();
       const token = sessionData?.session?.access_token;
@@ -1638,7 +1642,7 @@ function demoSubmit(){alert('Please sign in and select an assignment before subm
       widget.setAttribute("signed-url", result.signed_url);
       const learnerName = String(currentProfile?.full_name || currentUser?.user_metadata?.full_name || "Learner").trim().split(/\s+/)[0] || "Learner";
       const learnerGrade = String(result.grade || currentProfile?.grade || "your registered grade");
-      widget.setAttribute("dynamic-variables", JSON.stringify({ learner_name: learnerName, learner_grade: learnerGrade }));
+      widget.setAttribute("dynamic-variables", JSON.stringify({ learner_name: learnerName, learner_grade: learnerGrade, user_role: String(result.role || currentProfile?.role || "member") }));
       host.appendChild(widget);
       status.textContent = "Your secure voice tutor is ready. Open the tutor control and allow microphone access when prompted.";
     } catch (error) {

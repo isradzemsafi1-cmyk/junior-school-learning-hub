@@ -6,8 +6,8 @@
 - AI gateway: Supabase Edge Function soma-ai-chat.
 - Gemini model: gemini-3.5-flash-lite (fixed in the Edge Function).
 - API key: server-side Supabase Edge Function secret GEMINI_API_KEY.
-- The portal sends a Supabase session token. The Edge Function verifies the token and reads the caller's own tuition_profiles row under RLS. Learners must use their registered Grade 1–12; teacher/admin roles are checked against the stored profile.
-- Public website chat is available to visitors, learners, teachers and parents. Portal chat requires an enrolled Academy account.
+- The portal sends a Supabase session token. The Edge Function verifies the token and reads the caller's own tuition_profiles row under RLS. All authenticated account roles may use the portal tutor; learner accounts must have their registered Grade 1–12, while parents, teachers, administrators and future account types may choose a grade for a question or ask general education questions.
+- The portal text tutor and voice tutor are available to all signed-in JSLH account holders with a verified profile. The public floating assistant remains separate and follows its own current authentication flow.
 - Chat history stays in page memory only; no transcripts are saved by the widget or portal tutor.
 
 ## One-time owner setup
@@ -24,7 +24,7 @@
 - Google may use free-tier content to improve its products. The chat window warns visitors not to submit personal or confidential information.
 - Best-effort in-memory throttling allows 10 requests per minute per observed client IP per function instance; it is not a global abuse-prevention guarantee.
 - The function restricts allowed origins, request size, history length and response size. The Gemini key stays server-side.
-- Portal requests additionally verify the Supabase access token and learner grade server-side. No service-role or secret Supabase key is exposed to the browser.
+- Portal requests additionally verify the Supabase access token and account role server-side. Learner grade is enforced server-side; other verified roles may select a grade or ask general questions. No service-role or secret Supabase key is exposed to the browser.
 - The browser Supabase publishable key is public by design, not a service-role or secret key.
 
 ## Deployment
