@@ -4,6 +4,7 @@ const A=require("../dashboard-access.js");
 test("school leaders receive administrative and academic workspaces",()=>{
  assert.equal(A.roleGroup("school_owner"),"school");
  assert.ok(A.allowedLinks("headteacher").includes("./team.html"));
+ assert.ok(A.allowedLinks("headteacher").includes("./kjsea-results.html"));
  assert.ok(A.allowedLinks("administrator").includes("./operations.html"));
 });
 test("teachers receive only teaching and assessment workspaces",()=>{
