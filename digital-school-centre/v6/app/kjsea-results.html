@@ -41,14 +41,14 @@
 
  <section id="individualPane" class="panel">
   <div class="row"><h2>Individual KJSEA analysis</h2><span class="pill neutral">No aggregate score</span></div>
-  <div class="grid">
+  <div class="grid no-print">
    <div class="field"><label>Learner name</label><input id="learnerName" placeholder="Enter learner name"></div>
    <div class="field"><label>Admission number (optional)</label><input id="admissionNumber" placeholder="Optional"></div>
    <div class="field"><label>Assessment year</label><select id="assessmentYear"><option>2026</option><option>2025</option></select></div>
   </div>
-  <h3>Subject performance levels</h3><p class="muted">Select the exact level shown on the official KJSEA result. Blank means no result was entered.</p>
-  <div id="subjectFields" class="subject-grid"></div>
-  <h3>Official pathway strength scores (optional)</h3><p class="muted">Enter these only if the 0–75 values appear on the official KNEC learner report. SOMA will rank them only when all three values are provided.</p>
+  <h3 class="no-print">Subject performance levels</h3><p class="muted no-print">Select the exact level shown on the official KJSEA result. Blank means no result was entered.</p>
+  <div id="subjectFields" class="subject-grid no-print"></div>
+  <h3 class="no-print">Official pathway strength scores (optional)</h3><p class="muted no-print">Enter these only if the 0–75 values appear on the official KNEC learner report. SOMA will rank them only when all three values are provided.</p>
   <div class="grid">
    <div class="field"><label>STEM score (0–75)</label><input id="score-stem" type="number" min="0" max="75" step="0.1" placeholder="From KNEC report"></div>
    <div class="field"><label>Social Sciences score (0–75)</label><input id="score-socialSciences" type="number" min="0" max="75" step="0.1" placeholder="From KNEC report"></div>
