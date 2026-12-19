@@ -70,7 +70,7 @@ body:not(.teacher-authorized) .wrap{display:none!important}
 <div class="status" id="status" aria-live="polite">Sign in with an authorised teacher account to use AI generation.</div>
 </section>
 <section class="panel">
-<div class="preview-head"><div><h2>2. Document preview</h2><small id="previewSub">Your generated document will appear here.</small></div><div class="actions no-print" style="margin:0"><button class="btn secondary" id="editDoc" disabled>Edit document</button><button class="btn" id="refineDoc" disabled>✨ Refine to final document</button><button class="btn secondary" id="word" disabled>Download Word</button><button class="btn secondary" id="pdf" disabled>Save PDF / Print</button></div></div>
+<div class="preview-head"><div><h2>2. Document preview</h2><small id="previewSub">Your generated document will appear here.</small></div><div class="actions no-print" style="margin:0"><button class="btn secondary" id="editDoc" disabled>Edit document</button><button class="btn" id="refineDoc" disabled>✨ Refine to final document</button><button class="btn secondary" id="word" disabled>Download DOCX</button><button class="btn secondary" id="pdf" disabled>Save PDF / Print</button></div></div>
 <div class="paper" id="paper"><div class="empty">✨<br><strong>Your professional document will appear here.</strong><br>Complete the details and select Generate.</div></div>
 </section>
 </div>
@@ -308,7 +308,14 @@ $("generate").addEventListener("click",async()=>{
  }
  finally{btn.disabled=false;btn.textContent="✨ Generate document with AI";}
 });
-$("word").addEventListener("click",()=>{if(!generated)return;const html='<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;color:#202b3d;line-height:1.5}.brand{text-align:center;border-bottom:2px solid #1d4e89;padding:12px}.brand strong{display:block;color:#173b70;font-size:18px}h1{text-align:center;color:#15376c}h2{color:#174d80;border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%;font-size:10pt}td,th{border:1px solid #999;padding:6px;vertical-align:top}th{background:#eaf1f8}</style></head><body>'+$("paper").innerHTML+'</body></html>';const blob=new Blob([html],{type:"application/msword"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(generatedTitle.replace(/[^a-z0-9]+/gi,"-").toLowerCase()||"teacher-document")+".doc";a.click();URL.revokeObjectURL(url);});
+$("word").addEventListener("click",()=>{
+ if(!generated)return;
+ if(!window.SOMA_DOCX_EXPORT){status("The DOCX exporter did not load. Refresh the page and try again.","error");return;}
+ try{
+  window.SOMA_DOCX_EXPORT.downloadFromElement($("paper"),generatedTitle);
+  status("A genuine editable .docx document has been created on your device. No document content was sent to a conversion service.","success");
+ }catch(e){status("DOCX export failed: "+e.message,"error");}
+});
 $("pdf").addEventListener("click",()=>window.print());
 
 $("editDoc").addEventListener("click",()=>{isDocumentEditable=!isDocumentEditable;$("paper").contentEditable=String(isDocumentEditable);$("editDoc").textContent=isDocumentEditable?"Finish editing":"Edit document";status(isDocumentEditable?"Edit the document directly in the preview. Finish editing before refining or exporting.":"Your edits remain in the preview and are included in exports.","success");});
@@ -343,4 +350,5 @@ sb.auth.onAuthStateChange((_event,session)=>setTimeout(()=>verifyTeacherAccess(s
 </script>
 <script src="/teacher-document-studio/curriculum-library.js"></script>
 <script src="/assets/js/site-activity-tracker.js" defer></script>
+<script src="/teacher-document-studio/docx-export.js"></script>
 </body></html>
