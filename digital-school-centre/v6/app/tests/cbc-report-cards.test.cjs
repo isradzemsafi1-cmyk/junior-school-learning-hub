@@ -28,7 +28,7 @@ test("issues overall mean only when every configured numeric learning area is co
   const card = Cards.buildReportCard(row, context([row]), CBC);
   assert.equal(card.overallComplete, true);
   assert.equal(card.overallMean, 70);
-  assert.equal(card.overallAchievement.code, "ME2");
+  assert.equal(card.overallAchievement.code, "ME1");
   assert.equal(card.issuedFromFinalisedAssessment, true);
 });
 
