@@ -46,3 +46,16 @@ A Supabase-connected client entry point (`app/live.html`) and migration `003_v62
 - Full live UI integration and PDF report-card renderer
 - Teacher/class assignment scoping and availability/qualification constraints in the scheduler service
 - Two-tenant penetration/RLS tests, audit coverage, backup/restore and privacy review
+
+
+## 2026-12-19 — CBE report-card renderer added
+
+- Added a browser-side report-card renderer to the V7 CBC/CBE analytics workbench.
+- Report cards can be previewed for any assessment, but printing / issuing is enabled only for approved or locked assessments.
+- Missing numeric components are shown as incomplete and are never converted to zero.
+- Rubric, descriptor, portfolio and competency evidence remains qualitative; it is not forced into percentages.
+- The merit list includes only learners with complete comparable numeric results across every configured learning area; ties share positions.
+- PDF output uses the browser print dialog; editable DOCX export uses the local OOXML exporter.
+- No schema migration, new table, server write, payment change or production learner-data migration is part of this renderer.
+
+**Production gate remains:** V7 must continue to use a separate development Supabase project with fictional test data until school-role RLS, two-tenant isolation, audit, backup/restore, privacy and end-to-end tests are completed and the owner approves the production data plan.
