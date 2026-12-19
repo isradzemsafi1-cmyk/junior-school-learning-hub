@@ -7,6 +7,9 @@ on:
       - "netlify/functions/teacher-curriculum-*.mjs"
       - "netlify/functions/teacher-document-generate.mjs"
       - "netlify/functions/teacher-document-refine.mjs"
+      - "digital-school-centre/v6/app/kjsea-*"
+      - "digital-school-centre/v6/app/tests/kjsea-engine.test.mjs"
+      - "digital-school-centre/v6/app/v7.html"
       - ".github/workflows/teacher-curriculum-studio.yml"
   push:
     branches:
@@ -17,6 +20,9 @@ on:
       - "teacher-document-studio/**"
       - "netlify/functions/teacher-curriculum-*.mjs"
       - "netlify/functions/teacher-document-generate.mjs"
+      - "digital-school-centre/v6/app/kjsea-*"
+      - "digital-school-centre/v6/app/tests/kjsea-engine.test.mjs"
+      - "digital-school-centre/v6/app/v7.html"
       - ".github/workflows/teacher-curriculum-studio.yml"
 
 permissions:
@@ -39,10 +45,14 @@ jobs:
           node --check netlify/functions/teacher-document-refine.mjs
           node --check teacher-document-studio/docx-export.js
           node --check teacher-document-studio/scheme-to-lesson.js
+          node --check digital-school-centre/v6/app/kjsea-engine.js
+          node --check digital-school-centre/v6/app/kjsea-results.js
       - name: Test genuine DOCX package generation
         run: node --test teacher-document-studio/tests/docx-export.test.mjs
       - name: Test scheme-to-lesson automation
         run: node --test teacher-document-studio/tests/scheme-to-lesson.test.mjs
+      - name: Test KJSEA rules and CSV analysis
+        run: node --test digital-school-centre/v6/app/tests/kjsea-engine.test.mjs
       - name: Check inline Teacher Studio JavaScript syntax
         run: |
           node --input-type=module <<'NODE'

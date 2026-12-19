@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOMA KJSEA Results & Pathway Guidance</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script src="./kjsea-engine.js"></script>
+<script src="/teacher-document-studio/docx-export.js"></script>
+<style>
+:root{font-family:Inter,system-ui,Arial,sans-serif;color:#17243b;background:#f3f6fb;--blue:#2457d6;--navy:#10213d;--line:#e1e8f1;--muted:#6b7890}
+*{box-sizing:border-box}body{margin:0}header{background:var(--navy);color:#fff;padding:16px 4vw;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:19px;margin:0}header small{display:block;color:#d5e2f7;margin-top:3px}.wrap{max-width:1450px;margin:22px auto;padding:0 15px}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:14px;box-shadow:0 4px 16px #10213d08}.hidden{display:none!important}.notice{padding:13px;background:#fff7e5;border:1px solid #f0dfb7;border-radius:10px;color:#73520b;font-size:12px;line-height:1.6;margin-bottom:13px}.notice.blue{background:#edf4ff;border-color:#d6e4fb;color:#25466e}.row,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:10px;font-weight:800;color:#65738a;text-transform:uppercase}.field select,.field input,.field textarea{padding:10px;border:1px solid #cbd6e5;border-radius:8px;font:inherit;background:#fff;min-width:0;width:100%}.field textarea{min-height:140px;resize:vertical}.btn{border:0;border-radius:8px;padding:10px 13px;background:var(--blue);color:white;font-weight:750;cursor:pointer;text-decoration:none;font-size:12px}.btn.alt{background:#eaf0fa;color:#26436f}.btn:disabled{opacity:.5;cursor:not-allowed}.muted,.status{font-size:12px;color:var(--muted);line-height:1.5}.status{white-space:pre-wrap;margin-top:8px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tab{border:1px solid #cbd6e5;background:#fff;color:#315071;border-radius:20px;padding:9px 13px;font-weight:750;font-size:12px;cursor:pointer}.tab.active{background:#173c69;color:#fff;border-color:#173c69}.metricgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:13px 0}.metric{background:#f7f9fd;border:1px solid #e5ebf3;border-radius:10px;padding:12px}.metric small{font-size:10px;color:#748198;font-weight:800;text-transform:uppercase}.metric strong{display:block;font-size:23px;margin-top:4px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin-top:10px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 10px;border-bottom:1px solid #edf1f6;text-align:left;vertical-align:top}th{background:#f5f8fc;color:#596982;text-transform:uppercase;font-size:10px;white-space:nowrap}.pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#eaf5ee;color:#176b43;font-size:10px;font-weight:800}.pill.neutral{background:#edf2f8;color:#52637b}.auth{max-width:550px;margin:45px auto}.auth input{width:100%;padding:11px;border:1px solid #cbd6e5;border-radius:8px;margin:5px 0 12px}.report{background:#fff;border:1px solid #dfe7f1;border-radius:12px;padding:18px;margin-top:14px}.report h2{margin-top:0;color:#183e70}.report h3{font-size:14px;color:#244a73;margin:18px 0 7px}.scorecard{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.scorecard div{background:#f5f8fc;border:1px solid #e5ebf3;padding:10px;border-radius:9px}.scorecard b{display:block;font-size:19px}.empty{padding:18px;text-align:center;color:#77849a;background:#f8faff;border:1px dashed #d5dfeb;border-radius:9px;margin-top:10px}.small{font-size:11px;color:var(--muted)}.source-links{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}.source-links a{color:#2457c5}
+@media(max-width:650px){.wrap{padding:0 9px}.panel{padding:12px}header{padding:13px 12px}}
+@media print{header,.notice,.no-print,.tabs,#auth,#setup{display:none!important}body{background:white}.wrap{margin:0;padding:0;max-width:none}.panel,.report{box-shadow:none;border:0;break-inside:avoid}.report{padding:0}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>SOMA KJSEA Results & Pathway Guidance</h1><small id="schoolMeta">Secure school workspace · Local analysis</small></div>
+ <div class="row"><span id="who">Not signed in</span><a class="btn alt" href="./v7.html">V7 Home</a><button id="logout" class="btn alt hidden">Sign out</button></div>
+</header>
+<section id="auth" class="panel auth hidden">
+ <h2>Sign in to your school</h2><p class="muted">Use the same account as the Digital School Centre.</p>
+ <label>Email</label><input id="email" type="email" autocomplete="username">
+ <label>Password</label><input id="password" type="password" autocomplete="current-password">
+ <div class="actions"><button class="btn" id="signIn">Sign in</button><a class="btn alt" href="./account.html">Create account / reset password</a></div><div id="authMsg" class="status"></div>
+</section>
+<section id="setup" class="panel auth hidden"><h2>School access required</h2><p id="setupMsg" class="status"></p><a href="./live.html">Open school setup</a></section>
+
+<main id="app" class="wrap hidden">
+ <div class="notice"><b>Important KNEC rule:</b> KJSEA subject points are reported per subject and must not be added into one overall total. KNEC uses a separate statistical formula for pathway strength (0–75). SOMA does not reproduce or guess that formula. Enter pathway scores only when they are shown on the learner's official KNEC report.</div>
+ <div class="notice blue"><b>Privacy:</b> Individual marks and uploaded CSV data are processed in this browser session only. This tool does not upload learner results to Supabase or an AI service and does not save them to the server. The official KNEC regulations list 12 KJSEA subjects; leave any subject not shown on a learner's result blank.</div>
+ <section class="panel">
+  <div class="row"><div><h2 id="schoolName">School KJSEA Workspace</h2><p class="muted">Interpret subject performance, review official pathway-strength values and prepare learner guidance reports.</p></div><span class="pill">KNEC RULES · 2026</span></div>
+  <div class="tabs no-print">
+   <button class="tab active" data-tab="individual">Individual learner</button>
+   <button class="tab" data-tab="class">Class CSV analysis</button>
+  </div>
+ </section>
+
+ <section id="individualPane" class="panel">
+  <div class="row"><h2>Individual KJSEA analysis</h2><span class="pill neutral">No aggregate score</span></div>
+  <div class="grid no-print">
+   <div class="field"><label>Learner name</label><input id="learnerName" placeholder="Enter learner name"></div>
+   <div class="field"><label>Admission number (optional)</label><input id="admissionNumber" placeholder="Optional"></div>
+   <div class="field"><label>Assessment year</label><select id="assessmentYear"><option>2026</option><option>2025</option></select></div>
+  </div>
+  <h3 class="no-print">Subject performance levels</h3><p class="muted no-print">Select the exact level shown on the official KJSEA result. Blank means no result was entered.</p>
+  <div id="subjectFields" class="subject-grid no-print"></div>
+  <h3 class="no-print">Official pathway strength scores (optional)</h3><p class="muted no-print">Enter these only if the 0–75 values appear on the official KNEC learner report. SOMA will rank them only when all three values are provided.</p>
+  <div class="grid">
+   <div class="field"><label>STEM score (0–75)</label><input id="score-stem" type="number" min="0" max="75" step="0.1" placeholder="From KNEC report"></div>
+   <div class="field"><label>Social Sciences score (0–75)</label><input id="score-socialSciences" type="number" min="0" max="75" step="0.1" placeholder="From KNEC report"></div>
+   <div class="field"><label>Arts & Sports Science score (0–75)</label><input id="score-artsSportsScience" type="number" min="0" max="75" step="0.1" placeholder="From KNEC report"></div>
+  </div>
+  <div class="actions no-print" style="margin-top:14px">
+   <button class="btn" id="analyseSingle">Analyse learner</button>
+   <button class="btn alt" id="clearSingle">Clear form</button>
+  </div>
+  <div id="singleReport" class="report hidden"></div>
+  <div class="actions no-print hidden" id="singleActions">
+   <button class="btn" id="printSingle">Print / Save PDF</button>
+   <button class="btn alt" id="docxSingle">Download editable Word</button>
+  </div>
+ </section>
+
+ <section id="classPane" class="panel hidden">
+  <h2>Class KJSEA analysis</h2>
+  <p class="muted">Import a CSV using the SOMA template. Each subject is analysed separately; learners are not ranked by a sum of subject points.</p>
+  <div class="actions no-print">
+   <button class="btn alt" id="downloadTemplate">Download CSV template</button>
+   <label class="btn alt" for="csvFile">Choose CSV file</label><input id="csvFile" type="file" accept=".csv,text/csv" hidden>
+  </div>
+  <div class="field no-print" style="margin-top:10px"><label>Or paste CSV data</label><textarea id="csvText" placeholder="learner_name,admission_number,English,Kiswahili,Mathematics,..."></textarea></div>
+  <div class="actions no-print"><button class="btn" id="analyseClass">Analyse class</button><button class="btn alt" id="clearClass">Clear class data</button></div>
+  <div id="classMessage" class="status"></div>
+  <div id="classReport" class="report hidden"></div>
+  <div class="actions no-print hidden" id="classActions"><button class="btn" id="printClass">Print / Save PDF</button><button class="btn alt" id="docxClass">Download editable Word</button><button class="btn alt" id="exportClass">Export analysis CSV</button></div>
+ </section>
+
+ <section class="panel">
+  <h3>How to interpret this report</h3>
+  <ul class="muted">
+   <li>EE1–BE2 points describe achievement in each subject. They are not added into a learner aggregate.</li>
+   <li>KNEC regulations state that KJSEA summative results contribute 60%, Grade 7–8 school-based assessment 20%, and KPSEA 20% to the broader KJSEA score.</li>
+   <li>Pathway strength values are official KNEC statistical outputs. SOMA displays and compares values supplied by the user; it does not calculate them.</li>
+   <li>Pathway and career guidance must also consider learner interests, demonstrated talents, personality, subject-combination availability and school capacity.</li>
+   <li>This is an independent guidance tool, not a KNEC result slip, official placement decision or Ministry of Education service.</li>
+  </ul>
+  <div class="source-links">
+   <a href="https://www.knec.ac.ke/wp-content/uploads/2026/02/KJSEA-REGULATIONS.pdf" target="_blank" rel="noopener">KNEC KJSEA Regulations (2026)</a>
+   <a href="https://selection.education.go.ke/" target="_blank" rel="noopener">Official Grade 10 Selection Portal</a>
+   <a href="https://www.education.go.ke/" target="_blank" rel="noopener">Ministry of Education</a>
+  </div>
+ </section>
+</main>
+<script src="./kjsea-results.js"></script>
+</body>
+</html>
