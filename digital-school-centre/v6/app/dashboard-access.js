@@ -4,7 +4,7 @@ const LEADERS=["school_owner","director","headteacher","deputy_headteacher","dos
 const TEACHERS=["teacher","class_teacher"];
 const FAMILY=["parent","learner"];
 const LINKS={
- school:["./live.html","./team.html","./operations.html","./cbc-exam-centre.html","./cbc-analytics.html","./timetable.html"],
+ school:["./live.html","./team.html","./operations.html","./cbc-exam-centre.html","./cbc-analytics.html","./kjsea-results.html","./timetable.html"],
  teacher:["./cbc-exam-centre.html","./cbc-analytics.html","./timetable.html"],
  family:["./parent-progress.html"]
 };
