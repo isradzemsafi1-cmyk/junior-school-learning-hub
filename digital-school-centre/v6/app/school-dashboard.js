@@ -48,7 +48,8 @@ function renderShortcuts(){
   {href:"./timetable.html",title:"Timetable management",desc:"View and manage the school timetable and lesson allocations.",icon:"▦",groups:["school","teacher"]},
   {href:"./parent-progress.html",title:"Parent / learner progress",desc:"Open the authorised family progress workspace.",icon:"⌂",groups:["family"]}
  ];
- const visible=all.filter(item=>item.groups.includes(group));
+ const allowed=new Set(ACCESS.allowedLinks(membership.role));
+ const visible=all.filter(item=>allowed.has(item.href));
  $("shortcuts").innerHTML=visible.length?visible.map(x=>linkCard(x.href,x.title,x.desc,x.icon)).join(""):'<div class="empty">Your school role has no assigned Digital School Centre shortcuts. Contact the school administrator.</div>';
 }
 async function sessionChanged(session){
