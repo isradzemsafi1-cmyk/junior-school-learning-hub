@@ -63,7 +63,7 @@
       assessmentWeeks: f.assessmentWeeks || "",
       instructions: [
         "Prepare a lesson plan linked to this approved scheme entry.",
-        "Scheme week: " + (row.week || "not specified") + "; lesson: " + (row.lesson || "not specified") + ".",
+        "Week: " + (row.week || "not specified") + "; lesson: " + (row.lesson || "not specified") + ".",
         "Scheme topic: " + (row.topic || "not specified") + "; sub-topic: " + (row.subTopic || "not specified") + ".",
         "Preserve the supplied learning outcome exactly. Do not invent official KICD strands, codes, inquiry questions or assessment standards.",
         "Include a learner-centred introduction, development, guided and independent learning experiences, teacher and learner activities, resources, assessment evidence, inclusion and differentiation, and post-lesson reflection.",
@@ -127,6 +127,7 @@
         const headerText = normalise(candidate.querySelector("tr")?.textContent || "");
         return headerText.includes("wk") && headerText.includes("lsn") && headerText.includes("topic");
       });
+      if (!table) { panel.hidden = true; return; }
       rows = readRows(table);
       panel.hidden = false;
       select.innerHTML = "";
