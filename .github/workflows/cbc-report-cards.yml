@@ -1,0 +1,31 @@
+name: CBE Report Card Checks
+
+on:
+  pull_request:
+    paths:
+      - "digital-school-centre/v6/app/cbc-report-cards*"
+      - "digital-school-centre/v6/app/tests/cbc-report-cards.test.cjs"
+      - "digital-school-centre/v6/app/cbc-analytics.html"
+      - ".github/workflows/cbc-report-cards.yml"
+  push:
+    branches: [main]
+    paths:
+      - "digital-school-centre/v6/app/cbc-report-cards*"
+      - "digital-school-centre/v6/app/tests/cbc-report-cards.test.cjs"
+      - "digital-school-centre/v6/app/cbc-analytics.html"
+      - ".github/workflows/cbc-report-cards.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check report card JavaScript syntax
+        run: |
+          node --check digital-school-centre/v6/app/cbc-report-cards-engine.js
+          node --check digital-school-centre/v6/app/cbc-report-cards.js
+      - name: Test report card completeness and merit list rules
+        run: node --test digital-school-centre/v6/app/tests/cbc-report-cards.test.cjs
