@@ -37,7 +37,7 @@ test("ranks official pathway scores only when all three are supplied", () => {
 });
 
 test("parses quoted CSV cells and maps official subject columns", () => {
-  const rows = K.parseCsv('learner_name,admission_number,English,Mathematics,STEM_score,Social_Sciences_score,Arts_Sports_Science_score\\n"Amina, Wanjiku",A001,EE1,ME2,60,54,48');
+  const rows = K.parseCsv('learner_name,admission_number,English,Mathematics,STEM_score,Social_Sciences_score,Arts_Sports_Science_score\n"Amina, Wanjiku",A001,EE1,ME2,60,54,48');
   assert.equal(rows.length, 1);
   const learner = K.mapCsvRow(rows[0]);
   assert.equal(learner.name, "Amina, Wanjiku");
