@@ -45,6 +45,7 @@ function renderShortcuts(){
   {href:"./operations.html",title:"Academic operations",desc:"Assessment workflow, moderation, approval and publishing.",icon:"▤",groups:["school"]},
   {href:"./cbc-exam-centre.html",title:"CBC/CBE examination centre",desc:"Create assessments, enter marks and manage submissions.",icon:"▥",groups:["school","teacher"]},
   {href:"./cbc-analytics.html",title:"Performance analytics & report cards",desc:"Review learning-area performance, report cards and class analysis.",icon:"▧",groups:["school","teacher"]},
+  {href:"./kjsea-results.html",title:"KJSEA results & pathway guidance",desc:"Interpret individual and class KJSEA results using official result levels.",icon:"✦",groups:["school","teacher"]},
   {href:"./timetable.html",title:"Timetable management",desc:"View and manage the school timetable and lesson allocations.",icon:"▦",groups:["school","teacher"]},
   {href:"./parent-progress.html",title:"Parent / learner progress",desc:"Open the authorised family progress workspace.",icon:"⌂",groups:["family"]}
  ];
