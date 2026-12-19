@@ -37,6 +37,9 @@ jobs:
           node --check netlify/functions/teacher-curriculum-recommend.mjs
           node --check netlify/functions/teacher-document-generate.mjs
           node --check netlify/functions/teacher-document-refine.mjs
+          node --check teacher-document-studio/docx-export.js
+      - name: Test genuine DOCX package generation
+        run: node --test teacher-document-studio/tests/docx-export.test.mjs
       - name: Check inline Teacher Studio JavaScript syntax
         run: |
           node --input-type=module <<'NODE'
