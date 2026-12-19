@@ -47,9 +47,13 @@
       let achievement = null;
       if (numeric.length > 0) {
         if (subject.complete && subject.percentage !== null && subject.percentage !== undefined) {
-          state = "complete";
-          finalPercentage = Number(subject.percentage);
-          achievement = engine.classify(finalPercentage, bands);
+          if (qualitative.length > 0 && !qualitativeComplete) {
+            state = "qualitative-incomplete";
+          } else {
+            state = "complete";
+            finalPercentage = Number(subject.percentage);
+            achievement = engine.classify(finalPercentage, bands);
+          }
         } else {
           state = "incomplete";
         }
