@@ -284,6 +284,25 @@ function offlineDraft(p){
  return "# "+title+" — "+area+" ("+grade+")\n"+header+"\n"+body+(notes?"\n## Teacher-supplied curriculum notes\n\n"+notes+"\n":"")+verification+"\n\n**Prepared in offline template mode.** Complete all bracketed fields and review before official school use.";
 }
 
+ 
+window.SOMA_TEACHER_STUDIO = {
+ renderOfflineDraft(payload){
+  generated=offlineDraft(payload);
+  generatedTitle=payload.documentType+" — "+payload.learningArea+" "+payload.grade;
+  $("paper").innerHTML=header()+markdownToHtml(generated)+'<hr><p class="placeholder"><em>Scheme-linked offline lesson-plan draft. Complete all bracketed fields and verify curriculum details before school use.</em></p>';
+  $("paper").contentEditable="false";
+  isDocumentEditable=false;
+  $("editDoc").textContent="Edit document";
+  $("editDoc").disabled=false;
+  $("refineDoc").disabled=true;
+  $("word").disabled=false;
+  $("pdf").disabled=false;
+  $("previewSub").textContent="Scheme-linked lesson plan · Created locally without a paid AI service";
+  status("Lesson plan prepared from the selected scheme entry. Review the learning outcome, complete placeholders and verify against the current KICD design.","success");
+ }
+};
+
+
 $("generate").addEventListener("click",async()=>{
  const {data,error}=await sb.auth.getSession();if(error||!data.session){status("Please sign in first. Open the homepage and use your authorised teacher account.","error");return;}
  const topic=$("topic").value.trim();if(!topic){status("Enter the sub-strand or topic before generating.","error");$("topic").focus();return;}
@@ -351,4 +370,5 @@ sb.auth.onAuthStateChange((_event,session)=>setTimeout(()=>verifyTeacherAccess(s
 <script src="/teacher-document-studio/curriculum-library.js"></script>
 <script src="/assets/js/site-activity-tracker.js" defer></script>
 <script src="/teacher-document-studio/docx-export.js"></script>
+<script src="/teacher-document-studio/scheme-to-lesson.js"></script>
 </body></html>
