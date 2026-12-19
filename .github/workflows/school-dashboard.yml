@@ -1,0 +1,35 @@
+name: SOMA School Dashboard Checks
+
+on:
+  pull_request:
+    paths:
+      - "digital-school-centre/v6/app/dashboard-access.js"
+      - "digital-school-centre/v6/app/school-dashboard.js"
+      - "digital-school-centre/v6/app/school-dashboard.html"
+      - "digital-school-centre/v6/app/tests/dashboard-access.test.cjs"
+      - "digital-school-centre/v6/app/v7.html"
+      - ".github/workflows/school-dashboard.yml"
+  push:
+    branches: [main]
+    paths:
+      - "digital-school-centre/v6/app/dashboard-access.js"
+      - "digital-school-centre/v6/app/school-dashboard.js"
+      - "digital-school-centre/v6/app/school-dashboard.html"
+      - "digital-school-centre/v6/app/tests/dashboard-access.test.cjs"
+      - "digital-school-centre/v6/app/v7.html"
+      - ".github/workflows/school-dashboard.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check dashboard JavaScript syntax
+        run: |
+          node --check digital-school-centre/v6/app/dashboard-access.js
+          node --check digital-school-centre/v6/app/school-dashboard.js
+      - name: Test role-based dashboard navigation
+        run: node --test digital-school-centre/v6/app/tests/dashboard-access.test.cjs
