@@ -65,6 +65,34 @@ test("qualitative evidence stays qualitative and is not converted into a percent
   assert.equal(card.subjects[0].feedback[0].achievementCode, "Proficient");
 });
 
+test("pending qualitative evidence prevents a final report-card mean", () => {
+  const row = {
+    learner: { id: "4", full_name: "David" },
+    subjects: [{
+      learningAreaId: "science", learningArea: "Integrated Science",
+      complete: true, percentage: 85, provisionalPercentage: 85,
+      completedCount: 1, requiredCount: 1,
+      components: [
+        { componentId: "s-num", scoringMode: "numeric", submitted: true },
+        { componentId: "s-rubric", scoringMode: "rubric", submitted: false }
+      ]
+    }]
+  };
+  const ctx = {
+    assessmentStatus: "approved",
+    components: [
+      { id: "s-num", learning_area_id: "science", scoring_mode: "numeric" },
+      { id: "s-rubric", learning_area_id: "science", scoring_mode: "rubric" }
+    ],
+    marks: [{ learner_id: "4", component_id: "s-num", raw_score: 85 }],
+    bands: CBC.DEFAULT_BANDS
+  };
+  const card = Cards.buildReportCard(row, ctx, CBC);
+  assert.equal(card.subjects[0].state, "qualitative-incomplete");
+  assert.equal(card.subjects[0].finalPercentage, null);
+  assert.equal(card.overallMean, null);
+});
+
 test("merit list includes only learners with complete comparable numeric learning areas and shares ties", () => {
   const a = sampleRow("1", "Amina", 80, 80);
   const b = sampleRow("2", "Brian", 80, 80);
