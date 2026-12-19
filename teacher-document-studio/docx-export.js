@@ -60,14 +60,16 @@
   function cellParagraph(cell) {
     const children = Array.from(cell.childNodes || []);
     let body = "";
+    let inline = "";
     children.forEach(function (child) {
       if (child.nodeType === 1 && ["p", "div", "h1", "h2", "h3", "ul", "ol"].includes(String(child.tagName || "").toLowerCase())) {
+        if (inline) { body += "<w:p>" + inline + "</w:p>"; inline = ""; }
         body += blocks(child);
       } else {
-        body += inlineContent(child);
+        inline += inlineContent(child);
       }
     });
-    if (!body) body = inlineContent(cell);
+    if (inline) body += "<w:p>" + inline + "</w:p>";
     return body || "<w:p>" + run(" ") + "</w:p>";
   }
 
