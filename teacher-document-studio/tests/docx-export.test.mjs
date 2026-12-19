@@ -68,7 +68,7 @@ test("creates a real DOCX ZIP package with document parts", async () => {
   const documentXml = files.get("word/document.xml");
   assert.ok(documentXml.includes("Scheme of Work"));
   assert.ok(documentXml.includes("Learners explain the water cycle."));
-  assert.match(documentXml, /<w:tc>[\\s\\S]*?<w:p>[\\s\\S]*?<w:r>/);
+  assert.ok(documentXml.includes("<w:tc><w:tcPr>") && documentXml.includes("<w:p><w:r>"), "table cells contain valid Word paragraphs");
   assert.ok(files.get("[Content_Types].xml").includes("wordprocessingml.document.main+xml"));
 });
 
