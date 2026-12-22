@@ -6,11 +6,25 @@
 <section id="auth" class="panel hidden"><h2>Sign in</h2><p class="muted">Use your shared V6 account. <a href="./account.html">Account access, registration and password recovery</a>.</p><div class="grid"><div class="field"><label>Email</label><input id="email" type="email"></div><div class="field"><label>Password</label><input id="password" type="password"></div></div><div class="actions"><button class="btn" onclick="login()">Sign in</button><button class="btn alt" onclick="register()">Create account</button><button class="btn alt" onclick="resetPass()">Reset password</button></div><div id="authMsg" class="status"></div></section>
 <section id="needSchool" class="panel hidden"><h2>School workspace not found</h2><p>First create your school workspace in the V6 live workspace, then return here.</p><a href="./live.html">Open school setup</a><div id="schoolMsg" class="status"></div></section>
 <section id="app" class="panel hidden"><div class="row"><div><h2 id="schoolName">Academic Operations</h2><div id="schoolRole" class="muted"></div></div><div class="actions"><button class="btn alt" onclick="loadAll()">Refresh data</button><button class="btn alt" onclick="logout()">Sign out</button></div></div>
-<div class="tabs"><button class="active" data-tab="assess" onclick="tab('assess')">Assessments & Marks</button><button data-tab="timetable" onclick="tab('timetable')">Timetable Setup</button><button data-tab="versions" onclick="tab('versions')">Timetable Versions</button><button data-tab="reports" onclick="tab('reports')">Report Snapshots</button></div>
+<div class="tabs"><button class="active" data-tab="assess" onclick="tab('assess')">Assessments & Marks</button><button data-tab="teacher" onclick="tab('teacher')">Teacher Marks Entry</button><button data-tab="timetable" onclick="tab('timetable')">Timetable Setup</button><button data-tab="versions" onclick="tab('versions')">Timetable Versions</button><button data-tab="reports" onclick="tab('reports')">Report Snapshots</button></div>
 <div id="assessPane"><h3>Create assessment</h3><form id="assessmentForm"><div class="grid"><div class="field"><label>Academic year</label><select id="aYear" required></select></div><div class="field"><label>Term</label><select id="aTerm"><option value="">No term selected</option></select></div><div class="field"><label>Assessment name</label><input id="aName" required placeholder="Term 1 assessment"></div><div class="field"><label>Assessment type</label><select id="aType"><option>diagnostic</option><option>formative</option><option selected>summative</option><option>project</option><option>practical</option><option>portfolio</option><option>kjsea</option></select></div><div class="field"><label>Grade (optional)</label><select id="aGrade"><option value="">All grades</option></select></div><div class="field"><label>Curriculum family</label><select id="aCurr"><option>CBE</option><option>CBC</option><option>STAGE_BASED</option><option>CONFIGURABLE</option></select></div></div><div class="actions"><button class="btn">Create assessment</button></div></form><div class="tablewrap"><table><thead><tr><th>Assessment</th><th>Type</th><th>Status</th><th>Year</th><th>Actions</th></tr></thead><tbody id="assessmentRows"></tbody></table></div>
 <h3 style="margin-top:20px">Add assessment component</h3><form id="componentForm"><div class="grid"><div class="field"><label>Assessment</label><select id="cAssessment" required></select></div><div class="field"><label>Learning area</label><select id="cArea" required></select></div><div class="field"><label>Component title</label><input id="cTitle" required placeholder="Written paper / project"></div><div class="field"><label>Scoring mode</label><select id="cMode"><option value="numeric">Numeric marks</option><option value="descriptor">Achievement descriptor</option><option value="rubric">Rubric</option><option value="portfolio">Portfolio evidence</option><option value="competency">Competency</option></select></div><div class="field"><label>Maximum score (numeric only)</label><input id="cMax" type="number" min="0.01" step="0.01"></div></div><div class="actions"><button class="btn">Add component</button></div></form>
 <h3 style="margin-top:20px">Enter learner result</h3><form id="markForm"><div class="grid"><div class="field"><label>Assessment</label><select id="mAssessment" required></select></div><div class="field"><label>Component</label><select id="mComponent" required></select></div><div class="field"><label>Learner</label><select id="mLearner" required></select></div><div class="field"><label>Raw score</label><input id="mScore" type="number" step="0.01" min="0"></div><div class="field"><label>Maximum score</label><input id="mMax" type="number" step="0.01" min="0.01"></div><div class="field"><label>Achievement code / descriptor</label><input id="mCode" placeholder="e.g. EE1 / Exceeding"></div><div class="field"><label>Teacher comment</label><input id="mComment"></div><div class="field"><label>Evidence reference</label><input id="mEvidence" placeholder="Portfolio / work sample reference"></div></div><div class="actions"><button class="btn">Save result</button></div></form>
 <h3 style="margin-top:20px">Assessment results</h3><div class="tablewrap"><table><thead><tr><th>Learner</th><th>Component</th><th>Score</th><th>Descriptor</th><th>Status</th></tr></thead><tbody id="markRows"></tbody></table></div><div class="actions"><button class="btn alt" onclick="changeAssessmentStatus('submitted')">Submit for moderation</button><button class="btn alt" onclick="changeAssessmentStatus('moderation')">Move to moderation</button><button class="btn" onclick="changeAssessmentStatus('approved')">Approve results</button><button class="btn warn" onclick="changeAssessmentStatus('locked')">Lock results</button></div></div>
+<div id="teacherPane" class="hidden">
+<h3>Teacher marks entry</h3>
+<p class="muted">Choose an assessment that is OPEN, then select the grade, stream and learning area. The registered learners load automatically. Enter marks only; percentages and achievement levels are calculated for you. Teachers can only access classes and learning areas assigned to them.</p>
+<div class="grid">
+<div class="field"><label>Open assessment</label><select id="teAssessment"><option value="">Select open assessment</option></select></div>
+<div class="field"><label>Grade</label><select id="teGrade"><option value="">Select grade</option></select></div>
+<div class="field"><label>Stream</label><select id="teStream"><option value="">All / select stream</option></select></div>
+<div class="field"><label>Learning area</label><select id="teArea"><option value="">Select learning area</option></select></div>
+<div class="field"><label>Assessment component</label><select id="teComponent"><option value="">Select component</option></select></div>
+</div>
+<div class="actions"><button class="btn" type="button" onclick="loadTeacherGrid()">Load class list</button><button class="btn alt" type="button" onclick="saveTeacherMarks()">Save all entered marks</button></div>
+<div id="teacherGridInfo" class="status"></div>
+<div id="teacherGrid" class="tablewrap"></div>
+</div>
 <div id="timetablePane" class="hidden"><h3>Timetable template</h3><form id="templateForm"><div class="grid"><div class="field"><label>Template name</label><input id="tName" required value="Main school timetable"></div><div class="field"><label>Days per week</label><input id="tDays" type="number" min="1" max="7" value="5"></div><div class="field"><label>Periods per day</label><input id="tPeriods" type="number" min="1" max="16" value="8"></div><div class="field"><label>Lesson minutes</label><input id="tMinutes" type="number" min="15" max="180" value="40"></div><div class="field"><label>Start time</label><input id="tStart" type="time" value="08:00"></div><div class="field"><label>Break after period</label><input id="tBreakAfter" type="number" min="1" max="16" value="4"></div><div class="field"><label>Break minutes</label><input id="tBreakMinutes" type="number" min="0" value="20"></div></div><div class="actions"><button class="btn">Save timetable template</button></div></form>
 <h3 style="margin-top:20px">Weekly teaching requirements</h3><form id="requirementForm"><div class="grid"><div class="field"><label>Academic year</label><select id="rYear" required></select></div><div class="field"><label>Term</label><select id="rTerm"><option value="">No term</option></select></div><div class="field"><label>Grade</label><select id="rGrade" required></select></div><div class="field"><label>Stream</label><select id="rStream"><option value="">Whole grade / no stream</option></select></div><div class="field"><label>Learning area</label><select id="rArea" required></select></div><div class="field"><label>Teacher</label><select id="rTeacher" required></select></div><div class="field"><label>Room (optional)</label><select id="rRoom"><option value="">No fixed room</option></select></div><div class="field"><label>Periods per week</label><input id="rLoad" type="number" min="1" max="60" value="4" required></div><div class="field"><label>Preferred block size</label><select id="rBlock"><option value="1">Single</option><option value="2">Double</option><option value="3">Triple</option></select></div></div><div class="actions"><button class="btn">Save teaching requirement</button></div></form><div class="tablewrap"><table><thead><tr><th>Grade / stream</th><th>Learning area</th><th>Teacher</th><th>Periods/week</th><th>Block</th></tr></thead><tbody id="requirementRows"></tbody></table></div><p class="muted">This page stores the live requirements and versions. Automatic optimisation and drag-and-drop editing are not yet connected; do not treat an ungenerated draft as a published timetable.</p></div>
 <div id="versionsPane" class="hidden"><h3>Create a timetable version</h3><form id="versionForm"><div class="grid"><div class="field"><label>Academic year</label><select id="vYear" required></select></div><div class="field"><label>Term</label><select id="vTerm"><option value="">No term</option></select></div><div class="field"><label>Template</label><select id="vTemplate" required></select></div><div class="field"><label>Version number</label><input id="vNumber" type="number" min="1" value="1" required></div></div><div class="actions"><button class="btn">Create draft version</button></div></form><div class="tablewrap"><table><thead><tr><th>Version</th><th>Status</th><th>Year</th><th>Published</th><th>Action</th></tr></thead><tbody id="versionRows"></tbody></table></div></div>
@@ -31,9 +45,113 @@ async function rows(table,cols='*'){let {data,error}=await db.from(table).select
 async function loadAll(){try{let names=['academic_years','academic_terms','school_grades','school_streams','learning_areas','staff_profiles','learners','rooms','school_assessments','assessment_components','timetable_templates','timetable_versions','timetable_requirements','report_card_snapshots'];let keys=['years','terms','grades','streams','areas','staff','learners','rooms','assessments','components','templates','versions','requirements','snapshots'];for(let i=0;i<names.length;i++)cache[keys[i]]=await rows(names[i]);fillSelects();renderTables();say('Live records loaded from the V6 Supabase database.')}catch(e){say('Could not load live records: '+e.message+' — check that migrations 001–005 are applied and your account has the required school role.')}}
 function options(id,list,label,empty='Select…'){let el=$(id);if(!el)return;let old=el.value;el.innerHTML=(empty!==null?`<option value="">${esc(empty)}</option>`:'')+list.map(x=>`<option value="${esc(x.id)}">${esc(label(x))}</option>`).join('');if([...el.options].some(o=>o.value===old))el.value=old}
 function fillSelects(){options('aYear',cache.years,x=>x.name,'Select year');options('rYear',cache.years,x=>x.name,'Select year');options('vYear',cache.years,x=>x.name,'Select year');options('aTerm',cache.terms,x=>x.name,'No term');options('rTerm',cache.terms,x=>x.name,'No term');options('vTerm',cache.terms,x=>x.name,'No term');options('aGrade',cache.grades,x=>x.name,'All grades');options('rGrade',cache.grades,x=>x.name,'Select grade');options('rStream',cache.streams,x=>x.name,'Whole grade');options('aGrade',cache.grades,x=>x.name,'All grades');options('cAssessment',cache.assessments,x=>x.name,'Select assessment');options('mAssessment',cache.assessments,x=>x.name,'Select assessment');options('repAssessment',cache.assessments.filter(x=>['approved','locked'].includes(x.status)),x=>x.name,'Select approved assessment');options('cArea',cache.areas,x=>x.name,'Select learning area');options('rArea',cache.areas,x=>x.name,'Select learning area');options('rTeacher',cache.staff,x=>x.full_name,'Select teacher');options('rRoom',cache.rooms,x=>x.name,'No fixed room');options('mLearner',cache.learners,x=>x.full_name+' · '+x.admission_number,'Select learner');options('repLearner',cache.learners,x=>x.full_name+' · '+x.admission_number,'Select learner');options('vTemplate',cache.templates,x=>x.name,'Select template')}
-function renderTables(){$('assessmentRows').innerHTML=cache.assessments.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.assessment_type)}</td><td><span class="pill">${esc(a.status)}</span></td><td>${esc(cache.years.find(y=>y.id===a.academic_year_id)?.name||'')}</td><td><button class="btn alt" onclick="chooseAssessment('${a.id}')">Use</button></td></tr>`).join('');$('requirementRows').innerHTML=cache.requirements.map(r=>`<tr><td>${esc(cache.grades.find(x=>x.id===r.grade_id)?.name||'')} ${esc(cache.streams.find(x=>x.id===r.stream_id)?.name||'')}</td><td>${esc(cache.areas.find(x=>x.id===r.learning_area_id)?.name||'')}</td><td>${esc(cache.staff.find(x=>x.id===r.teacher_id)?.full_name||'')}</td><td>${r.periods_per_week}</td><td>${r.preferred_block_size}</td></tr>`).join('');$('versionRows').innerHTML=cache.versions.map(v=>`<tr><td>${v.version_number}</td><td>${esc(v.status)}</td><td>${esc(cache.years.find(y=>y.id===v.academic_year_id)?.name||'')}</td><td>${v.published_at?new Date(v.published_at).toLocaleString():'—'}</td><td>${v.status==='draft'||v.status==='validated'?`<button class="btn" onclick="publish('${v.id}')">Validate & publish</button>`:'—'}</td></tr>`).join('');$('snapshotRows').innerHTML=cache.snapshots.map(s=>`<tr><td>${esc(cache.learners.find(l=>l.id===s.learner_id)?.full_name||'Learner')}</td><td>${esc(cache.assessments.find(a=>a.id===s.assessment_id)?.name||'')}</td><td>${new Date(s.generated_at).toLocaleString()}</td></tr>`).join('');renderMarks()}
+function renderTables(){
+ $('assessmentRows').innerHTML=cache.assessments.map(a=>{
+  const action=a.status==='draft'?'<button class="btn" onclick="openAssessment(\''+a.id+'\')">Open for teachers</button>':a.status==='locked'?'<button class="btn warn" onclick="reopenAssessment(\''+a.id+'\')">Reopen</button>':'<button class="btn alt" onclick="chooseAssessment(\''+a.id+'\')">Use</button>';
+  const prep=['draft','open'].includes(a.status)?'<button class="btn alt" onclick="prepareAssessmentComponents(\''+a.id+'\')">Prepare learning areas</button>':'';
+  return '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.assessment_type)+'</td><td><span class="pill">'+esc(a.status)+'</span></td><td>'+esc(cache.years.find(y=>y.id===a.academic_year_id)?.name||'')+'</td><td>'+action+' '+prep+'</td></tr>';
+ }).join('');
+ $('requirementRows').innerHTML=cache.requirements.map(r=>'<tr><td>'+esc(cache.grades.find(x=>x.id===r.grade_id)?.name||'')+' '+esc(cache.streams.find(x=>x.id===r.stream_id)?.name||'')+'</td><td>'+esc(cache.areas.find(x=>x.id===r.learning_area_id)?.name||'')+'</td><td>'+esc(cache.staff.find(x=>x.id===r.teacher_id)?.full_name||'')+'</td><td>'+r.periods_per_week+'</td><td>'+r.preferred_block_size+'</td></tr>').join('');
+ $('versionRows').innerHTML=cache.versions.map(v=>'<tr><td>'+v.version_number+'</td><td>'+esc(v.status)+'</td><td>'+esc(cache.years.find(y=>y.id===v.academic_year_id)?.name||'')+'</td><td>'+(v.published_at?new Date(v.published_at).toLocaleString():'—')+'</td><td>'+(v.status==='draft'||v.status==='validated'?'<button class="btn" onclick="publish(\''+v.id+'\')">Validate & publish</button>':'—')+'</td></tr>').join('');
+ $('snapshotRows').innerHTML=cache.snapshots.map(s=>'<tr><td>'+esc(cache.learners.find(l=>l.id===s.learner_id)?.full_name||'Learner')+'</td><td>'+esc(cache.assessments.find(a=>a.id===s.assessment_id)?.name||'')+'</td><td>'+new Date(s.generated_at).toLocaleString()+'</td></tr>').join('');
+ renderMarks();fillTeacherSelects();
+}
 function renderMarks(){let tbody=$('markRows');db.from('assessment_marks').select('id,learner_id,component_id,raw_score,maximum_score,achievement_code,status').eq('school_id',schoolId).limit(250).then(({data,error})=>{if(error){tbody.innerHTML=`<tr><td colspan="5">${esc(error.message)}</td></tr>`;return}tbody.innerHTML=(data||[]).map(m=>`<tr><td>${esc(cache.learners.find(l=>l.id===m.learner_id)?.full_name||'Learner')}</td><td>${esc(cache.components.find(c=>c.id===m.component_id)?.title||'Component')}</td><td>${m.raw_score==null?'—':m.raw_score+' / '+m.maximum_score}</td><td>${esc(m.achievement_code||'—')}</td><td>${esc(m.status)}</td></tr>`).join('')})}
-function chooseAssessment(id){$('cAssessment').value=id;$('mAssessment').value=id;$('repAssessment').value=id;filterComponents()}
+function chooseAssessment(id){$('cAssessment').value=id;$('mAssessment').value=id;$('repAssessment').value=id;$('teAssessment').value=id;filterComponents();tab('teacher');}
+function isLeadership(){return ['school_owner','director','headteacher','deputy_headteacher','dos','administrator'].includes(role)}
+function fillTeacherSelects(){
+ options('teAssessment',cache.assessments.filter(a=>a.status==='open'),a=>a.name,'Select OPEN assessment');
+ options('teGrade',cache.grades.filter(g=>g.active!==false),g=>g.name,'Select grade');
+ options('teStream',cache.streams.filter(s=>s.active!==false),s=>s.name,'All streams');
+}
+async function openAssessment(id){
+ if(!isLeadership()){say('Only school leadership can open an assessment for teachers.');return}
+ const {data,error}=await db.rpc('set_assessment_status',{p_assessment_id:id,p_status:'open'});
+ if(error){say('Could not open assessment: '+error.message);return}
+ say('Assessment is now OPEN. Teachers can enter marks.');await loadAll();
+}
+async function reopenAssessment(id){
+ if(!isLeadership()){say('Only school leadership can reopen a locked assessment.');return}
+ const reason=prompt('Reason for reopening this locked assessment (required for the audit record):');
+ if(!reason||reason.trim().length<8){say('Reopening cancelled. Enter a clear reason of at least 8 characters.');return}
+ if(!confirm('Reopen this locked assessment? Existing marks will return to draft for a new moderation cycle.'))return;
+ const {data,error}=await db.rpc('reopen_locked_assessment',{p_assessment_id:id,p_reason:reason.trim()});
+ if(error){say('Could not reopen assessment: '+error.message);return}
+ say('Assessment reopened. Existing marks have been retained as drafts for correction and re-moderation.');await loadAll();
+}
+async function prepareAssessmentComponents(id){
+ if(!isLeadership()){say('Only academic leadership can prepare assessment components.');return}
+ const existing=cache.components.filter(c=>c.assessment_id===id);
+ const missing=cache.areas.filter(a=>a.active!==false&&!existing.some(c=>c.learning_area_id===a.id));
+ if(!missing.length){say('All active learning areas already have components for this assessment.');return}
+ if(!confirm('Create a 100-mark Written Paper component for '+missing.length+' missing learning area(s)?'))return;
+ const payload=missing.map(a=>({school_id:schoolId,assessment_id:id,learning_area_id:a.id,title:'Written Paper',scoring_mode:'numeric',maximum_score:100}));
+ const {error}=await db.from('assessment_components').insert(payload);
+ if(error){say('Could not prepare learning areas: '+error.message);return}
+ say('Prepared '+missing.length+' learning-area components. Teachers can now enter marks.');await loadAll();
+}
+async function loadTeacherGrid(){
+ const assessmentId=$('teAssessment').value,gradeId=$('teGrade').value,streamId=$('teStream').value,areaId=$('teArea').value,componentId=$('teComponent').value;
+ if(!assessmentId||!gradeId||!areaId||!componentId){$('teacherGridInfo').textContent='Select an open assessment, grade, learning area and component.';return}
+ const assessment=cache.assessments.find(a=>a.id===assessmentId);
+ if(!assessment||assessment.status!=='open'){ $('teacherGridInfo').textContent='This assessment is not OPEN. Ask school leadership to open it first.';return}
+ let q=db.from('learners').select('id,full_name,admission_number,grade_id,stream_id').eq('school_id',schoolId).eq('grade_id',gradeId).eq('enrolment_status','active').order('full_name');
+ if(streamId)q=q.eq('stream_id',streamId);
+ const {data:learners,error}=await q;
+ if(error){$('teacherGridInfo').textContent='Could not load learners: '+error.message;return}
+ const {data:marks,error:me}=await db.from('assessment_marks').select('learner_id,raw_score,maximum_score,achievement_code,status').eq('school_id',schoolId).eq('assessment_id',assessmentId).eq('component_id',componentId);
+ if(me){$('teacherGridInfo').textContent='Could not load existing marks: '+me.message;return}
+ const byLearner=new Map((marks||[]).map(m=>[m.learner_id,m]));
+ const component=cache.components.find(c=>c.id===componentId),max=Number(component?.maximum_score||100);
+ $('teacherGridInfo').textContent=learners.length+' learners loaded · Maximum score '+max+'. Enter marks and press Save all entered marks. Existing saved marks are shown.';
+ $('teacherGrid').innerHTML='<table><thead><tr><th>No.</th><th>Admission No.</th><th>Learner name</th><th>Marks / '+max+'</th><th>Percentage</th><th>Achievement</th><th>Save status</th></tr></thead><tbody>'+learners.map((l,i)=>{
+ const m=byLearner.get(l.id),score=m?.raw_score??'',pct=score===''?'':(Number(score)/max*100).toFixed(1);
+ return '<tr data-learner="'+l.id+'"><td>'+(i+1)+'</td><td>'+esc(l.admission_number)+'</td><td>'+esc(l.full_name)+'</td><td><input class="te-score" type="number" min="0" max="'+max+'" step="0.01" value="'+esc(score)+'" style="width:100px" aria-label="Marks for '+esc(l.full_name)+'"></td><td class="te-pct">'+(pct===''?'—':pct+'%')+'</td><td class="te-band">'+esc(m?.achievement_code||'—')+'</td><td class="te-state">'+esc(m?.status||'Not entered')+'</td></tr>';
+ }).join('')+'</tbody></table>';
+ $('teacherGrid').querySelectorAll('.te-score').forEach(input=>input.addEventListener('input',()=>{const tr=input.closest('tr'),v=input.value;tr.querySelector('.te-pct').textContent=v===''?'—':(Number(v)/max*100).toFixed(1)+'%';tr.querySelector('.te-state').textContent='Unsaved';}));
+}
+async function saveTeacherMarks(){
+ const assessmentId=$('teAssessment').value,componentId=$('teComponent').value;
+ if(!assessmentId||!componentId){say('Select the open assessment and component first.');return}
+ const assessment=cache.assessments.find(a=>a.id===assessmentId);
+ if(assessment?.status!=='open'){say('Marks cannot be saved because this assessment is not OPEN.');return}
+ const component=cache.components.find(c=>c.id===componentId),max=Number(component?.maximum_score||100);
+ const rows=[...$('teacherGrid').querySelectorAll('tbody tr')];let saved=0,failed=[];
+ for(const tr of rows){
+  const scoreText=tr.querySelector('.te-score').value.trim();if(scoreText==='')continue;
+  const score=Number(scoreText),learnerId=tr.dataset.learner;
+  if(!Number.isFinite(score)||score<0||score>max){failed.push(tr.children[2].textContent+': score must be between 0 and '+max);continue}
+  const percent=score/max*100;
+  const bands=await db.from('school_assessment_bands').select('name,min_percent,max_percent').eq('school_id',schoolId).lte('min_percent',percent).gte('max_percent',percent).order('sort_order',{ascending:true}).limit(1);
+  const code=bands.data?.[0]?.name||null;
+  const payload={school_id:schoolId,assessment_id:assessmentId,component_id:componentId,learner_id:learnerId,raw_score:score,maximum_score:max,achievement_code:code,entered_by:uid,status:'draft'};
+  const {error}=await db.from('assessment_marks').upsert(payload,{onConflict:'assessment_id,component_id,learner_id'});
+  if(error)failed.push(tr.children[2].textContent+': '+error.message);else{saved++;tr.querySelector('.te-band').textContent=code||'—';tr.querySelector('.te-state').textContent='draft';}
+ }
+ $('teacherGridInfo').textContent=saved+' result(s) saved.'+(failed.length?' '+failed.length+' issue(s): '+failed.join(' | '):'');
+ await renderMarks();
+}
+$('teAssessment').addEventListener('change',()=>{const id=$('teAssessment').value;const a=cache.assessments.find(x=>x.id===id);if(a?.grade_id)$('teGrade').value=a.grade_id;fillTeacherAreas()});
+$('teGrade').addEventListener('change',()=>loadTeacherGrid());
+$('teStream').addEventListener('change',()=>loadTeacherGrid());
+$('teArea').addEventListener('change',fillTeacherComponents);
+$('teComponent').addEventListener('change',()=>{if($('teGrade').value&&$('teArea').value)loadTeacherGrid()});
+async function fillTeacherAreas(){
+ const id=$('teAssessment').value;
+ const comps=cache.components.filter(c=>c.assessment_id===id);
+ let allowed=null;
+ if(role==='teacher'||role==='class_teacher'){
+  const {data:sp}=await db.from('staff_profiles').select('id').eq('school_id',schoolId).eq('auth_user_id',uid).eq('active',true).maybeSingle();
+  if(sp){const {data:ta}=await db.from('teacher_learning_areas').select('learning_area_id').eq('school_id',schoolId).eq('teacher_id',sp.id).eq('qualified',true);allowed=new Set((ta||[]).map(x=>x.learning_area_id))}
+ }
+ const areas=cache.areas.filter(a=>comps.some(c=>c.learning_area_id===a.id)&&(!allowed||allowed.has(a.id)));
+ options('teArea',areas,a=>a.name,'Select learning area');fillTeacherComponents();
+}
+function fillTeacherComponents(){
+ const areaId=$('teArea').value,id=$('teAssessment').value;
+ const comps=cache.components.filter(c=>c.assessment_id===id&&c.learning_area_id===areaId);
+ options('teComponent',comps,c=>c.title+' · '+(c.maximum_score??'descriptor'),'Select component');
+}
 function filterComponents(){let id=$('mAssessment').value;options('mComponent',cache.components.filter(c=>c.assessment_id===id),x=>x.title,'Select component')}
 $('mAssessment').addEventListener('change',filterComponents);
 $('assessmentForm').addEventListener('submit',async e=>{e.preventDefault();try{let p={school_id:schoolId,academic_year_id:$('aYear').value,term_id:$('aTerm').value||null,name:$('aName').value.trim(),assessment_type:$('aType').value,curriculum_family:$('aCurr').value,grade_id:$('aGrade').value||null,status:'draft',created_by:uid};let {error}=await db.from('school_assessments').insert(p);if(error)throw error;say('Assessment created.');e.target.reset();await loadAll()}catch(x){say('Assessment save failed: '+x.message)}});
@@ -46,6 +164,6 @@ $('versionForm').addEventListener('submit',async e=>{e.preventDefault();try{let 
 async function publish(id){if(!confirm('Publish this timetable version? The server will reject resource clashes.'))return;let {data,error}=await db.rpc('publish_timetable',{p_version_id:id});if(error){say('Publication blocked: '+error.message);return}say('Timetable published successfully.');await loadAll()}
 async function makeSnapshot(){try{let assessmentId=$('repAssessment').value,learnerId=$('repLearner').value;if(!assessmentId||!learnerId)throw Error('Choose an assessment and learner.');let a=cache.assessments.find(x=>x.id===assessmentId),l=cache.learners.find(x=>x.id===learnerId);if(!a||!['approved','locked'].includes(a.status))throw Error('Only approved or locked assessments can produce report snapshots.');let {data:marks,error}=await db.from('assessment_marks').select('raw_score,maximum_score,achievement_code,teacher_comment,evidence_reference,assessment_components(title,scoring_mode,learning_area_id)').eq('school_id',schoolId).eq('assessment_id',assessmentId).eq('learner_id',learnerId);if(error)throw error;let payload={school_name:$('schoolName').textContent,assessment:a.name,assessment_type:a.assessment_type,learner:{name:l.full_name,admission_number:l.admission_number},results:marks,generated_at:new Date().toISOString()};let {error:saveErr}=await db.from('report_card_snapshots').insert({school_id:schoolId,assessment_id:assessmentId,learner_id:learnerId,snapshot:payload,generated_by:uid});if(saveErr)throw saveErr;selectedSnapshot=payload;$('snapshot').innerHTML=`<h3>${esc(l.full_name)} · ${esc(a.name)}</h3><p>${esc(l.admission_number)}</p>`+marks.map(m=>`<p><b>${esc(m.assessment_components?.title||'Learning area')}</b> — ${m.raw_score==null?esc(m.achievement_code||'Evidence recorded'):`${m.raw_score} / ${m.maximum_score}`} ${m.teacher_comment?'<br>'+esc(m.teacher_comment):''}</p>`).join('');show('snapshot');say('Report snapshot generated and stored. Use Print to create a paper copy.');await loadAll()}catch(x){say('Report snapshot failed: '+x.message)}}
 function printSnapshot(){if(!selectedSnapshot){say('Generate or select a snapshot first.');return}let w=window.open('','_blank');if(!w){say('Allow pop-ups to print the report.');return}w.document.write('<pre style="font:14px Arial;white-space:pre-wrap">'+esc(JSON.stringify(selectedSnapshot,null,2))+'</pre>');w.document.close();w.print()}
-function tab(name){['assess','timetable','versions','reports'].forEach(k=>show(k+'Pane',k===name));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name))}
+function tab(name){['assess','teacher','timetable','versions','reports'].forEach(k=>show(k+'Pane',k===name));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));if(name==='teacher')fillTeacherSelects()}
 boot();
 </script></body></html>
